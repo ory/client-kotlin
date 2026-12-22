@@ -1,0 +1,37 @@
+{
+  "id": "verify-1",
+  "type": "api",
+  "state": "passed_challenge",
+  "ui": {
+    "action": "https://example.com/self-service/verification?flow=verify-1",
+    "method": "POST",
+    "nodes": [
+      {
+        "type": "input",
+        "group": "default",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "input",
+          "name": "csrf_token",
+          "type": "hidden",
+          "value": "csrf-abc",
+          "disabled": false
+        }
+      },
+      {
+        "type": "text",
+        "group": "code",
+        "messages": [
+          { "id": 1080002, "text": "You successfully verified your email address.", "type": "success" }
+        ],
+        "meta": {},
+        "attributes": {
+          "node_type": "text",
+          "id": "verified-message",
+          "text": { "id": 1080002, "text": "You successfully verified your email address.", "type": "success" }
+        }
+      }
+    ]
+  }
+}

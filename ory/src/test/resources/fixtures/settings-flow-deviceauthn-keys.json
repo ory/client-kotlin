@@ -1,0 +1,149 @@
+{
+  "id": "settings-2",
+  "type": "api",
+  "expires_at": "2099-01-01T00:00:00Z",
+  "state": "show_form",
+  "identity": {
+    "id": "identity-1",
+    "schema_id": "default",
+    "traits": {
+      "email": "user@example.com"
+    }
+  },
+  "ui": {
+    "action": "https://example.com/self-service/settings?flow=settings-2",
+    "method": "POST",
+    "nodes": [
+      {
+        "type": "input",
+        "group": "password",
+        "attributes": {
+          "node_type": "input",
+          "name": "password",
+          "type": "password",
+          "required": true,
+          "autocomplete": "new-password"
+        },
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070001,
+            "text": "Password",
+            "type": "info"
+          }
+        }
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": {
+          "node_type": "input",
+          "name": "deviceauthn_remove",
+          "type": "submit",
+          "value": "key-pixel"
+        },
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1050021,
+            "text": "Remove DeviceAuthn key",
+            "type": "info",
+            "context": {
+              "version": 1,
+              "device_name": "Pixel 10",
+              "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE",
+              "client_key_id": "key-pixel",
+              "created_at": "2026-11-01T10:00:00Z",
+              "device_type": "Android",
+              "state": "confirmed",
+              "user_verification": "platform",
+              "attestation": {
+                "android": {
+                  "security_level": "software"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": {
+          "node_type": "input",
+          "name": "deviceauthn_remove",
+          "type": "submit",
+          "value": "key-iphone"
+        },
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1050021,
+            "text": "Remove DeviceAuthn key",
+            "type": "info",
+            "context": {
+              "version": 1,
+              "device_name": "iPhone 17",
+              "client_key_id": "key-iphone",
+              "created_at": "2026-10-15T08:30:00Z",
+              "device_type": "iOS",
+              "state": "locked",
+              "user_verification": "pin"
+            }
+          }
+        }
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": {
+          "node_type": "input",
+          "name": "deviceauthn_remove",
+          "type": "submit",
+          "value": "key-old"
+        },
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1050099,
+            "text": "Remove DeviceAuthn key",
+            "type": "info",
+            "context": {
+              "version": 1,
+              "device_name": "Old Pixel",
+              "client_key_id": "key-old",
+              "created_at": "2025-01-01T00:00:00Z",
+              "device_type": "Android",
+              "state": "confirmed"
+            }
+          }
+        }
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": {
+          "node_type": "input",
+          "name": "deviceauthn_remove",
+          "type": "submit",
+          "value": "key-bare"
+        },
+        "messages": [],
+        "meta": {}
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": {
+          "node_type": "input",
+          "name": "deviceauthn_nonce",
+          "type": "hidden",
+          "value": "eyJub25jZSI6ImJtOXVZMlU9In0="
+        },
+        "messages": [],
+        "meta": {}
+      }
+    ],
+    "messages": []
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "settings-1",
+  "type": "api",
+  "state": "show_form",
+  "expires_at": "2030-01-01T00:00:00Z",
+  "identity": {
+    "id": "identity-1",
+    "schema_id": "default",
+    "schema_url": "https://example.com/s",
+    "traits": {
+      "email": "user@example.com"
+    }
+  },
+  "ui": {
+    "action": "https://example.com/self-service/settings?flow=settings-1",
+    "method": "POST",
+    "nodes": [
+      {
+        "type": "input",
+        "group": "default",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "input",
+          "name": "csrf_token",
+          "type": "hidden",
+          "value": "csrf-abc",
+          "disabled": false
+        }
+      },
+      {
+        "type": "input",
+        "group": "profile",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070002,
+            "text": "E-Mail",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "traits.email",
+          "type": "email",
+          "value": "user@example.com",
+          "disabled": false,
+          "required": true
+        }
+      },
+      {
+        "type": "input",
+        "group": "profile",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070003,
+            "text": "Save",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "method",
+          "type": "submit",
+          "value": "profile",
+          "disabled": false
+        }
+      },
+      {
+        "type": "input",
+        "group": "password",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070001,
+            "text": "Password",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "password",
+          "type": "password",
+          "disabled": false,
+          "required": true
+        }
+      },
+      {
+        "type": "input",
+        "group": "password",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070003,
+            "text": "Save",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "method",
+          "type": "submit",
+          "value": "password",
+          "disabled": false
+        }
+      },
+      {
+        "type": "img",
+        "group": "totp",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1050005,
+            "text": "Authenticator app QR code",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "img",
+          "id": "totp_qr",
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMAAQAAAAUAAQ0KLbQAAAAASUVORK5CYII=",
+          "width": 256,
+          "height": 256
+        }
+      },
+      {
+        "type": "text",
+        "group": "totp",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1050017,
+            "text": "This is your authenticator app secret. Use it if you can not scan the QR code.",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "text",
+          "id": "totp_secret_key",
+          "text": {
+            "id": 1050006,
+            "text": "JBSWY3DPEHPK3PXP",
+            "type": "info",
+            "context": {
+              "secret": "JBSWY3DPEHPK3PXP"
+            }
+          }
+        }
+      },
+      {
+        "type": "input",
+        "group": "totp",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070006,
+            "text": "Verify code",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "totp_code",
+          "type": "text",
+          "required": true,
+          "disabled": false
+        }
+      },
+      {
+        "type": "input",
+        "group": "totp",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1050001,
+            "text": "Save",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "method",
+          "type": "submit",
+          "value": "totp",
+          "disabled": false
+        }
+      }
+    ]
+  }
+}

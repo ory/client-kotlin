@@ -1,0 +1,1335 @@
+public final class sh/ory/oryclient/InMemorySessionStorage : sh/ory/oryclient/OrySessionStorage {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun sessionToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun store (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryAuthenticatedSession {
+	public fun <init> (Lsh/ory/oryclient/OrySession;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSession ()Lsh/ory/oryclient/OrySession;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryAuthenticationState {
+}
+
+public final class sh/ory/oryclient/OryAuthenticationState$SignedIn : sh/ory/oryclient/OryAuthenticationState {
+	public fun <init> ()V
+	public fun <init> (Lsh/ory/oryclient/OryPendingStep;Z)V
+	public synthetic fun <init> (Lsh/ory/oryclient/OryPendingStep;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPendingStep ()Lsh/ory/oryclient/OryPendingStep;
+	public fun hashCode ()I
+	public final fun isDevicePinLocked ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryAuthenticationState$SignedOut : sh/ory/oryclient/OryAuthenticationState {
+	public static final field INSTANCE Lsh/ory/oryclient/OryAuthenticationState$SignedOut;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryAuthenticatorAssuranceLevel : java/lang/Enum {
+	public static final field AAL0 Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public static final field AAL1 Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public static final field AAL2 Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public static final field AAL3 Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public static final field UNKNOWN Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public static fun values ()[Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+}
+
+public final class sh/ory/oryclient/OryClient : sh/ory/oryclient/OryClientApi {
+	public fun <init> (Lsh/ory/oryclient/OryClientConfiguration;)V
+	public fun authenticateWithDevice (Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun continueExpiredLoginFlow (Ljava/lang/String;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun continueExpiredRecoveryFlow (Ljava/lang/String;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun continueExpiredRegistrationFlow (Ljava/lang/String;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun continueExpiredSettingsFlow (Ljava/lang/String;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun continueExpiredVerificationFlow (Ljava/lang/String;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun createLoginFlow (Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun createRecoveryFlow (Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun createRegistrationFlow (Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun createSettingsFlow (Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun createVerificationFlow (Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun currentAuthenticationState (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun currentSession (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deviceEnrollment (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deviceEnrollment (Lsh/ory/oryclient/OrySession;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun enrollDevice (Ljava/lang/String;Lsh/ory/oryclient/OryDeviceProtection;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun enrolledDevices (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun forgetDevice (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAuthenticationState ()Lkotlinx/coroutines/flow/Flow;
+	public fun getAvailableDeviceAuthenticationMethods ()Ljava/util/Set;
+	public final fun getConfiguration ()Lsh/ory/oryclient/OryClientConfiguration;
+	public fun getLoginFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getPinPolicy ()Lsh/ory/oryclient/OryPinPolicy;
+	public fun getRecoveryFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getRegistrationFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSettingsFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getVerificationFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun isDeviceAuthenticationAvailable ()Z
+	public fun loginWithDevice (Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun logout (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeDevice (Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeDevice (Lsh/ory/oryclient/OryEnrolledDevice;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resetDevicePIN (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun submitLoginFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun submitRecoveryFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun submitRegistrationFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun submitSettingsFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun submitVerificationFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class sh/ory/oryclient/OryClientApi : sh/ory/oryclient/OryDeviceCapabilities, sh/ory/oryclient/OryDeviceEnrollment, sh/ory/oryclient/OryDeviceLogin, sh/ory/oryclient/OryDeviceManagement, sh/ory/oryclient/OryDeviceStepUp, sh/ory/oryclient/OryLoginFlow, sh/ory/oryclient/OryRecoveryFlow, sh/ory/oryclient/OryRegistrationFlow, sh/ory/oryclient/OrySessionManagement, sh/ory/oryclient/OrySettingsFlow, sh/ory/oryclient/OryVerificationFlow {
+}
+
+public final class sh/ory/oryclient/OryClientApi$DefaultImpls {
+	public static fun authenticateWithDevice (Lsh/ory/oryclient/OryClientApi;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun continueExpiredLoginFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun continueExpiredRecoveryFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun continueExpiredRegistrationFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun continueExpiredSettingsFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun continueExpiredVerificationFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun currentAuthenticationState (Lsh/ory/oryclient/OryClientApi;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun deviceEnrollment (Lsh/ory/oryclient/OryClientApi;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun deviceEnrollment (Lsh/ory/oryclient/OryClientApi;Lsh/ory/oryclient/OrySession;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun enrollDevice (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lsh/ory/oryclient/OryDeviceProtection;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun enrolledDevices (Lsh/ory/oryclient/OryClientApi;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun forgetDevice (Lsh/ory/oryclient/OryClientApi;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAuthenticationState (Lsh/ory/oryclient/OryClientApi;)Lkotlinx/coroutines/flow/Flow;
+	public static fun getAvailableDeviceAuthenticationMethods (Lsh/ory/oryclient/OryClientApi;)Ljava/util/Set;
+	public static fun getLoginFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getPinPolicy (Lsh/ory/oryclient/OryClientApi;)Lsh/ory/oryclient/OryPinPolicy;
+	public static fun getRecoveryFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getRegistrationFlow (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun isDeviceAuthenticationAvailable (Lsh/ory/oryclient/OryClientApi;)Z
+	public static fun loginWithDevice (Lsh/ory/oryclient/OryClientApi;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun removeDevice (Lsh/ory/oryclient/OryClientApi;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun removeDevice (Lsh/ory/oryclient/OryClientApi;Lsh/ory/oryclient/OryEnrolledDevice;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun resetDevicePIN (Lsh/ory/oryclient/OryClientApi;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryClientConfiguration {
+	public fun <init> (Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lsh/ory/oryclient/OrySessionStorage;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Lsh/ory/oryclient/OrySessionStorage;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getOkHttpClient ()Lokhttp3/OkHttpClient;
+	public final fun getPinPolicy ()Lsh/ory/oryclient/OryPinPolicy;
+	public final fun getProjectUrl ()Ljava/lang/String;
+	public final fun getSendsInstallationId ()Z
+	public final fun getSessionStorage ()Lsh/ory/oryclient/OrySessionStorage;
+}
+
+public final class sh/ory/oryclient/OryClientConfiguration$Options {
+	public final fun getBiometricPromptCancelLabel ()Ljava/lang/String;
+	public final fun getBiometricPromptSubtitle ()Ljava/lang/String;
+	public final fun getBiometricPromptTitle ()Ljava/lang/String;
+	public final fun getContext ()Landroid/content/Context;
+	public final fun getOkHttpClient ()Lokhttp3/OkHttpClient;
+	public final fun getPinPolicy ()Lsh/ory/oryclient/OryPinPolicy;
+	public final fun getSendsInstallationId ()Z
+	public final fun setBiometricPromptCancelLabel (Ljava/lang/String;)V
+	public final fun setBiometricPromptSubtitle (Ljava/lang/String;)V
+	public final fun setBiometricPromptTitle (Ljava/lang/String;)V
+	public final fun setContext (Landroid/content/Context;)V
+	public final fun setOkHttpClient (Lokhttp3/OkHttpClient;)V
+	public final fun setPinPolicy (Lsh/ory/oryclient/OryPinPolicy;)V
+	public final fun setSendsInstallationId (Z)V
+}
+
+public abstract class sh/ory/oryclient/OryClientException : java/lang/Exception {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun localizedDescription (Landroid/content/Context;)Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryClientException$AddressVerificationRequired : sh/ory/oryclient/OryClientException {
+	public fun <init> (Lsh/ory/oryclient/OryVerificationHandle;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getVerification ()Lsh/ory/oryclient/OryVerificationHandle;
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$CaptchaRequired : sh/ory/oryclient/OryClientException {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public abstract class sh/ory/oryclient/OryClientException$DeviceAuthentication : sh/ory/oryclient/OryClientException {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$BiometricsChanged : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$BiometricsUnavailable : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$Cancelled : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$EnrolledForAnotherAccount : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$Failed : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> (Ljava/lang/Throwable;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$InvalidPin : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$NotEnabled : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$NotEnrolled : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$OperationInProgress : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$PinRequired : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$StepUpAfterEnrollmentFailed : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> (Lsh/ory/oryclient/OryClientException;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getCause ()Ljava/lang/Throwable;
+	public fun getCause ()Lsh/ory/oryclient/OryClientException;
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$Unavailable : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$FlowExpired : sh/ory/oryclient/OryClientException {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReplacementFlowId ()Ljava/lang/String;
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$Network : sh/ory/oryclient/OryClientException {
+	public fun <init> (Ljava/lang/Throwable;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$NotAuthenticated : sh/ory/oryclient/OryClientException {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$PinPolicyViolation : sh/ory/oryclient/OryClientException {
+	public fun <init> (Lsh/ory/oryclient/OryPinPolicy$Violation;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getViolation ()Lsh/ory/oryclient/OryPinPolicy$Violation;
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$RateLimited : sh/ory/oryclient/OryClientException {
+	public fun <init> (Ljava/lang/Long;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRetryAfterSeconds ()Ljava/lang/Long;
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$ReauthenticationRequired : sh/ory/oryclient/OryClientException {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$SecondFactorEnrollmentRequired : sh/ory/oryclient/OryClientException {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$SecondFactorRequired : sh/ory/oryclient/OryClientException {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$Server : sh/ory/oryclient/OryClientException {
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorId-lHafmLg ()Ljava/lang/String;
+	public final fun getMessages ()Ljava/util/List;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$SessionExpired : sh/ory/oryclient/OryClientException {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$Storage : sh/ory/oryclient/OryClientException {
+	public fun <init> (Ljava/lang/Throwable;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$UnexpectedResponse : sh/ory/oryclient/OryClientException {
+	public fun <init> (Ljava/lang/Throwable;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryDeviceAuthenticationMethod {
+	public static final field Companion Lsh/ory/oryclient/OryDeviceAuthenticationMethod$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryDeviceAuthenticationMethod;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryDeviceAuthenticationMethod$Companion {
+	public final fun getBiometric-5vrnALY ()Ljava/lang/String;
+	public final fun getPin-5vrnALY ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryDeviceCapabilities {
+	public fun getAvailableDeviceAuthenticationMethods ()Ljava/util/Set;
+	public fun isDeviceAuthenticationAvailable ()Z
+}
+
+public final class sh/ory/oryclient/OryDeviceCapabilities$DefaultImpls {
+	public static fun getAvailableDeviceAuthenticationMethods (Lsh/ory/oryclient/OryDeviceCapabilities;)Ljava/util/Set;
+	public static fun isDeviceAuthenticationAvailable (Lsh/ory/oryclient/OryDeviceCapabilities;)Z
+}
+
+public abstract interface class sh/ory/oryclient/OryDeviceEnrollment {
+	public fun deviceEnrollment (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deviceEnrollment (Lsh/ory/oryclient/OrySession;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun enrollDevice (Ljava/lang/String;Lsh/ory/oryclient/OryDeviceProtection;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun enrollDevice$default (Lsh/ory/oryclient/OryDeviceEnrollment;Ljava/lang/String;Lsh/ory/oryclient/OryDeviceProtection;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun getPinPolicy ()Lsh/ory/oryclient/OryPinPolicy;
+}
+
+public final class sh/ory/oryclient/OryDeviceEnrollment$DefaultImpls {
+	public static fun deviceEnrollment (Lsh/ory/oryclient/OryDeviceEnrollment;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun deviceEnrollment (Lsh/ory/oryclient/OryDeviceEnrollment;Lsh/ory/oryclient/OrySession;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun enrollDevice (Lsh/ory/oryclient/OryDeviceEnrollment;Ljava/lang/String;Lsh/ory/oryclient/OryDeviceProtection;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun enrollDevice$default (Lsh/ory/oryclient/OryDeviceEnrollment;Ljava/lang/String;Lsh/ory/oryclient/OryDeviceProtection;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static fun getPinPolicy (Lsh/ory/oryclient/OryDeviceEnrollment;)Lsh/ory/oryclient/OryPinPolicy;
+}
+
+public abstract class sh/ory/oryclient/OryDeviceEnrollmentState {
+}
+
+public final class sh/ory/oryclient/OryDeviceEnrollmentState$Enrolled : sh/ory/oryclient/OryDeviceEnrollmentState {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUserVerification-vc3uQQQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryDeviceEnrollmentState$EnrolledForAnotherAccount : sh/ory/oryclient/OryDeviceEnrollmentState {
+	public static final field INSTANCE Lsh/ory/oryclient/OryDeviceEnrollmentState$EnrolledForAnotherAccount;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryDeviceEnrollmentState$NotEnrolled : sh/ory/oryclient/OryDeviceEnrollmentState {
+	public static final field INSTANCE Lsh/ory/oryclient/OryDeviceEnrollmentState$NotEnrolled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryDeviceLogin {
+	public fun loginWithDevice (Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun loginWithDevice$default (Lsh/ory/oryclient/OryDeviceLogin;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryDeviceLogin$DefaultImpls {
+	public static fun loginWithDevice (Lsh/ory/oryclient/OryDeviceLogin;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun loginWithDevice$default (Lsh/ory/oryclient/OryDeviceLogin;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class sh/ory/oryclient/OryDeviceManagement {
+	public fun enrolledDevices (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun forgetDevice (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeDevice (Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeDevice (Lsh/ory/oryclient/OryEnrolledDevice;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun removeDevice$default (Lsh/ory/oryclient/OryDeviceManagement;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun removeDevice$default (Lsh/ory/oryclient/OryDeviceManagement;Lsh/ory/oryclient/OryEnrolledDevice;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun resetDevicePIN (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryDeviceManagement$DefaultImpls {
+	public static fun enrolledDevices (Lsh/ory/oryclient/OryDeviceManagement;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun forgetDevice (Lsh/ory/oryclient/OryDeviceManagement;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun removeDevice (Lsh/ory/oryclient/OryDeviceManagement;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun removeDevice (Lsh/ory/oryclient/OryDeviceManagement;Lsh/ory/oryclient/OryEnrolledDevice;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun removeDevice$default (Lsh/ory/oryclient/OryDeviceManagement;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun removeDevice$default (Lsh/ory/oryclient/OryDeviceManagement;Lsh/ory/oryclient/OryEnrolledDevice;Landroidx/fragment/app/FragmentActivity;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static fun resetDevicePIN (Lsh/ory/oryclient/OryDeviceManagement;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract class sh/ory/oryclient/OryDeviceProtection {
+}
+
+public final class sh/ory/oryclient/OryDeviceProtection$Biometrics : sh/ory/oryclient/OryDeviceProtection {
+	public static final field INSTANCE Lsh/ory/oryclient/OryDeviceProtection$Biometrics;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryDeviceProtection$None : sh/ory/oryclient/OryDeviceProtection {
+	public static final field INSTANCE Lsh/ory/oryclient/OryDeviceProtection$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryDeviceProtection$Pin : sh/ory/oryclient/OryDeviceProtection {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPin ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryDeviceStepUp {
+	public fun authenticateWithDevice (Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun authenticateWithDevice$default (Lsh/ory/oryclient/OryDeviceStepUp;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryDeviceStepUp$DefaultImpls {
+	public static fun authenticateWithDevice (Lsh/ory/oryclient/OryDeviceStepUp;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun authenticateWithDevice$default (Lsh/ory/oryclient/OryDeviceStepUp;Landroidx/fragment/app/FragmentActivity;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryDeviceUserVerification {
+	public static final field Companion Lsh/ory/oryclient/OryDeviceUserVerification$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryDeviceUserVerification;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryDeviceUserVerification$Companion {
+	public final fun getNone-vc3uQQQ ()Ljava/lang/String;
+	public final fun getPin-vc3uQQQ ()Ljava/lang/String;
+	public final fun getPlatform-vc3uQQQ ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryEnrolledDevice {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClientKeyId ()Ljava/lang/String;
+	public final fun getEnrolledAt ()Ljava/time/Instant;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPlatform-ALc6Gxc ()Ljava/lang/String;
+	public final fun getUserVerification-vc3uQQQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isCurrentDevice ()Z
+	public final fun isLocked ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryEnrolledDevice$Platform {
+	public static final field Companion Lsh/ory/oryclient/OryEnrolledDevice$Platform$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryEnrolledDevice$Platform;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryEnrolledDevice$Platform$Companion {
+	public final fun getAndroid-ALc6Gxc ()Ljava/lang/String;
+	public final fun getIOS-ALc6Gxc ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryErrorId {
+	public static final field Companion Lsh/ory/oryclient/OryErrorId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryErrorId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryErrorId$Companion {
+	public final fun getBrowserLocationChangeRequired-bzBbVXg ()Ljava/lang/String;
+	public final fun getIdentityDisabled-bzBbVXg ()Ljava/lang/String;
+	public final fun getSecurityCsrfViolation-bzBbVXg ()Ljava/lang/String;
+	public final fun getSecurityIdentityMismatch-bzBbVXg ()Ljava/lang/String;
+	public final fun getSelfServiceFlowDisabled-bzBbVXg ()Ljava/lang/String;
+	public final fun getSelfServiceFlowExpired-bzBbVXg ()Ljava/lang/String;
+	public final fun getSelfServiceFlowReplaced-bzBbVXg ()Ljava/lang/String;
+	public final fun getSelfServiceFlowReturnToForbidden-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionAal1Required-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionAal2EnrollmentRequired-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionAal2Required-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionAlreadyAvailable-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionCredentialRequired-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionInactive-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionRefreshRequired-bzBbVXg ()Ljava/lang/String;
+	public final fun getSessionVerifiedAddressRequired-bzBbVXg ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFieldName {
+	public static final field Companion Lsh/ory/oryclient/OryFieldName$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryFieldName;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getWireName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFieldName$Companion {
+	public final fun getCode-lNAbgz0 ()Ljava/lang/String;
+	public final fun getCsrfToken-lNAbgz0 ()Ljava/lang/String;
+	public final fun getEmail-lNAbgz0 ()Ljava/lang/String;
+	public final fun getIdentifier-lNAbgz0 ()Ljava/lang/String;
+	public final fun getLookupSecret-lNAbgz0 ()Ljava/lang/String;
+	public final fun getLookupSecretConfirm-lNAbgz0 ()Ljava/lang/String;
+	public final fun getLookupSecretDisable-lNAbgz0 ()Ljava/lang/String;
+	public final fun getLookupSecretRegenerate-lNAbgz0 ()Ljava/lang/String;
+	public final fun getLookupSecretReveal-lNAbgz0 ()Ljava/lang/String;
+	public final fun getMethod-lNAbgz0 ()Ljava/lang/String;
+	public final fun getPassword-lNAbgz0 ()Ljava/lang/String;
+	public final fun getProvider-lNAbgz0 ()Ljava/lang/String;
+	public final fun getResend-lNAbgz0 ()Ljava/lang/String;
+	public final fun getScreen-lNAbgz0 ()Ljava/lang/String;
+	public final fun getTotpCode-lNAbgz0 ()Ljava/lang/String;
+	public final fun getTotpUnlink-lNAbgz0 ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFlow {
+	public synthetic fun <init> (Ljava/lang/String;Lsh/ory/oryclient/OryFlowKind;Ljava/time/Instant;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;ZLjava/util/Set;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lsh/ory/oryclient/OryFlowKind;Ljava/time/Instant;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;ZLjava/util/Set;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun actions-fLovDSQ (Ljava/lang/String;)Ljava/util/List;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/List;
+	public final fun getActiveMethod-9Y-99Ag ()Ljava/lang/String;
+	public final fun getAvailableMethods ()Ljava/util/List;
+	public final fun getExpiresAt ()Ljava/time/Instant;
+	public final fun getFirstFactorDeviceMethods ()Ljava/util/Set;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKind ()Lsh/ory/oryclient/OryFlowKind;
+	public final fun getLookupSecretConfirmAction ()Lsh/ory/oryclient/OryInputField;
+	public final fun getLookupSecretDisableAction ()Lsh/ory/oryclient/OryInputField;
+	public final fun getLookupSecretRegenerateAction ()Lsh/ory/oryclient/OryInputField;
+	public final fun getLookupSecretRevealAction ()Lsh/ory/oryclient/OryInputField;
+	public final fun getLookupSecrets ()Ljava/util/List;
+	public final fun getMessages ()Ljava/util/List;
+	public final fun getNodes ()Ljava/util/List;
+	public final fun getPreviousStepAction ()Lsh/ory/oryclient/OryInputField;
+	public final fun getRequestedAal ()Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public final fun getRequiresCaptcha ()Z
+	public final fun getResendCodeAction ()Lsh/ory/oryclient/OryInputField;
+	public final fun getState-m2YohTw ()Ljava/lang/String;
+	public final fun getSubmittedIdentifier ()Ljava/lang/String;
+	public final fun getTotpSetup ()Lsh/ory/oryclient/OryTotpSetup;
+	public final fun getTotpUnlinkAction ()Lsh/ory/oryclient/OryInputField;
+	public fun hashCode ()I
+	public final fun isRefresh ()Z
+	public final fun makeValues ()Lsh/ory/oryclient/OryFormValues;
+	public final fun makeValues (Lsh/ory/oryclient/OryFormValues;)Lsh/ory/oryclient/OryFormValues;
+	public final fun nodes-fLovDSQ (Ljava/lang/String;)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFlowKind : java/lang/Enum {
+	public static final field LOGIN Lsh/ory/oryclient/OryFlowKind;
+	public static final field RECOVERY Lsh/ory/oryclient/OryFlowKind;
+	public static final field REGISTRATION Lsh/ory/oryclient/OryFlowKind;
+	public static final field SETTINGS Lsh/ory/oryclient/OryFlowKind;
+	public static final field VERIFICATION Lsh/ory/oryclient/OryFlowKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lsh/ory/oryclient/OryFlowKind;
+	public static fun values ()[Lsh/ory/oryclient/OryFlowKind;
+}
+
+public abstract interface class sh/ory/oryclient/OryFlowResult {
+}
+
+public final class sh/ory/oryclient/OryFlowResult$Pending : sh/ory/oryclient/OryFlowResult {
+	public fun <init> (Lsh/ory/oryclient/OryFlow;)V
+	public final fun component1 ()Lsh/ory/oryclient/OryFlow;
+	public final fun copy (Lsh/ory/oryclient/OryFlow;)Lsh/ory/oryclient/OryFlowResult$Pending;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryFlowResult$Pending;Lsh/ory/oryclient/OryFlow;ILjava/lang/Object;)Lsh/ory/oryclient/OryFlowResult$Pending;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFlow ()Lsh/ory/oryclient/OryFlow;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFlowResult$Success : sh/ory/oryclient/OryFlowResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lsh/ory/oryclient/OryFlowResult$Success;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryFlowResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Lsh/ory/oryclient/OryFlowResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFlowState {
+	public static final field Companion Lsh/ory/oryclient/OryFlowState$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryFlowState;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFlowState$Companion {
+	public final fun getChooseMethod-RQ9poN0 ()Ljava/lang/String;
+	public final fun getPassedChallenge-RQ9poN0 ()Ljava/lang/String;
+	public final fun getRecoveryAwaitingAddress-RQ9poN0 ()Ljava/lang/String;
+	public final fun getRecoveryAwaitingAddressChoice-RQ9poN0 ()Ljava/lang/String;
+	public final fun getRecoveryAwaitingCode-RQ9poN0 ()Ljava/lang/String;
+	public final fun getRecoveryConfirmingAddress-RQ9poN0 ()Ljava/lang/String;
+	public final fun getSentEmail-RQ9poN0 ()Ljava/lang/String;
+	public final fun getShowForm-RQ9poN0 ()Ljava/lang/String;
+	public final fun getSuccess-RQ9poN0 ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryFormValues {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Lsh/ory/oryclient/OryInputField;)Ljava/lang/String;
+	public final fun get-04VjqaM (Ljava/lang/String;)Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun with (Lsh/ory/oryclient/OryInputField;Ljava/lang/String;)Lsh/ory/oryclient/OryFormValues;
+	public final fun with-PssDCiI (Ljava/lang/String;Ljava/lang/String;)Lsh/ory/oryclient/OryFormValues;
+}
+
+public final class sh/ory/oryclient/OryIdentity {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSchemaId ()Ljava/lang/String;
+	public final fun getTraitsJson ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryUiMessage;Ljava/lang/String;ZZLjava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryUiMessage;Ljava/lang/String;ZZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutocomplete-q55BQgk ()Ljava/lang/String;
+	public final fun getGroup-uetFPzw ()Ljava/lang/String;
+	public final fun getKind-XF3rOlk ()Ljava/lang/String;
+	public final fun getLabel ()Lsh/ory/oryclient/OryUiMessage;
+	public final fun getName-lNAbgz0 ()Ljava/lang/String;
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDisabled ()Z
+	public final fun isRequired ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField$Autocomplete {
+	public static final field Companion Lsh/ory/oryclient/OryInputField$Autocomplete$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryInputField$Autocomplete;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField$Autocomplete$Companion {
+	public final fun getCurrentPassword-IQPBwBU ()Ljava/lang/String;
+	public final fun getEmail-IQPBwBU ()Ljava/lang/String;
+	public final fun getNewPassword-IQPBwBU ()Ljava/lang/String;
+	public final fun getOneTimeCode-IQPBwBU ()Ljava/lang/String;
+	public final fun getTelephone-IQPBwBU ()Ljava/lang/String;
+	public final fun getUrl-IQPBwBU ()Ljava/lang/String;
+	public final fun getUsername-IQPBwBU ()Ljava/lang/String;
+	public final fun getUsernameWebauthn-IQPBwBU ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField$Kind {
+	public static final field Companion Lsh/ory/oryclient/OryInputField$Kind$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryInputField$Kind;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public static final fun isSubmit-impl (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField$Kind$Companion {
+	public final fun getButton-XF3rOlk ()Ljava/lang/String;
+	public final fun getCheckbox-XF3rOlk ()Ljava/lang/String;
+	public final fun getDate-XF3rOlk ()Ljava/lang/String;
+	public final fun getDatetimeLocal-XF3rOlk ()Ljava/lang/String;
+	public final fun getEmail-XF3rOlk ()Ljava/lang/String;
+	public final fun getHidden-XF3rOlk ()Ljava/lang/String;
+	public final fun getNumber-XF3rOlk ()Ljava/lang/String;
+	public final fun getPassword-XF3rOlk ()Ljava/lang/String;
+	public final fun getSubmit-XF3rOlk ()Ljava/lang/String;
+	public final fun getTelephone-XF3rOlk ()Ljava/lang/String;
+	public final fun getText-XF3rOlk ()Ljava/lang/String;
+	public final fun getUrl-XF3rOlk ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField$Option {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInstallationId {
+	public static final field INSTANCE Lsh/ory/oryclient/OryInstallationId;
+	public final fun current (Landroid/content/Context;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class sh/ory/oryclient/OryJsonValue {
+}
+
+public final class sh/ory/oryclient/OryJsonValue$ArrayValue : sh/ory/oryclient/OryJsonValue {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lsh/ory/oryclient/OryJsonValue$ArrayValue;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryJsonValue$ArrayValue;Ljava/util/List;ILjava/lang/Object;)Lsh/ory/oryclient/OryJsonValue$ArrayValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValues ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryJsonValue$BooleanValue : sh/ory/oryclient/OryJsonValue {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lsh/ory/oryclient/OryJsonValue$BooleanValue;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryJsonValue$BooleanValue;ZILjava/lang/Object;)Lsh/ory/oryclient/OryJsonValue$BooleanValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryJsonValue$DoubleValue : sh/ory/oryclient/OryJsonValue {
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lsh/ory/oryclient/OryJsonValue$DoubleValue;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryJsonValue$DoubleValue;DILjava/lang/Object;)Lsh/ory/oryclient/OryJsonValue$DoubleValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryJsonValue$IntValue : sh/ory/oryclient/OryJsonValue {
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Lsh/ory/oryclient/OryJsonValue$IntValue;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryJsonValue$IntValue;JILjava/lang/Object;)Lsh/ory/oryclient/OryJsonValue$IntValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryJsonValue$Null : sh/ory/oryclient/OryJsonValue {
+	public static final field INSTANCE Lsh/ory/oryclient/OryJsonValue$Null;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryJsonValue$ObjectValue : sh/ory/oryclient/OryJsonValue {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lsh/ory/oryclient/OryJsonValue$ObjectValue;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryJsonValue$ObjectValue;Ljava/util/Map;ILjava/lang/Object;)Lsh/ory/oryclient/OryJsonValue$ObjectValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValues ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryJsonValue$StringValue : sh/ory/oryclient/OryJsonValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lsh/ory/oryclient/OryJsonValue$StringValue;
+	public static synthetic fun copy$default (Lsh/ory/oryclient/OryJsonValue$StringValue;Ljava/lang/String;ILjava/lang/Object;)Lsh/ory/oryclient/OryJsonValue$StringValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryKeystoreSessionStorage : sh/ory/oryclient/OrySessionStorage {
+	public fun <init> (Landroid/content/Context;Ljava/lang/String;)V
+	public fun <init> (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun sessionToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun store (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class sh/ory/oryclient/OryLoginFlow {
+	public fun continueExpiredLoginFlow (Ljava/lang/String;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredLoginFlow$default (Lsh/ory/oryclient/OryLoginFlow;Ljava/lang/String;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun createLoginFlow (Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun createLoginFlow$default (Lsh/ory/oryclient/OryLoginFlow;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun getLoginFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun submitLoginFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryLoginFlow$DefaultImpls {
+	public static fun continueExpiredLoginFlow (Lsh/ory/oryclient/OryLoginFlow;Ljava/lang/String;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredLoginFlow$default (Lsh/ory/oryclient/OryLoginFlow;Ljava/lang/String;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun createLoginFlow$default (Lsh/ory/oryclient/OryLoginFlow;Lsh/ory/oryclient/OryLoginFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static fun getLoginFlow (Lsh/ory/oryclient/OryLoginFlow;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryLoginFlowOptions {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAal ()Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public final fun getRefresh ()Z
+	public fun hashCode ()I
+	public final fun setAal (Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;)V
+	public final fun setRefresh (Z)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryLoginResult {
+	public fun <init> (Lsh/ory/oryclient/OrySession;Lsh/ory/oryclient/OryVerificationHandle;Lsh/ory/oryclient/OrySettingsHandle;)V
+	public synthetic fun <init> (Lsh/ory/oryclient/OrySession;Lsh/ory/oryclient/OryVerificationHandle;Lsh/ory/oryclient/OrySettingsHandle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSecondFactorEnrollment ()Lsh/ory/oryclient/OrySettingsHandle;
+	public final fun getSession ()Lsh/ory/oryclient/OrySession;
+	public final fun getVerification ()Lsh/ory/oryclient/OryVerificationHandle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryLookupSecret {
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/time/Instant;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getUsedAt ()Ljava/time/Instant;
+	public fun hashCode ()I
+	public final fun isUsed ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryNode {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lsh/ory/oryclient/OryNodeContent;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lsh/ory/oryclient/OryNodeContent;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Lsh/ory/oryclient/OryNodeContent;
+	public final fun getGroup-uetFPzw ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputField ()Lsh/ory/oryclient/OryInputField;
+	public final fun getMessages ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryNodeContent {
+}
+
+public final class sh/ory/oryclient/OryNodeContent$Image : sh/ory/oryclient/OryNodeContent {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryNodeContent$Input : sh/ory/oryclient/OryNodeContent {
+	public fun <init> (Lsh/ory/oryclient/OryInputField;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getField ()Lsh/ory/oryclient/OryInputField;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryNodeContent$Link : sh/ory/oryclient/OryNodeContent {
+	public fun <init> (Lsh/ory/oryclient/OryUiMessage;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Lsh/ory/oryclient/OryUiMessage;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryNodeContent$Text : sh/ory/oryclient/OryNodeContent {
+	public fun <init> (Lsh/ory/oryclient/OryUiMessage;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Lsh/ory/oryclient/OryUiMessage;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryNodeGroup {
+	public static final field Companion Lsh/ory/oryclient/OryNodeGroup$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryNodeGroup;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryNodeGroup$Companion {
+	public final fun getCaptcha-uetFPzw ()Ljava/lang/String;
+	public final fun getCode-uetFPzw ()Ljava/lang/String;
+	public final fun getDefault-uetFPzw ()Ljava/lang/String;
+	public final fun getDeviceAuthn-uetFPzw ()Ljava/lang/String;
+	public final fun getIdentifierFirst-uetFPzw ()Ljava/lang/String;
+	public final fun getLink-uetFPzw ()Ljava/lang/String;
+	public final fun getLookupSecret-uetFPzw ()Ljava/lang/String;
+	public final fun getOauth2Consent-uetFPzw ()Ljava/lang/String;
+	public final fun getOidc-uetFPzw ()Ljava/lang/String;
+	public final fun getPasskey-uetFPzw ()Ljava/lang/String;
+	public final fun getPassword-uetFPzw ()Ljava/lang/String;
+	public final fun getProfile-uetFPzw ()Ljava/lang/String;
+	public final fun getSaml-uetFPzw ()Ljava/lang/String;
+	public final fun getTotp-uetFPzw ()Ljava/lang/String;
+	public final fun getWebauthn-uetFPzw ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryPendingStep {
+}
+
+public final class sh/ory/oryclient/OryPendingStep$SecondFactor : sh/ory/oryclient/OryPendingStep {
+	public static final field INSTANCE Lsh/ory/oryclient/OryPendingStep$SecondFactor;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryPendingStep$SecondFactorEnrollment : sh/ory/oryclient/OryPendingStep {
+	public fun <init> (Lsh/ory/oryclient/OrySettingsHandle;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSettings ()Lsh/ory/oryclient/OrySettingsHandle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryPinPolicy {
+	public static final field Companion Lsh/ory/oryclient/OryPinPolicy$Companion;
+	public static final field DEFAULT_MAXIMUM_LENGTH I
+	public static final field DEFAULT_MINIMUM_LENGTH I
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public final fun violation (Ljava/lang/String;)Lsh/ory/oryclient/OryPinPolicy$Violation;
+}
+
+public final class sh/ory/oryclient/OryPinPolicy$Companion {
+	public final fun getDefault ()Lsh/ory/oryclient/OryPinPolicy;
+}
+
+public abstract class sh/ory/oryclient/OryPinPolicy$Violation {
+}
+
+public final class sh/ory/oryclient/OryPinPolicy$Violation$Custom : sh/ory/oryclient/OryPinPolicy$Violation {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryPinPolicy$Violation$RepeatedCharacter : sh/ory/oryclient/OryPinPolicy$Violation {
+	public static final field INSTANCE Lsh/ory/oryclient/OryPinPolicy$Violation$RepeatedCharacter;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryPinPolicy$Violation$SequentialDigits : sh/ory/oryclient/OryPinPolicy$Violation {
+	public static final field INSTANCE Lsh/ory/oryclient/OryPinPolicy$Violation$SequentialDigits;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryPinPolicy$Violation$TooLong : sh/ory/oryclient/OryPinPolicy$Violation {
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaximumLength ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryPinPolicy$Violation$TooShort : sh/ory/oryclient/OryPinPolicy$Violation {
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMinimumLength ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryRecoveryFlow {
+	public fun continueExpiredRecoveryFlow (Ljava/lang/String;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredRecoveryFlow$default (Lsh/ory/oryclient/OryRecoveryFlow;Ljava/lang/String;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun createRecoveryFlow (Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun createRecoveryFlow$default (Lsh/ory/oryclient/OryRecoveryFlow;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun getRecoveryFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun submitRecoveryFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryRecoveryFlow$DefaultImpls {
+	public static fun continueExpiredRecoveryFlow (Lsh/ory/oryclient/OryRecoveryFlow;Ljava/lang/String;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredRecoveryFlow$default (Lsh/ory/oryclient/OryRecoveryFlow;Ljava/lang/String;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun createRecoveryFlow$default (Lsh/ory/oryclient/OryRecoveryFlow;Lsh/ory/oryclient/OryRecoveryFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static fun getRecoveryFlow (Lsh/ory/oryclient/OryRecoveryFlow;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryRecoveryFlowOptions {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryRecoveryResult {
+	public fun <init> (Lsh/ory/oryclient/OrySettingsHandle;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSettings ()Lsh/ory/oryclient/OrySettingsHandle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OryRegistrationFlow {
+	public fun continueExpiredRegistrationFlow (Ljava/lang/String;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredRegistrationFlow$default (Lsh/ory/oryclient/OryRegistrationFlow;Ljava/lang/String;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun createRegistrationFlow (Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun createRegistrationFlow$default (Lsh/ory/oryclient/OryRegistrationFlow;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun getRegistrationFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun submitRegistrationFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryRegistrationFlow$DefaultImpls {
+	public static fun continueExpiredRegistrationFlow (Lsh/ory/oryclient/OryRegistrationFlow;Ljava/lang/String;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredRegistrationFlow$default (Lsh/ory/oryclient/OryRegistrationFlow;Ljava/lang/String;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun createRegistrationFlow$default (Lsh/ory/oryclient/OryRegistrationFlow;Lsh/ory/oryclient/OryRegistrationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static fun getRegistrationFlow (Lsh/ory/oryclient/OryRegistrationFlow;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryRegistrationFlowOptions {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryRegistrationResult {
+	public fun <init> (Lsh/ory/oryclient/OryIdentity;Lsh/ory/oryclient/OryAuthenticatedSession;Lsh/ory/oryclient/OryVerificationHandle;)V
+	public synthetic fun <init> (Lsh/ory/oryclient/OryIdentity;Lsh/ory/oryclient/OryAuthenticatedSession;Lsh/ory/oryclient/OryVerificationHandle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIdentity ()Lsh/ory/oryclient/OryIdentity;
+	public final fun getSession ()Lsh/ory/oryclient/OryAuthenticatedSession;
+	public final fun getVerification ()Lsh/ory/oryclient/OryVerificationHandle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OrySession {
+	public fun <init> (Ljava/lang/String;ZLjava/time/Instant;Ljava/time/Instant;Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;Lsh/ory/oryclient/OryIdentity;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthenticatedAt ()Ljava/time/Instant;
+	public final fun getAuthenticatorAssuranceLevel ()Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
+	public final fun getExpiresAt ()Ljava/time/Instant;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getIdentity ()Lsh/ory/oryclient/OryIdentity;
+	public fun hashCode ()I
+	public final fun isActive ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class sh/ory/oryclient/OrySessionManagement {
+	public fun currentAuthenticationState (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun currentSession (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAuthenticationState ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun logout (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OrySessionManagement$DefaultImpls {
+	public static fun currentAuthenticationState (Lsh/ory/oryclient/OrySessionManagement;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAuthenticationState (Lsh/ory/oryclient/OrySessionManagement;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class sh/ory/oryclient/OrySessionStorage {
+	public abstract fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun sessionToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun store (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class sh/ory/oryclient/OrySettingsFlow {
+	public fun continueExpiredSettingsFlow (Ljava/lang/String;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredSettingsFlow$default (Lsh/ory/oryclient/OrySettingsFlow;Ljava/lang/String;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun createSettingsFlow (Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun createSettingsFlow$default (Lsh/ory/oryclient/OrySettingsFlow;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getSettingsFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun submitSettingsFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OrySettingsFlow$DefaultImpls {
+	public static fun continueExpiredSettingsFlow (Lsh/ory/oryclient/OrySettingsFlow;Ljava/lang/String;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredSettingsFlow$default (Lsh/ory/oryclient/OrySettingsFlow;Ljava/lang/String;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun createSettingsFlow$default (Lsh/ory/oryclient/OrySettingsFlow;Lsh/ory/oryclient/OrySettingsFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OrySettingsFlowOptions {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OrySettingsHandle {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFlowId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OrySettingsResult {
+	public synthetic fun <init> (Lsh/ory/oryclient/OryIdentity;Ljava/lang/String;Lsh/ory/oryclient/OryVerificationHandle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lsh/ory/oryclient/OryIdentity;Ljava/lang/String;Lsh/ory/oryclient/OryVerificationHandle;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChangedMethod-uetFPzw ()Ljava/lang/String;
+	public final fun getIdentity ()Lsh/ory/oryclient/OryIdentity;
+	public final fun getVerification ()Lsh/ory/oryclient/OryVerificationHandle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryTotpSetup {
+	public fun <init> ([BLjava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQrCodePng ()[B
+	public final fun getSecret ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryUiMessage {
+	public synthetic fun <init> (JLjava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Ljava/util/Map;
+	public final fun getId-JH2s9mE ()J
+	public final fun getKind-raWsUAs ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun localizedText (Landroid/content/Context;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryUiMessage$Kind {
+	public static final field Companion Lsh/ory/oryclient/OryUiMessage$Kind$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryUiMessage$Kind;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryUiMessage$Kind$Companion {
+	public final fun getError-raWsUAs ()Ljava/lang/String;
+	public final fun getInfo-raWsUAs ()Ljava/lang/String;
+	public final fun getSuccess-raWsUAs ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryUiMessageId {
+	public static final field Companion Lsh/ory/oryclient/OryUiMessageId$Companion;
+	public static final synthetic fun box-impl (J)Lsh/ory/oryclient/OryUiMessageId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class sh/ory/oryclient/OryUiMessageId$Companion {
+	public final fun getCaptchaFailed-JH2s9mE ()J
+	public final fun getInvalidCredentials-JH2s9mE ()J
+	public final fun getLoginCodeInvalidOrAlreadyUsed-JH2s9mE ()J
+	public final fun getLoginCodeSent-JH2s9mE ()J
+	public final fun getLoginCodeSentForAuthenticatedUser-JH2s9mE ()J
+	public final fun getRecoveryCodeInvalidOrAlreadyUsed-JH2s9mE ()J
+	public final fun getRecoveryCodeSent-JH2s9mE ()J
+	public final fun getRegistrationCodeSent-JH2s9mE ()J
+	public final fun getVerificationCodeInvalidOrAlreadyUsed-JH2s9mE ()J
+	public final fun getVerificationEmailCodeSent-JH2s9mE ()J
+	public final fun getVerificationPhoneCodeSent-JH2s9mE ()J
+}
+
+public abstract interface class sh/ory/oryclient/OryVerificationFlow {
+	public fun continueExpiredVerificationFlow (Ljava/lang/String;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredVerificationFlow$default (Lsh/ory/oryclient/OryVerificationFlow;Ljava/lang/String;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun createVerificationFlow (Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun createVerificationFlow$default (Lsh/ory/oryclient/OryVerificationFlow;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getVerificationFlow (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun submitVerificationFlow (Lsh/ory/oryclient/OryFlow;Lsh/ory/oryclient/OryFormValues;Lsh/ory/oryclient/OryInputField;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryVerificationFlow$DefaultImpls {
+	public static fun continueExpiredVerificationFlow (Lsh/ory/oryclient/OryVerificationFlow;Ljava/lang/String;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun continueExpiredVerificationFlow$default (Lsh/ory/oryclient/OryVerificationFlow;Ljava/lang/String;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun createVerificationFlow$default (Lsh/ory/oryclient/OryVerificationFlow;Lsh/ory/oryclient/OryVerificationFlowOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class sh/ory/oryclient/OryVerificationFlowOptions {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryVerificationHandle {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getFlowId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryVerificationResult {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

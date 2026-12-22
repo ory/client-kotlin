@@ -1,0 +1,23 @@
+{
+  "identity": {
+    "id": "identity-2",
+    "schema_id": "default",
+    "schema_url": "https://example.com/s",
+    "traits": { "email": "signed-in@example.com" }
+  },
+  "session": {
+    "id": "session-2",
+    "active": true,
+    "authenticator_assurance_level": "aal1",
+    "identity": {
+      "id": "identity-2",
+      "schema_id": "default",
+      "schema_url": "https://example.com/s",
+      "traits": { "email": "signed-in@example.com" }
+    }
+  },
+  "session_token": "ory_st_reg",
+  "continue_with": [
+    { "action": "set_ory_session_token", "ory_session_token": "ory_st_reg" }
+  ]
+}

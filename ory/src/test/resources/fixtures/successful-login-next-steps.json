@@ -1,0 +1,29 @@
+{
+  "session": {
+    "id": "session-1",
+    "active": true,
+    "authenticator_assurance_level": "aal1"
+  },
+  "session_token": "ory_st_next_steps",
+  "continue_with": [
+    {
+      "action": "set_ory_session_token",
+      "ory_session_token": "ory_st_next_steps"
+    },
+    {
+      "action": "show_verification_ui",
+      "flow": {
+        "id": "verification-1",
+        "verifiable_address": "user@example.com",
+        "url": "https://example.com/self-service/verification?flow=verification-1"
+      }
+    },
+    {
+      "action": "show_settings_ui",
+      "flow": {
+        "id": "settings-1",
+        "url": "https://example.com/self-service/settings?flow=settings-1"
+      }
+    }
+  ]
+}

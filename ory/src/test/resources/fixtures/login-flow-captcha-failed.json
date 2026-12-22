@@ -1,0 +1,161 @@
+{
+  "state": "choose_method",
+  "id": "login-captcha",
+  "type": "api",
+  "expires_at": "2030-01-01T00:00:00Z",
+  "issued_at": "2026-01-01T00:00:00Z",
+  "request_url": "https://example.com/self-service/login/api",
+  "ui": {
+    "action": "https://example.com/self-service/login?flow=login-captcha",
+    "method": "POST",
+    "nodes": [
+      {
+        "type": "input",
+        "group": "default",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "input",
+          "name": "csrf_token",
+          "type": "hidden",
+          "value": "csrf-abc",
+          "disabled": false
+        }
+      },
+      {
+        "type": "input",
+        "group": "password",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070004,
+            "text": "ID",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "identifier",
+          "type": "text",
+          "disabled": false,
+          "required": true
+        }
+      },
+      {
+        "type": "input",
+        "group": "password",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070001,
+            "text": "Password",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "password",
+          "type": "password",
+          "disabled": false,
+          "required": true
+        }
+      },
+      {
+        "type": "input",
+        "group": "password",
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1010022,
+            "text": "Sign in with password",
+            "type": "info"
+          }
+        },
+        "attributes": {
+          "node_type": "input",
+          "name": "method",
+          "type": "submit",
+          "value": "password",
+          "disabled": false
+        }
+      },
+      {
+        "type": "script",
+        "group": "captcha",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "script",
+          "id": "captcha_trigger_script",
+          "src": "/.well-known/ory/turnstile/captcha-trigger.js",
+          "async": true,
+          "referrerpolicy": "no-referrer",
+          "crossorigin": "anonymous",
+          "integrity": "",
+          "type": "text/javascript",
+          "nonce": "6c1b7f0e-3a8e-4a65-9a43-2f0b6b2f9d1e"
+        }
+      },
+      {
+        "type": "script",
+        "group": "captcha",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "script",
+          "id": "captcha_script",
+          "src": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=oryCaptchaTurnstileInit",
+          "async": true,
+          "referrerpolicy": "no-referrer",
+          "crossorigin": "anonymous",
+          "integrity": "",
+          "type": "text/javascript",
+          "nonce": "6c1b7f0e-3a8e-4a65-9a43-2f0b6b2f9d1e"
+        }
+      },
+      {
+        "type": "input",
+        "group": "captcha",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "input",
+          "name": "captcha_turnstile_options",
+          "type": "hidden",
+          "value": "{\"sitekey\":\"1x00000000000000000000AA\",\"theme\":\"light\",\"action\":\"login\",\"response_field_name\":\"transient_payload.captcha_turnstile_response\"}",
+          "disabled": false
+        }
+      },
+      {
+        "type": "div",
+        "group": "captcha",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "div",
+          "id": "captcha_turnstile_inject"
+        }
+      },
+      {
+        "type": "input",
+        "group": "captcha",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "input",
+          "name": "transient_payload.captcha_turnstile_response",
+          "type": "hidden",
+          "value": "",
+          "disabled": false
+        }
+      }
+    ],
+    "messages": [
+      {
+        "id": 4000038,
+        "text": "Captcha verification failed, please try again.",
+        "type": "error"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "settings-1",
+  "type": "api",
+  "expires_at": "2099-01-01T00:00:00Z",
+  "state": "show_form",
+  "identity": {
+    "id": "identity-1",
+    "schema_id": "default",
+    "traits": { "email": "user@example.com" }
+  },
+  "ui": {
+    "action": "https://example.com/self-service/settings?flow=settings-1",
+    "method": "POST",
+    "nodes": [
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": { "node_type": "input", "name": "deviceauthn_nonce", "type": "hidden", "value": "eyJub25jZSI6ImJtOXVZMlU9In0=" },
+        "messages": [],
+        "meta": {}
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": { "node_type": "input", "name": "deviceauthn_options", "type": "hidden", "value": "{\"first_factor_user_verification\":{\"Android\":[\"pin\",\"platform\"],\"iOS\":[\"pin\"]}}" },
+        "messages": [],
+        "meta": {}
+      }
+    ],
+    "messages": []
+  }
+}

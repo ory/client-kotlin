@@ -1,0 +1,16 @@
+{
+  "id": "recovery-1",
+  "type": "api",
+  "state": "passed_challenge",
+  "ui": {
+    "action": "https://example.com/self-service/recovery?flow=recovery-1",
+    "method": "POST",
+    "nodes": []
+  },
+  "continue_with": [
+    {
+      "action": "set_ory_session_token",
+      "ory_session_token": "ory_st_recovered"
+    }
+  ]
+}

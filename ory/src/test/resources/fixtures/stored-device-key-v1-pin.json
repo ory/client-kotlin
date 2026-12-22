@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "client_key_id": "fb81df1c9fe83bf12600b85f65ca7e7b78e62a98c85de7bea1b8d5d557182a1a",
+  "key_alias": "sh.ory.oryclient.device.ffcb92a7387d48dc67c4e48b396ec04fe477bb7fa877edbcd8a0486177337541.key.0c3d7c1e-52c5-4a0e-9c55-6c1f1f2f7a10",
+  "user_verification": "pin",
+  "identity_id": "7f1d2c3b-4a59-4687-9786-a5b4c3d2e1f0",
+  "pin_secret": {
+    "version": 1,
+    "salt": "SUXgUprSIDtj0gPtuOWk3w==",
+    "ctr_iv": "4olVX9dSNp0wjgtrabqBlA==",
+    "argon2_iterations": 2,
+    "argon2_memory_kib": 65536,
+    "argon2_parallelism": 1,
+    "sealing_key_alias": "sh.ory.oryclient.device.ffcb92a7387d48dc67c4e48b396ec04fe477bb7fa877edbcd8a0486177337541.pin.1a796688-7f89-457c-9846-8b7df175f46d",
+    "gcm_iv": "uzMtjXofJ+YCLIS5",
+    "sealed": "rp60SRFhpGIh6IJzQz0lG8OL1SDhGNa0c7mDJzeD1K+Q7FnigiHVdgJwVd8tYOiy"
+  }
+}

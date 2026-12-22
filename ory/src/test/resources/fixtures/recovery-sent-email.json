@@ -1,0 +1,54 @@
+{
+  "id": "recovery-1",
+  "type": "api",
+  "state": "sent_email",
+  "expires_at": "2030-01-01T00:00:00Z",
+  "ui": {
+    "action": "https://example.com/self-service/recovery?flow=recovery-1",
+    "method": "POST",
+    "messages": [
+      { "id": 1060003, "text": "An email containing a recovery code has been sent to the email address you provided.", "type": "info" }
+    ],
+    "nodes": [
+      {
+        "type": "input",
+        "group": "default",
+        "messages": [],
+        "meta": {},
+        "attributes": {
+          "node_type": "input",
+          "name": "csrf_token",
+          "type": "hidden",
+          "value": "csrf-abc",
+          "disabled": false
+        }
+      },
+      {
+        "type": "input",
+        "group": "code",
+        "messages": [],
+        "meta": { "label": { "id": 1070006, "text": "Recovery code", "type": "info" } },
+        "attributes": {
+          "node_type": "input",
+          "name": "code",
+          "type": "text",
+          "disabled": false,
+          "required": true
+        }
+      },
+      {
+        "type": "input",
+        "group": "code",
+        "messages": [],
+        "meta": { "label": { "id": 1070005, "text": "Submit", "type": "info" } },
+        "attributes": {
+          "node_type": "input",
+          "name": "method",
+          "type": "submit",
+          "value": "code",
+          "disabled": false
+        }
+      }
+    ]
+  }
+}

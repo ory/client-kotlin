@@ -1,0 +1,39 @@
+{
+  "id": "settings-1",
+  "type": "api",
+  "expires_at": "2099-01-01T00:00:00Z",
+  "state": "success",
+  "identity": {
+    "id": "identity-1",
+    "schema_id": "default",
+    "traits": { "email": "user@example.com" }
+  },
+  "ui": {
+    "action": "https://example.com/self-service/settings?flow=settings-1",
+    "method": "POST",
+    "nodes": [
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": { "node_type": "input", "name": "deviceauthn_nonce", "type": "hidden", "value": "eyJub25jZSI6ImJtOXVZMlV5In0=" },
+        "messages": [],
+        "meta": {}
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": { "node_type": "input", "name": "deviceauthn_remove", "type": "submit", "value": "key-older" },
+        "messages": [],
+        "meta": { "label": { "id": 1050021, "text": "Remove DeviceAuthn key", "type": "info", "context": { "client_key_id": "key-older", "device_name": "Pixel 8", "device_type": "Android", "state": "confirmed", "user_verification": "none", "version": 1 } } }
+      },
+      {
+        "type": "input",
+        "group": "deviceauthn",
+        "attributes": { "node_type": "input", "name": "deviceauthn_remove", "type": "submit", "value": "key-new" },
+        "messages": [],
+        "meta": { "label": { "id": 1050021, "text": "Remove DeviceAuthn key", "type": "info", "context": { "client_key_id": "key-new", "device_name": "Pixel 9", "device_type": "Android", "state": "confirmed", "user_verification": "none", "version": 1 } } }
+      }
+    ],
+    "messages": [{ "id": 1050001, "text": "Your changes have been saved!", "type": "success" }]
+  }
+}

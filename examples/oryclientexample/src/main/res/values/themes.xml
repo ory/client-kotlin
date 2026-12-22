@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- An AppCompat theme: below Android 9 the biometric prompt is an AppCompat dialog. -->
+    <style name="Theme.OryClientExample" parent="Theme.AppCompat.Light.NoActionBar" />
+</resources>

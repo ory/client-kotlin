@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "id": "identity-1",
+    "schema_id": "default",
+    "schema_url": "https://example.com/s",
+    "traits": { "email": "user@example.com" }
+  },
+  "continue_with": [
+    {
+      "action": "show_verification_ui",
+      "flow": {
+        "id": "verify-1",
+        "verifiable_address": "user@example.com",
+        "url": "https://example.com/self-service/verification?flow=verify-1"
+      }
+    }
+  ]
+}

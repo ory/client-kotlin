@@ -1,0 +1,10 @@
+{
+  "error": {
+    "id": "session_refresh_required",
+    "code": 403,
+    "status": "Forbidden",
+    "reason": "The login session is too old and thus not allowed to update these fields. Please re-authenticate.",
+    "message": "The requested action was forbidden"
+  },
+  "redirect_browser_to": "https://example.com/self-service/login/browser?refresh=true"
+}
