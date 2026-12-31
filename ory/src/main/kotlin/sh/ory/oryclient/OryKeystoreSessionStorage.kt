@@ -1,11 +1,8 @@
 package sh.ory.oryclient
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
-import java.io.IOException
-import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.util.Base64
 import javax.crypto.AEADBadTagException
@@ -15,15 +12,16 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import sh.ory.oryclient.internal.NoBackupFile
 import sh.ory.oryclient.internal.ProjectScope
 
 /**
  * The default [OrySessionStorage]: the token is encrypted with an AES-GCM key
  * that lives in the Android Keystore (hardware-backed where available) and
- * never leaves it; the ciphertext sits in app-private [SharedPreferences].
+ * never leaves it; the ciphertext sits in a file in [Context.getNoBackupFilesDir],
+ * which Auto Backup and a transfer to a new device leave out.
  *
- * Keystore keys survive neither uninstall nor a backup restore to another
- * device, so a ciphertext whose key is gone, that is malformed, or that fails
+ * A ciphertext whose key is gone, that is malformed, or that fails
  * authentication means "no session": it is removed and `null` is returned.
  * Any other Keystore failure, such as a Keystore that is temporarily
  * unavailable, throws and keeps the token, so it does not sign the user out.
@@ -33,18 +31,18 @@ import sh.ory.oryclient.internal.ProjectScope
  * val custom = OryKeystoreSessionStorage(context, "acme.key", "acme")   // names you manage
  * ```
  *
+ * Version 0.1.0 kept the ciphertext in SharedPreferences. A storage with the same
+ * names moves it to the file on first use, so users stay signed in.
  */
-public class OryKeystoreSessionStorage private constructor(
+public class OryKeystoreSessionStorage internal constructor(
     context: Context,
     private val keyAlias: String,
-    preferencesName: String,
-    private val removesUnscopedStorage: Boolean,
+    fileName: String,
     private val loadKeyStore: () -> KeyStore,
 ) : OrySessionStorage {
 
     /**
-     * Creates a storage under a Keystore key alias and a SharedPreferences file you
-     * choose.
+     * Creates a storage under a Keystore key alias and a file name you choose.
      *
      * Use this only when you manage the storage layout yourself. Keeping both names
      * unique per Ory project is then your responsibility: two clients given the same
@@ -52,36 +50,21 @@ public class OryKeystoreSessionStorage private constructor(
      *
      * @param context Any context; only its application context is kept.
      * @param keyAlias The Android Keystore alias of the AES key that encrypts the token.
-     * @param preferencesName The name of the app-private SharedPreferences file that
-     *   holds the ciphertext. Must not contain a path separator.
+     * @param fileName The name of the file in [Context.getNoBackupFilesDir] that holds
+     *   the ciphertext. Must not contain a path separator. Pass the `preferencesName`
+     *   you used with version 0.1.0 to keep its token.
      */
-    public constructor(context: Context, keyAlias: String, preferencesName: String) : this(
-        context,
-        keyAlias,
-        preferencesName,
-        removesUnscopedStorage = false,
-        loadKeyStore = ::androidKeyStore,
-    )
-
-    internal constructor(
-        context: Context,
-        keyAlias: String,
-        preferencesName: String,
-        loadKeyStore: () -> KeyStore,
-    ) : this(context, keyAlias, preferencesName, removesUnscopedStorage = false, loadKeyStore = loadKeyStore)
+    public constructor(context: Context, keyAlias: String, fileName: String) :
+        this(context, keyAlias, fileName, ::androidKeyStore)
 
     /**
      * Creates a storage scoped to an Ory project.
      *
      * This is the storage [OryClientConfiguration] uses by default. The Keystore
-     * key alias and the SharedPreferences file are derived from [projectUrl] — its
+     * key alias and the file name are derived from [projectUrl] — its
      * scheme, host, port, and path — so two clients for different projects,
      * including self-hosted deployments that share a host, never read or overwrite
      * each other's token. Pass the same URL the client is configured with.
-     *
-     * On first use it also deletes the token that versions before project scoping
-     * kept under a shared key alias and SharedPreferences file, so it does not
-     * linger on the device.
      *
      * @param context Any context; only its application context is kept.
      * @param projectUrl The base URL of the Ory project the token belongs to.
@@ -90,31 +73,14 @@ public class OryKeystoreSessionStorage private constructor(
     public constructor(context: Context, projectUrl: String) : this(
         context,
         KEY_ALIAS_PREFIX + ProjectScope.of(projectUrl),
-        PREFERENCES_NAME_PREFIX + ProjectScope.of(projectUrl),
-        removesUnscopedStorage = true,
-        loadKeyStore = ::androidKeyStore,
+        FILE_NAME_PREFIX + ProjectScope.of(projectUrl),
+        ::androidKeyStore,
     )
 
-    private val appContext = context.applicationContext
-
-    // Every operation reads this first, on Dispatchers.IO, so the one-time cleanup of
-    // the unscoped storage stays off the caller's thread.
-    private val preferences: SharedPreferences by lazy {
-        if (removesUnscopedStorage) removeUnscopedStorage()
-        appContext.getSharedPreferences(preferencesName, Context.MODE_PRIVATE)
-    }
-
-    private fun removeUnscopedStorage() {
-        appContext.deleteSharedPreferences(UNSCOPED_PREFERENCES_NAME)
-        try {
-            loadKeyStore().deleteEntry(UNSCOPED_KEY_ALIAS)
-        } catch (_: GeneralSecurityException) {
-            // Best effort: without its preferences file the key encrypts nothing.
-        }
-    }
+    private val file = NoBackupFile(context, fileName, preferencesKey = "session_token")
 
     override suspend fun sessionToken(): String? = withContext(Dispatchers.IO) {
-        val encoded = preferences.getString(PREFERENCE_KEY, null)
+        val encoded = file.read()
             ?: return@withContext null
         val sealed = decodeSealedToken(encoded)
             ?: return@withContext discardCorruptedToken()
@@ -128,23 +94,16 @@ public class OryKeystoreSessionStorage private constructor(
     }
 
     private fun discardCorruptedToken(): String? {
-        if (!preferences.edit().remove(PREFERENCE_KEY).commit()) {
-            throw IOException("Clearing a corrupted session token failed.")
-        }
+        file.clear()
         return null
     }
 
     override suspend fun store(sessionToken: String): Unit = withContext(Dispatchers.IO) {
-        val encoded = encrypt(sessionToken)
-        if (!preferences.edit().putString(PREFERENCE_KEY, encoded).commit()) {
-            throw IOException("Persisting the session token failed.")
-        }
+        file.write(encrypt(sessionToken))
     }
 
     override suspend fun clear(): Unit = withContext(Dispatchers.IO) {
-        if (!preferences.edit().remove(PREFERENCE_KEY).commit()) {
-            throw IOException("Clearing the session token failed.")
-        }
+        file.clear()
     }
 
     private fun getOrCreateKey(): SecretKey {
@@ -200,9 +159,6 @@ public class OryKeystoreSessionStorage private constructor(
         private const val GCM_IV_LENGTH_BYTES = 12
         private const val GCM_TAG_LENGTH_BITS = 128
         private const val KEY_ALIAS_PREFIX = "sh.ory.oryclient.session."
-        private const val PREFERENCES_NAME_PREFIX = "sh.ory.oryclient."
-        private const val PREFERENCE_KEY = "session_token"
-        private const val UNSCOPED_KEY_ALIAS = "sh.ory.oryclient.session"
-        private const val UNSCOPED_PREFERENCES_NAME = "sh.ory.oryclient"
+        private const val FILE_NAME_PREFIX = "sh.ory.oryclient."
     }
 }

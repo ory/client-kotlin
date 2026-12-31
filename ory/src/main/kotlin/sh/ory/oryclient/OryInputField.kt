@@ -2,7 +2,12 @@ package sh.ory.oryclient
 
 import java.util.Objects
 
-/** A form input field described by the server-driven flow UI. */
+/**
+ * A form input field described by the server-driven flow UI.
+ *
+ * `toString` leaves out [value], which can be a prefilled address or one-time code.
+ * This is a guard against logging it by mistake; the property still returns it.
+ */
 public class OryInputField(
     public val name: OryFieldName,
     public val kind: Kind,
@@ -35,6 +40,31 @@ public class OryInputField(
      * [OryFlow.availableMethods].
      */
     public val group: OryNodeGroup = OryNodeGroup.Default,
+    /**
+     * How many characters the field takes, or `null` when Ory does not say.
+     *
+     * For a one-time code this is the length of the code, so a screen can draw one
+     * box per character. For any other field it is the most characters the user may
+     * enter.
+     */
+    public val maxLength: Int? = null,
+    /**
+     * Which characters the field expects, or `null` when Ory does not say.
+     *
+     * Ory sends it with a one-time code. Show a number keyboard for
+     * [InputMode.Numeric] and for `null`, and a keyboard with letters for every
+     * other value, because letters cannot be typed on a number keyboard:
+     *
+     * ```kotlin
+     * KeyboardOptions(
+     *     keyboardType = when (field.inputMode) {
+     *         null, OryInputField.InputMode.Numeric -> KeyboardType.Number
+     *         else -> KeyboardType.Ascii
+     *     },
+     * )
+     * ```
+     */
+    public val inputMode: InputMode? = null,
 ) {
     override fun equals(other: Any?): Boolean =
         other is OryInputField &&
@@ -46,15 +76,17 @@ public class OryInputField(
             isDisabled == other.isDisabled &&
             autocomplete == other.autocomplete &&
             options == other.options &&
-            group == other.group
+            group == other.group &&
+            maxLength == other.maxLength &&
+            inputMode == other.inputMode
 
     override fun hashCode(): Int =
-        Objects.hash(name, kind, label, value, isRequired, isDisabled, autocomplete, options, group)
+        Objects.hash(name, kind, label, value, isRequired, isDisabled, autocomplete, options, group, maxLength, inputMode)
 
     override fun toString(): String =
-        "OryInputField(name=$name, kind=$kind, label=$label, value=$value, " +
+        "OryInputField(name=$name, kind=$kind, label=$label, " +
             "isRequired=$isRequired, isDisabled=$isDisabled, autocomplete=$autocomplete, " +
-            "options=$options, group=$group)"
+            "options=$options, group=$group, maxLength=$maxLength, inputMode=$inputMode)"
 
     /**
      * The HTML input type of a field, which decides how to render it.
@@ -158,6 +190,29 @@ public class OryInputField(
     }
 
     /**
+     * The field's `inputmode` attribute: the characters it expects, which decide
+     * the keyboard to show.
+     *
+     * An open set: a value added by a newer Ory version keeps its wire [value].
+     * A `when` over values needs an `else` branch.
+     *
+     * @property value The attribute as sent by Ory, for example `numeric`.
+     */
+    @JvmInline
+    public value class InputMode(public val value: String) {
+
+        override fun toString(): String = value
+
+        public companion object {
+            /** Only digits. Show a number keyboard. */
+            public val Numeric: InputMode = InputMode("numeric")
+
+            /** Letters and digits. Show a keyboard with letters, for example `KeyboardType.Ascii`. */
+            public val Text: InputMode = InputMode("text")
+        }
+    }
+
+    /**
      * An allowed value when the field is enum-constrained. Render the options as a
      * picker.
      *
@@ -180,5 +235,8 @@ public class OryInputField(
             name == OryFieldName.LookupSecret
 
     internal val isEmailLike: Boolean
-        get() = kind == Kind.Email || name == OryFieldName.Identifier
+        get() = kind == Kind.Email ||
+            name == OryFieldName.Identifier ||
+            name == OryFieldName.RecoveryAddress ||
+            name == OryFieldName.RecoveryConfirmAddress
 }

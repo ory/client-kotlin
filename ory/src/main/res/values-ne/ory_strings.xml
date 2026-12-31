@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">प्रमाणीकरण रद्द गरियो।</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">यो उपकरण अर्को खाताका लागि सेट अप गरिएको छ।</string>
     <string name="ory_device_failed" formatted="false">उपकरण प्रमाणीकरण असफल भयो।</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">यो उपकरण पासवर्ड बिना साइन इन गर्न प्रयोग गर्न सकिँदैन। अर्को तरिकाले साइन इन गर्नुहोस्।</string>
     <string name="ory_device_invalid_pin" formatted="false">त्यो पिन गलत छ। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="ory_device_key_not_registered" formatted="false">यो उपकरण यो खाताका लागि सेट अप गरिएको छैन। अर्को तरिकाले प्रमाणित गर्नुहोस्।</string>
     <string name="ory_device_not_enabled" formatted="false">यो Ory प्रोजेक्टका लागि उपकरण प्रमाणीकरण सक्षम गरिएको छैन।</string>
     <string name="ory_device_not_enrolled" formatted="false">यो उपकरणमा उपकरण प्रमाणीकरण सेट अप गरिएको छैन।</string>
     <string name="ory_device_operation_in_progress" formatted="false">उपकरणको अर्को कार्य चलिरहेको छ। कृपया त्यो पूरा नहुँदासम्म पर्खनुहोस् र फेरि प्रयास गर्नुहोस्।</string>
     <string name="ory_device_pin_required" formatted="false">यो उपकरण प्रमाणित गर्न आफ्नो पिन प्रविष्ट गर्नुहोस्।</string>
+    <string name="ory_device_reenrollment_required" formatted="false">यो उपकरणको साइन इन कुञ्जी अब प्रयोग गर्न सकिँदैन। यो उपकरण फेरि सेट अप गर्नुहोस्।</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">यो उपकरण सेट अप भयो, तर यसद्वारा प्रमाणित गर्न सकिएन: {details}</string>
     <string name="ory_device_unavailable" formatted="false">यो उपकरणमा उपकरण प्रमाणीकरण उपलब्ध छैन।</string>
     <string name="ory_error_address_verification_required" formatted="false">कृपया साइन इन गर्नुअघि आफ्नो इमेल ठेगाना वा फोन नम्बर प्रमाणित गर्नुहोस्।</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">साइन इन गर्ने यो तरिका ब्राउजरमा जारी राख्नुपर्छ।</string>
     <string name="ory_error_captcha_required" formatted="false">यो फारम क्याप्चाद्वारा सुरक्षित छ, जुन यो एपले देखाउन सक्दैन।</string>
     <string name="ory_error_flow_expired" formatted="false">यसमा धेरै समय लाग्यो। कृपया फेरि सुरु गर्नुहोस्।</string>
     <string name="ory_error_network" formatted="false">नेटवर्क त्रुटि भयो।</string>

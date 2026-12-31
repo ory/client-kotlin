@@ -190,6 +190,9 @@ class FakeOryClient : OryClientApi {
     var deviceEnrollmentResult: Result<OryDeviceEnrollmentState> = Result.success(OryDeviceEnrollmentState.NotEnrolled)
     var enrollDeviceResult: Result<OryAuthenticatedSession> =
         Result.success(OryAuthenticatedSession(session(aal = OryAuthenticatorAssuranceLevel.AAL2)))
+
+    /** Whether the step-up of `enrollDevice` finds that the new key cannot be used and removes it. */
+    var enrollStepUpRemovesKey = false
     var authenticateWithDeviceResult: Result<OryAuthenticatedSession> =
         Result.success(OryAuthenticatedSession(session(aal = OryAuthenticatorAssuranceLevel.AAL2)))
     var loginWithDeviceResult: Result<OryAuthenticatedSession> =
@@ -243,7 +246,9 @@ class FakeOryClient : OryClientApi {
             is OryDeviceProtection.Pin -> OryDeviceUserVerification.Pin
             else -> OryDeviceUserVerification.None
         }
-        deviceEnrollmentResult = Result.success(OryDeviceEnrollmentState.Enrolled(verification))
+        deviceEnrollmentResult = Result.success(
+            if (enrollStepUpRemovesKey) OryDeviceEnrollmentState.NotEnrolled else OryDeviceEnrollmentState.Enrolled(verification),
+        )
         deviceActivities += activity
         return enrollDeviceResult.getOrThrow().also { afterStepUp?.invoke() }
     }
@@ -263,7 +268,13 @@ class FakeOryClient : OryClientApi {
         return loginWithDeviceResult.getOrThrow()
     }
 
-    override suspend fun enrolledDevices(): List<OryEnrolledDevice> = enrolledDevicesResult.getOrThrow()
+    /** Runs with every device list, for a list that removes this device's key. */
+    var whenListing: (() -> Unit)? = null
+
+    override suspend fun enrolledDevices(): List<OryEnrolledDevice> {
+        whenListing?.invoke()
+        return enrolledDevicesResult.getOrThrow()
+    }
 
     override suspend fun removeDevice(device: OryEnrolledDevice, activity: FragmentActivity?) {
         deviceActivities += activity

@@ -2,6 +2,7 @@ package sh.ory.oryclient.internal.mappers
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import sh.ory.oryclient.OryDeviceAuthenticationMethod
 import sh.ory.oryclient.OryFlow
@@ -58,6 +59,31 @@ class FirstFactorDeviceMethodsTest {
         ).let(FlowMapper::login)
 
         assertTrue(flow.firstFactorDeviceMethods.isEmpty())
+    }
+
+    @Test
+    fun `options without a list are no list, not an empty one`() {
+        listOf(null, "", "{}", "{\"first_factor_user_verification\":null}", "not json").forEach { options ->
+            assertNull(DeviceAuthnOptionsMapper.firstFactorMethods(options), "options: $options")
+        }
+    }
+
+    @Test
+    fun `a list that admits no Android key is an empty list`() {
+        listOf(
+            "{\"first_factor_user_verification\":{\"iOS\":[],\"Android\":[]}}",
+            "{\"first_factor_user_verification\":{\"iOS\":[\"pin\",\"platform\"]}}",
+            "{\"first_factor_user_verification\":{\"Android\":[\"some_future_verification\"]}}",
+        ).forEach { options ->
+            assertEquals(emptySet(), DeviceAuthnOptionsMapper.firstFactorMethods(options), "options: $options")
+        }
+    }
+
+    @Test
+    fun `a list with the Android PIN only lists only PIN keys`() {
+        val options = "{\"first_factor_user_verification\":{\"iOS\":[\"pin\",\"platform\"],\"Android\":[\"pin\"]}}"
+
+        assertEquals(setOf(OryDeviceAuthenticationMethod.Pin), DeviceAuthnOptionsMapper.firstFactorMethods(options))
     }
 
     @Test

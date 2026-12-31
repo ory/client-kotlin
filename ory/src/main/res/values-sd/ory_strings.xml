@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">تصديق منسوخ ڪئي وئي.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">هي ڊوائيس ڪنهن ٻئي اڪائونٽ لاءِ سيٽ ٿيل آهي.</string>
     <string name="ory_device_failed" formatted="false">ڊوائيس جي تصديق ناڪام ٿي.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">هي ڊوائيس پاسورڊ کانسواءِ سائن ان ڪرڻ لاءِ استعمال ڪري نٿو سگهجي. ٻئي طريقي سان سائن ان ڪريو.</string>
     <string name="ory_device_invalid_pin" formatted="false">اهو PIN غلط آهي. مهرباني ڪري ٻيهر ڪوشش ڪريو.</string>
+    <string name="ory_device_key_not_registered" formatted="false">هي ڊوائيس هن اڪائونٽ لاءِ سيٽ ٿيل ناهي. ٻئي طريقي سان تصديق ڪريو.</string>
     <string name="ory_device_not_enabled" formatted="false">هن Ory پروجيڪٽ لاءِ ڊوائيس جي تصديق فعال ناهي.</string>
     <string name="ory_device_not_enrolled" formatted="false">هن ڊوائيس تي ڊوائيس جي تصديق سيٽ ٿيل ناهي.</string>
     <string name="ory_device_operation_in_progress" formatted="false">ڊوائيس تي ٻيو عمل جاري آهي. مهرباني ڪري ان جي مڪمل ٿيڻ جو انتظار ڪريو ۽ ٻيهر ڪوشش ڪريو.</string>
     <string name="ory_device_pin_required" formatted="false">هن ڊوائيس جي تصديق لاءِ پنهنجو PIN داخل ڪريو.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">هن ڊوائيس تي سائن ان ڪي هاڻي استعمال ڪري نٿي سگهجي. هي ڊوائيس ٻيهر سيٽ ڪريو.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">هي ڊوائيس سيٽ ٿي وئي آهي، پر ان سان تصديق ناڪام ٿي: {details}</string>
     <string name="ory_device_unavailable" formatted="false">هن ڊوائيس تي ڊوائيس جي تصديق موجود ناهي.</string>
     <string name="ory_error_address_verification_required" formatted="false">مهرباني ڪري سائن ان ڪرڻ کان اڳ پنهنجي اي ميل پتي يا فون نمبر جي تصديق ڪريو.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">سائن ان جو هي طريقو برائوزر ۾ جاري رکڻو پوندو.</string>
     <string name="ory_error_captcha_required" formatted="false">هي فارم ڪيپچا سان محفوظ آهي، جيڪو هي ايپ ڏيکاري نٿي سگهي.</string>
     <string name="ory_error_flow_expired" formatted="false">ان ۾ تمام گهڻو وقت لڳي ويو. مهرباني ڪري ٻيهر شروع ڪريو.</string>
     <string name="ory_error_network" formatted="false">نيٽ ورڪ جي خرابي پيش آئي.</string>

@@ -59,6 +59,26 @@ class OryPinPolicyTest {
     }
 
     @Test
+    fun `the digits of every script follow the same rules`() {
+        assertEquals(OryPinPolicy.Violation.SequentialDigits, OryPinPolicy.Default.violation("١٢٣٤"))
+        assertEquals(OryPinPolicy.Violation.SequentialDigits, OryPinPolicy.Default.violation("９８７６"))
+        assertEquals(OryPinPolicy.Violation.RepeatedCharacter, OryPinPolicy.Default.violation("1١۱१"))
+        assertNull(OryPinPolicy.Default.violation("٢٥٨٠"))
+    }
+
+    @Test
+    fun `a custom policy gets every decimal digit as 0 to 9, and all other characters as typed`() {
+        // Given a policy that knows only ASCII digits
+        val digitsOnly = OryPinPolicy { pin ->
+            if (pin.all { it in '0'..'9' }) null else OryPinPolicy.Violation.Custom("Use digits only.")
+        }
+
+        // Then
+        assertNull(digitsOnly.violation("٢٥٨٠"))
+        assertEquals(OryPinPolicy.Violation.Custom("Use digits only."), digitsOnly.violation("二五八〇"))
+    }
+
+    @Test
     fun `a custom policy replaces the default rules`() {
         // Given a policy that only asks for digits
         val digitsOnly = OryPinPolicy { pin ->

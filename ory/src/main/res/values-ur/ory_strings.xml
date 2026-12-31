@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">تصدیق منسوخ کر دی گئی۔</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">یہ آلہ کسی دوسرے اکاؤنٹ کے لیے ترتیب دیا گیا ہے۔</string>
     <string name="ory_device_failed" formatted="false">آلے کی توثیق ناکام ہو گئی۔</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">اس آلے کو پاس ورڈ کے بغیر سائن ان کرنے کے لیے استعمال نہیں کیا جا سکتا۔ کسی اور طریقے سے سائن ان کریں۔</string>
     <string name="ory_device_invalid_pin" formatted="false">یہ PIN غلط ہے۔ براہ کرم دوبارہ کوشش کریں۔</string>
+    <string name="ory_device_key_not_registered" formatted="false">یہ آلہ اس اکاؤنٹ کے لیے ترتیب نہیں دیا گیا ہے۔ کسی اور طریقے سے تصدیق کریں۔</string>
     <string name="ory_device_not_enabled" formatted="false">اس Ory پروجیکٹ کے لیے آلے کی توثیق فعال نہیں ہے۔</string>
     <string name="ory_device_not_enrolled" formatted="false">اس آلے پر آلے کی توثیق ترتیب نہیں دی گئی ہے۔</string>
     <string name="ory_device_operation_in_progress" formatted="false">آلے پر ایک اور عمل جاری ہے۔ براہ کرم اس کے مکمل ہونے کا انتظار کریں اور دوبارہ کوشش کریں۔</string>
     <string name="ory_device_pin_required" formatted="false">اس آلے کی تصدیق کے لیے اپنا PIN درج کریں۔</string>
+    <string name="ory_device_reenrollment_required" formatted="false">اس آلے پر موجود سائن ان کلید اب استعمال نہیں کی جا سکتی۔ اس آلے کو دوبارہ ترتیب دیں۔</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">یہ آلہ ترتیب دے دیا گیا ہے، لیکن اس کے ذریعے تصدیق ناکام ہو گئی: {details}</string>
     <string name="ory_device_unavailable" formatted="false">اس آلے پر آلے کی توثیق دستیاب نہیں ہے۔</string>
     <string name="ory_error_address_verification_required" formatted="false">براہ کرم سائن ان کرنے سے پہلے اپنے ای میل ایڈریس یا فون نمبر کی تصدیق کریں۔</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">سائن ان کے اس طریقے کو براؤزر میں جاری رکھنا ضروری ہے۔</string>
     <string name="ory_error_captcha_required" formatted="false">یہ فارم captcha سے محفوظ ہے، جسے یہ ایپ نہیں دکھا سکتی۔</string>
     <string name="ory_error_flow_expired" formatted="false">اس میں بہت زیادہ وقت لگ گیا۔ براہ کرم دوبارہ شروع کریں۔</string>
     <string name="ory_error_network" formatted="false">نیٹ ورک کی خرابی پیش آئی۔</string>

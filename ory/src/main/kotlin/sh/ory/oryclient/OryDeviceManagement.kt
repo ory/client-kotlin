@@ -11,7 +11,7 @@ import java.util.Objects
  * Removing, forgetting and resetting run as device operations: while another
  * device operation of this client's project runs, they throw
  * [OryClientException.DeviceAuthentication.OperationInProgress] and change
- * nothing. Listing reads a snapshot and can run during one.
+ * nothing. Listing can run during one; it then leaves this device's key alone.
  */
 public interface OryDeviceManagement {
     /**
@@ -26,6 +26,15 @@ public interface OryDeviceManagement {
      *
      * It works on a device that holds no key, or cannot hold one, too: the
      * entries then all belong to other devices.
+     *
+     * When the list does not contain the key this device holds for the
+     * signed-in account, for example because the user removed this device on
+     * another one, the key can never sign again and the client removes it and its
+     * record from this device. Read [OryDeviceEnrollment.deviceEnrollment] after
+     * this call, not before, so the screen offers enrollment instead of a key that
+     * is gone. A key of another account, a failed list, a list without device
+     * authentication, and a device operation that runs at the same time leave the
+     * key alone.
      *
      * ```kotlin
      * ory.enrolledDevices().forEach { device ->

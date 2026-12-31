@@ -23,7 +23,10 @@ import sh.ory.oryclient.internal.deviceauthn.PinProof
 import sh.ory.oryclient.internal.deviceauthn.PinSecretUnusable
 import sh.ory.oryclient.internal.deviceauthn.PinTransportKey
 import sh.ory.oryclient.internal.deviceauthn.ProtectedPinSecret
+import sh.ory.oryclient.internal.deviceauthn.withAsciiDigits
 import sh.ory.oryclient.internal.mappers.EnrolledDeviceMapper
+import sh.ory.oryclient.internal.repositories.DeviceChallenge
+import sh.ory.oryclient.internal.repositories.DeviceKeyListing
 import sh.ory.oryclient.internal.repositories.DeviceLogin
 import sh.ory.oryclient.internal.repositories.LoginSubmissionOutcome
 import sh.ory.oryclient.internal.repositories.RecoverySubmissionOutcome
@@ -143,7 +146,7 @@ public class OryClient internal constructor(
         val body = flow.makeBody(values, pressing = action)
         return when (val outcome = recovery.submitRecovery(body.url, body.fields)) {
             is RecoverySubmissionOutcome.Completed -> {
-                outcome.token?.let { storeToken(it) }
+                storeToken(outcome.token)
                 OryFlowResult.Success(OryRecoveryResult(settings = outcome.settingsFlowId?.let(::OrySettingsHandle)))
             }
 
@@ -215,7 +218,12 @@ public class OryClient internal constructor(
     override suspend fun logout() {
         // Apps often end the calling scope right after the user signs out, so storage access
         // finishes for a cancelled caller too.
-        val token = withContext(NonCancellable) { storageOp { tokens.token() } }
+        val token = try {
+            withContext(NonCancellable) { storageOp { tokens.token() } }
+        } catch (e: Exception) {
+            clearToken()
+            throw e
+        }
         if (token.isNullOrBlank()) return
 
         var revokeError: Exception? = null
@@ -229,9 +237,11 @@ public class OryClient internal constructor(
 
         // The local token is cleared even when the revoke failed or was
         // cancelled; the failure or the cancellation is still surfaced afterwards.
-        withContext(NonCancellable) { storageOp { tokens.clear() } }
+        clearToken()
         revokeError?.let { throw it }
     }
+
+    private suspend fun clearToken() = withContext(NonCancellable) { storageOp { tokens.clear() } }
 
     override val pinPolicy: OryPinPolicy
         get() = configuration.pinPolicy
@@ -311,9 +321,11 @@ public class OryClient internal constructor(
                 throw OryClientException.DeviceAuthentication.NotEnrolled()
             }
             val host = promptHost(record, activity)
-            val pinSecret = protectedSecret?.let { unlockPinSecret(device, record, it, requirePin(pin)) }
+            val enteredPin = protectedSecret?.let { requirePin(pin) }
+            val challenge = components.deviceAuthnRepository.firstFactorChallenge()
+            requireFirstFactor(record, challenge)
+            val pinSecret = protectedSecret?.let { unlockPinSecret(device, record, it, checkNotNull(enteredPin)) }
             val login = try {
-                val challenge = components.deviceAuthnRepository.firstFactorChallenge()
                 val signature = sign(device, record, challenge.nonce, host)
                 val proof = pinSecret?.let { PinProof.compute(it, record.clientKeyId, challenge.nonce) }
                 submitDeviceLogin(challenge.actionUrl, record, signature, proof, sessionToken = null)
@@ -328,24 +340,48 @@ public class OryClient internal constructor(
 
     override suspend fun enrolledDevices(): List<OryEnrolledDevice> {
         val sessionToken = requireSessionToken()
-        val keys = observingPendingStep(sessionToken) { components.deviceAuthnRepository.listDeviceKeys(sessionToken) }
-        // Without this device's key the identity's devices still list; none is marked as this device.
-        var isRecordReadable = true
-        val thisDeviceKeyId = components.deviceAuthn?.let { device ->
-            try {
-                usableRecord(device)?.clientKeyId
-            } catch (_: OryClientException.Storage) {
-                isRecordReadable = false
-                null
-            } catch (_: OryClientException.DeviceAuthentication.Failed) {
-                isRecordReadable = false
-                null
-            }
-        }
-        val devices = keys.map { EnrolledDeviceMapper.map(it, thisDeviceKeyId) }
-        if (isRecordReadable) tokens.setDevicePinLocked(devices.any { it.isCurrentDevice && it.isLocked })
+        val device = components.deviceAuthn
+        // Read before the list, so a key enrolled while it loads is never taken for a removed one.
+        val recordBeforeListing = device?.let { readRecord(it).getOrNull() }
+        val listing = observingPendingStep(sessionToken) { components.deviceAuthnRepository.listDeviceKeys(sessionToken) }
+        if (device != null && recordBeforeListing != null) forgetIfMissing(device, recordBeforeListing, listing)
+        // Read again, so a key enrolled while the list loads is marked as this device. Without a
+        // record the identity's devices still list; none is marked.
+        val record = if (device == null) Result.success(null) else readRecord(device)
+        val devices = listing.keys.map { EnrolledDeviceMapper.map(it, record.getOrNull()?.clientKeyId) }
+        if (record.isSuccess) tokens.setDevicePinLocked(devices.any { it.isCurrentDevice && it.isLocked })
         return devices
     }
+
+    /** [usableRecord], or the failure when the storage or the Keystore cannot be read now. */
+    private suspend fun readRecord(device: DeviceAuthnComponents): Result<DeviceKeyRecord?> = try {
+        Result.success(usableRecord(device))
+    } catch (e: OryClientException.Storage) {
+        Result.failure(e)
+    } catch (e: OryClientException.DeviceAuthentication.Failed) {
+        Result.failure(e)
+    }
+
+    /**
+     * Forgets [record] when the account it belongs to no longer lists its key, for example because it
+     * was removed on another device, so it can never sign again. Best effort: while another device
+     * operation runs, or when the record changed or cannot be read, the key stays until the next list.
+     */
+    private suspend fun forgetIfMissing(device: DeviceAuthnComponents, record: DeviceKeyRecord, listing: DeviceKeyListing) {
+        if (!listing.provesRemovalOf(record)) return
+        try {
+            DeviceOperations.perform(device.records.scope) {
+                val stored = storageOp { device.records.read() }
+                if (stored != null && stored.keyAlias == record.keyAlias && stored.clientKeyId == record.clientKeyId) forget(device, stored)
+            }
+        } catch (_: OryClientException.DeviceAuthentication.OperationInProgress) {
+        } catch (_: OryClientException.Storage) {
+        }
+    }
+
+    /** Whether this is the complete list of the account [record] belongs to, without its key. */
+    private fun DeviceKeyListing.provesRemovalOf(record: DeviceKeyRecord): Boolean =
+        identityId == record.identityId && keyIds != null && record.clientKeyId !in keyIds
 
     override suspend fun removeDevice(device: OryEnrolledDevice, activity: FragmentActivity?) {
         val local = components.deviceAuthn?.takeIf { it.keys.isAvailable }
@@ -400,7 +436,7 @@ public class OryClient internal constructor(
                 val pinSecret = withContext(Dispatchers.Default) {
                     deviceKeyOperation {
                         val secret = transportKey.open(sealed.enc, sealed.ciphertext, record.clientKeyId)
-                        device.pinVault.seal(secret, newPin.toByteArray(Charsets.UTF_8))
+                        device.pinVault.seal(secret, newPin.withAsciiDigits().toByteArray(Charsets.UTF_8))
                     }
                 }
                 try {
@@ -506,7 +542,7 @@ public class OryClient internal constructor(
         pin: String,
     ): ProtectedPinSecret = deviceKeyOperation {
         val secret = transportKey.open(sealed.enc, sealed.ciphertext, clientKeyId)
-        device.pinVault.seal(secret, pin.toByteArray(Charsets.UTF_8))
+        device.pinVault.seal(secret, pin.withAsciiDigits().toByteArray(Charsets.UTF_8))
     }
 
     /**
@@ -523,7 +559,7 @@ public class OryClient internal constructor(
         try {
             // Assigned inside the block, so a cancellation as it returns still zeroes the secret.
             withContext(Dispatchers.Default) {
-                secret = deviceKeyOperation { device.pinVault.unlock(protectedSecret, pin.toByteArray(Charsets.UTF_8)) }
+                secret = deviceKeyOperation { device.pinVault.unlock(protectedSecret, pin.withAsciiDigits().toByteArray(Charsets.UTF_8)) }
             }
         } catch (_: PinSecretUnusable) {
             forget(device, record)
@@ -533,6 +569,16 @@ public class OryClient internal constructor(
             throw e
         }
         return checkNotNull(secret)
+    }
+
+    /**
+     * Ory rejects a key the project does not accept as a first factor like a wrong signature, so
+     * the flow's list is checked before the user is asked for anything. Without a list Ory decides.
+     */
+    private fun requireFirstFactor(record: DeviceKeyRecord, challenge: DeviceChallenge) {
+        val allowed = challenge.firstFactorMethods ?: return
+        val method = if (record.pinSecret != null) OryDeviceAuthenticationMethod.Pin else OryDeviceAuthenticationMethod.Biometric
+        if (method !in allowed) throw OryClientException.DeviceAuthentication.FirstFactorNotAllowed()
     }
 
     private fun requirePinFollowsPolicy(pin: String) {
@@ -626,7 +672,11 @@ public class OryClient internal constructor(
             val challenge = components.deviceAuthnRepository.stepUpChallenge(sessionToken)
             val signature = sign(device, record, challenge.nonce, promptHost)
             val proof = pinSecret?.let { PinProof.compute(it, record.clientKeyId, challenge.nonce) }
-            val login = submitDeviceLogin(challenge.actionUrl, record, signature, proof, sessionToken)
+            val login = try {
+                submitDeviceLogin(challenge.actionUrl, record, signature, proof, sessionToken)
+            } catch (e: OryClientException.Server) {
+                throw stepUpRejection(device, record, sessionToken, e)
+            }
             if (!storageOp { tokens.replaceWithCompleteSession(sessionToken, login.token ?: sessionToken) }) {
                 throw OryClientException.NotAuthenticated()
             }
@@ -634,6 +684,53 @@ public class OryClient internal constructor(
         } finally {
             pinSecret?.fill(0)
         }
+    }
+
+    /**
+     * What Ory's rejection of a step-up with [record]'s key means; a key that can never sign again is
+     * removed. Relaxed attestation that expired or was turned off (4000045) and a key from before user
+     * verification (4000046) name a key Ory found in the signed-in account. First-factor sign-in
+     * hides these reasons; step-up names them.
+     */
+    private suspend fun stepUpRejection(
+        device: DeviceAuthnComponents,
+        record: DeviceKeyRecord,
+        sessionToken: String,
+        error: OryClientException.Server,
+    ): OryClientException {
+        if (error.status != 400) return error
+        val ids = error.messages.map { it.id }.toSet()
+        return when {
+            KEY_NOT_REGISTERED_MESSAGE_ID in ids -> missingKeyRejection(device, record, sessionToken, error)
+            RELAXED_ATTESTATION_EXPIRED_MESSAGE_ID in ids || REENROLLMENT_REQUIRED_MESSAGE_ID in ids -> {
+                forget(device, record)
+                OryClientException.DeviceAuthentication.ReenrollmentRequired()
+            }
+            else -> error
+        }
+    }
+
+    /**
+     * Ory says the signed-in account has no such key (4000042). That account can be another one than
+     * the key's, because Ory does not name the account of a session that still needs its second
+     * factor. So only the device list of the key's own account removes the key; without a complete
+     * list it stays.
+     */
+    private suspend fun missingKeyRejection(
+        device: DeviceAuthnComponents,
+        record: DeviceKeyRecord,
+        sessionToken: String,
+        error: OryClientException.Server,
+    ): OryClientException {
+        val listing = try {
+            components.deviceAuthnRepository.listDeviceKeys(sessionToken)
+        } catch (_: OryClientException) {
+            return OryClientException.DeviceAuthentication.KeyNotRegistered()
+        }
+        if (listing.identityId != record.identityId) return OryClientException.DeviceAuthentication.EnrolledForAnotherAccount()
+        if (listing.keyIds?.contains(record.clientKeyId) == true) return error
+        if (listing.provesRemovalOf(record)) forget(device, record)
+        return OryClientException.DeviceAuthentication.KeyNotRegistered()
     }
 
     private suspend fun forget(device: DeviceAuthnComponents, record: DeviceKeyRecord) {
@@ -803,5 +900,8 @@ public class OryClient internal constructor(
 
         /** Ory's `ErrorValidationDeviceAuthnVerifierWrong`, for a wrong signature, PIN proof or a locked key. */
         private val DEVICE_VERIFIER_WRONG_MESSAGE_ID = OryUiMessageId(4_000_044)
+        private val KEY_NOT_REGISTERED_MESSAGE_ID = OryUiMessageId(4_000_042)
+        private val RELAXED_ATTESTATION_EXPIRED_MESSAGE_ID = OryUiMessageId(4_000_045)
+        private val REENROLLMENT_REQUIRED_MESSAGE_ID = OryUiMessageId(4_000_046)
     }
 }

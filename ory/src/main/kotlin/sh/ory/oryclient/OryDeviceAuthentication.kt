@@ -120,8 +120,10 @@ public interface OryDeviceEnrollment {
      * with the proof of the PIN for a PIN key, and the upgraded session token
      * replaces the stored one, as [OryDeviceStepUp.authenticateWithDevice] does. A session that already has
      * AAL2 is returned without a login flow and without a prompt. When this
-     * step-up fails, the enrollment still stands and the call throws
-     * [OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed].
+     * step-up fails, the call throws
+     * [OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed]; the
+     * enrollment still stands, unless the step-up found that the key cannot be
+     * used and removed it. [deviceEnrollment] tells which.
      *
      * This device holds one key at a time. Enrolling again creates a new key and
      * removes the previous one from this device once Ory confirmed the new one;
@@ -154,8 +156,12 @@ public interface OryDeviceEnrollment {
      *         )
      *         // session has AAL2.
      *     } catch (e: OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed) {
-     *         // The device is enrolled; offer to verify with it:
-     *         // ory.authenticateWithDevice(requireActivity())
+     *         if (ory.deviceEnrollment() is OryDeviceEnrollmentState.Enrolled) {
+     *             // The device is enrolled; offer to verify with it:
+     *             // ory.authenticateWithDevice(requireActivity())
+     *         } else {
+     *             // The step-up removed the key; offer to enroll again.
+     *         }
      *     }
      * }
      *
@@ -197,10 +203,10 @@ public interface OryDeviceEnrollment {
      * @throws OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed
      *   when the key was enrolled but the step-up with it failed, for example
      *   because the user dismissed the biometric prompt, the network failed, or
-     *   Ory rejected the signature. This device keeps the key; its
+     *   Ory rejected the signature. Its
      *   [OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed.cause]
-     *   says why. Call [OryDeviceStepUp.authenticateWithDevice] to retry only the
-     *   step-up.
+     *   says why. Read [deviceEnrollment] to choose between retrying only the
+     *   step-up with [OryDeviceStepUp.authenticateWithDevice] and enrolling again.
      * @throws OryClientException on other network or server failures before the
      *   key was enrolled.
      * @throws IllegalArgumentException when [protection] is
@@ -275,6 +281,7 @@ public interface OryDeviceStepUp {
      *   [OryDeviceManagement.resetDevicePIN] sets a new PIN.
      * @throws OryClientException.DeviceAuthentication.EnrolledForAnotherAccount
      *   when this device's key belongs to another identity than the session's.
+     *   The key stays.
      * @throws OryClientException.DeviceAuthentication.OperationInProgress when
      *   another device operation of this client's project runs.
      * @throws OryClientException.DeviceAuthentication.Cancelled when the user
@@ -288,8 +295,15 @@ public interface OryDeviceStepUp {
      *   device; enroll again.
      * @throws OryClientException.DeviceAuthentication.Failed when the Keystore
      *   cannot sign.
-     * @throws OryClientException.Server when Ory rejects the signature, for example
-     *   for a key that was removed from the identity.
+     * @throws OryClientException.DeviceAuthentication.KeyNotRegistered when the
+     *   signed-in account does not have this device's key, for example because it
+     *   was removed on another device. The key is removed from this device when
+     *   the device list of its account confirms that.
+     * @throws OryClientException.DeviceAuthentication.ReenrollmentRequired when Ory
+     *   no longer accepts this device's key. The key is removed from this device;
+     *   enroll again.
+     * @throws OryClientException.Server when Ory rejects the signature for another
+     *   reason.
      * @throws OryClientException on other network or server failures.
      * @throws IllegalArgumentException when the key has biometrics and [activity]
      *   is `null`, also when the session already has AAL2.
@@ -322,6 +336,14 @@ public interface OryDeviceLogin {
      * tells: [OryDeviceAuthenticationMethod.Pin] for a key enrolled with
      * [OryDeviceProtection.Pin], and [OryDeviceAuthenticationMethod.Biometric]
      * for one enrolled with [OryDeviceProtection.Biometrics].
+     *
+     * The call creates the login flow first and reads which kinds of device key it
+     * lets sign in without a password. When the flow lists them and this key's kind
+     * is not among them, the call throws
+     * [OryClientException.DeviceAuthentication.FirstFactorNotAllowed] before it
+     * unlocks the PIN or shows the biometric prompt, so the user never confirms a
+     * sign-in Ory would reject. A server that sends no list decides when the
+     * signature is submitted.
      *
      * ```kotlin
      * val pinKey = OryDeviceEnrollmentState.Enrolled(OryDeviceUserVerification.Pin)
@@ -359,6 +381,10 @@ public interface OryDeviceLogin {
      *   another way and sets a new PIN with [OryDeviceManagement.resetDevicePIN].
      * @throws OryClientException.DeviceAuthentication.NotEnabled when the project
      *   does not offer device keys as a first factor.
+     * @throws OryClientException.DeviceAuthentication.FirstFactorNotAllowed when
+     *   the login flow lists the device keys that may sign in without a password
+     *   and this key's kind is not among them. The sign-in is not submitted and
+     *   the key stays.
      * @throws OryClientException.DeviceAuthentication.OperationInProgress when
      *   another device operation of this client's project runs.
      * @throws OryClientException.DeviceAuthentication.Cancelled when the user
@@ -369,7 +395,12 @@ public interface OryDeviceLogin {
      * @throws OryClientException.DeviceAuthentication.BiometricsChanged when a
      *   new fingerprint or face invalidated the key. The key is removed from the
      *   device; sign in another way and enroll again.
-     * @throws OryClientException.Server when Ory rejects the signature.
+     * @throws OryClientException.Server when Ory rejects the signature. Signed out,
+     *   Ory answers every failed device sign-in the same way, so a biometric key
+     *   that was removed from the account fails like this, and a removed PIN key
+     *   with [OryClientException.DeviceAuthentication.InvalidPin]. Let the user sign
+     *   in another way, then call [OryDeviceManagement.enrolledDevices], which
+     *   removes a key the account no longer has from this device.
      * @throws OryClientException on other network or server failures.
      * @throws IllegalArgumentException when the key has biometrics and [activity]
      *   is `null`, before any request is sent.
@@ -457,6 +488,11 @@ public sealed class OryDeviceProtection {
      * Every signature of the key also proves [pin], so the key can sign in
      * without a password. The PIN never leaves the device, and only Ory can tell
      * a wrong one.
+     *
+     * Pass the PIN as the user typed it. The client reads the decimal digits of
+     * every script as `0` to `9`, for the policy and for the key, so a PIN
+     * enrolled as `٢٥٨٠` also signs in as `2580`. All other characters stay as
+     * typed.
      *
      * [toString] leaves the PIN out, so the value is safe to log.
      *

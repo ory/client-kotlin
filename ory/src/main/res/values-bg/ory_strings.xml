@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Проверката беше отменена.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Това устройство е настроено за друг акаунт.</string>
     <string name="ory_device_failed" formatted="false">Удостоверяването с устройството е неуспешно.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Това устройство не може да се използва за вход без парола. Влезте по друг начин.</string>
     <string name="ory_device_invalid_pin" formatted="false">ПИН кодът е грешен. Моля, опитайте отново.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Това устройство не е настроено за този акаунт. Потвърдете самоличността си по друг начин.</string>
     <string name="ory_device_not_enabled" formatted="false">Удостоверяването с устройство не е активирано за този проект на Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">На това устройство не е настроено удостоверяване с устройство.</string>
     <string name="ory_device_operation_in_progress" formatted="false">В момента се изпълнява друга операция с устройството. Моля, изчакайте я да приключи и опитайте отново.</string>
     <string name="ory_device_pin_required" formatted="false">Въведете своя ПИН код, за да потвърдите това устройство.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Ключът за вход на това устройство вече не може да се използва. Настройте устройството отново.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Това устройство е настроено, но проверката с него е неуспешна: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Удостоверяването с устройство не е налично на това устройство.</string>
     <string name="ory_error_address_verification_required" formatted="false">Моля, потвърдете своя имейл адрес или телефонен номер, преди да влезете.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Този метод за вход трябва да продължи в браузър.</string>
     <string name="ory_error_captcha_required" formatted="false">Този формуляр е защитен с captcha, която това приложение не може да покаже.</string>
     <string name="ory_error_flow_expired" formatted="false">Времето изтече. Моля, започнете отначало.</string>
     <string name="ory_error_network" formatted="false">Възникна мрежова грешка.</string>

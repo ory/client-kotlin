@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">본인 확인이 취소되었습니다.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">이 기기는 다른 계정용으로 설정되어 있습니다.</string>
     <string name="ory_device_failed" formatted="false">기기 인증에 실패했습니다.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">이 기기로는 비밀번호 없이 로그인할 수 없습니다. 다른 방법으로 로그인해 주세요.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN이 올바르지 않습니다. 다시 시도해 주세요.</string>
+    <string name="ory_device_key_not_registered" formatted="false">이 기기는 이 계정용으로 설정되어 있지 않습니다. 다른 방법으로 본인 확인을 해 주세요.</string>
     <string name="ory_device_not_enabled" formatted="false">이 Ory 프로젝트에서는 기기 인증이 활성화되어 있지 않습니다.</string>
     <string name="ory_device_not_enrolled" formatted="false">이 기기에는 기기 인증이 등록되어 있지 않습니다.</string>
     <string name="ory_device_operation_in_progress" formatted="false">다른 기기 작업이 진행 중입니다. 완료될 때까지 기다린 후 다시 시도해 주세요.</string>
     <string name="ory_device_pin_required" formatted="false">이 기기를 확인하려면 PIN을 입력하세요.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">이 기기의 로그인 키를 더 이상 사용할 수 없습니다. 이 기기를 다시 설정해 주세요.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">이 기기가 설정되었지만 이 기기로 확인하지 못했습니다: {details}</string>
     <string name="ory_device_unavailable" formatted="false">이 기기에서는 기기 인증을 사용할 수 없습니다.</string>
     <string name="ory_error_address_verification_required" formatted="false">로그인하기 전에 이메일 주소 또는 전화번호를 확인해 주세요.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">이 로그인 방법은 브라우저에서 계속해야 합니다.</string>
     <string name="ory_error_captcha_required" formatted="false">이 양식은 캡차로 보호되어 있지만 이 앱에서는 캡차를 표시할 수 없습니다.</string>
     <string name="ory_error_flow_expired" formatted="false">시간이 너무 오래 걸렸습니다. 처음부터 다시 시작해 주세요.</string>
     <string name="ory_error_network" formatted="false">네트워크 오류가 발생했습니다.</string>

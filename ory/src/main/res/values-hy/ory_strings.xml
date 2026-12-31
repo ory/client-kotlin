@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Ստուգումը չեղարկվեց։</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Այս սարքը կարգավորված է այլ հաշվի համար։</string>
     <string name="ory_device_failed" formatted="false">Սարքով նույնականացումը ձախողվեց։</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Այս սարքը հնարավոր չէ օգտագործել առանց գաղտնաբառի մուտք գործելու համար։ Մուտք գործեք այլ եղանակով։</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN-ը սխալ է։ Խնդրում ենք կրկին փորձել։</string>
+    <string name="ory_device_key_not_registered" formatted="false">Այս սարքը կարգավորված չէ այս հաշվի համար։ Հաստատեք ձեր ինքնությունը այլ եղանակով։</string>
     <string name="ory_device_not_enabled" formatted="false">Սարքով նույնականացումը միացված չէ այս Ory նախագծի համար։</string>
     <string name="ory_device_not_enrolled" formatted="false">Այս սարքը գրանցված չէ սարքով նույնականացման համար։</string>
     <string name="ory_device_operation_in_progress" formatted="false">Սարքի մեկ այլ գործողություն դեռ ընթացքի մեջ է։ Խնդրում ենք սպասել դրա ավարտին և կրկին փորձել։</string>
     <string name="ory_device_pin_required" formatted="false">Մուտքագրեք ձեր PIN-ը՝ այս սարքը հաստատելու համար։</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Այս սարքի մուտքի բանալին այլևս հնարավոր չէ օգտագործել։ Նորից կարգավորեք այս սարքը։</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Այս սարքը կարգավորվեց, սակայն դրանով ստուգումը ձախողվեց: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Սարքով նույնականացումը հասանելի չէ այս սարքում։</string>
     <string name="ory_error_address_verification_required" formatted="false">Խնդրում ենք մուտք գործելուց առաջ հաստատել ձեր էլեկտրոնային հասցեն կամ հեռախոսահամարը։</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Մուտքի այս եղանակը պետք է շարունակվի դիտարկիչում։</string>
     <string name="ory_error_captcha_required" formatted="false">Այս ձևը պաշտպանված է captcha-ով, որը այս հավելվածը չի կարող ցուցադրել։</string>
     <string name="ory_error_flow_expired" formatted="false">Սա չափազանց երկար տևեց։ Խնդրում ենք սկսել նորից։</string>
     <string name="ory_error_network" formatted="false">Ցանցի սխալ տեղի ունեցավ։</string>

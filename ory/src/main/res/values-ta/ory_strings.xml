@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">சரிபார்ப்பு ரத்துசெய்யப்பட்டது.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">இந்தச் சாதனம் வேறொரு கணக்கிற்காக அமைக்கப்பட்டுள்ளது.</string>
     <string name="ory_device_failed" formatted="false">சாதன அங்கீகாரம் தோல்வியடைந்தது.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">கடவுச்சொல் இல்லாமல் உள்நுழைய இந்தச் சாதனத்தைப் பயன்படுத்த முடியாது. வேறு வழியில் உள்நுழையவும்.</string>
     <string name="ory_device_invalid_pin" formatted="false">அந்த PIN தவறானது. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="ory_device_key_not_registered" formatted="false">இந்தச் சாதனம் இந்தக் கணக்கிற்காக அமைக்கப்படவில்லை. வேறு வழியில் உங்கள் அடையாளத்தைச் சரிபார்க்கவும்.</string>
     <string name="ory_device_not_enabled" formatted="false">இந்த Ory திட்டத்தில் சாதன அங்கீகாரம் இயக்கப்படவில்லை.</string>
     <string name="ory_device_not_enrolled" formatted="false">இந்தச் சாதனத்தில் சாதன அங்கீகாரம் இன்னும் அமைக்கப்படவில்லை.</string>
     <string name="ory_device_operation_in_progress" formatted="false">மற்றொரு சாதனச் செயல்பாடு நடைபெற்று வருகிறது. அது முடியும் வரை காத்திருந்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="ory_device_pin_required" formatted="false">இந்தச் சாதனத்தைச் சரிபார்க்க உங்கள் PIN-ஐ உள்ளிடவும்.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">இந்தச் சாதனத்தில் உள்ள உள்நுழைவு விசையை இனி பயன்படுத்த முடியாது. இந்தச் சாதனத்தை மீண்டும் அமைக்கவும்.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">இந்தச் சாதனம் அமைக்கப்பட்டது, ஆனால் அதைக் கொண்டு சரிபார்ப்பது தோல்வியடைந்தது: {details}</string>
     <string name="ory_device_unavailable" formatted="false">இந்தச் சாதனத்தில் சாதன அங்கீகாரம் கிடைக்கவில்லை.</string>
     <string name="ory_error_address_verification_required" formatted="false">உள்நுழைவதற்கு முன், உங்கள் மின்னஞ்சல் முகவரியையோ தொலைபேசி எண்ணையோ சரிபார்க்கவும்.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">இந்த உள்நுழைவு முறையை உலாவியில் தொடர வேண்டும்.</string>
     <string name="ory_error_captcha_required" formatted="false">இந்தப் படிவம் கேப்ட்சா மூலம் பாதுகாக்கப்பட்டுள்ளது, அதை இந்தச் செயலியால் காட்ட முடியாது.</string>
     <string name="ory_error_flow_expired" formatted="false">இதற்கு அதிக நேரம் ஆகிவிட்டது. மீண்டும் தொடங்கவும்.</string>
     <string name="ory_error_network" formatted="false">நெட்வொர்க் பிழை ஏற்பட்டது.</string>

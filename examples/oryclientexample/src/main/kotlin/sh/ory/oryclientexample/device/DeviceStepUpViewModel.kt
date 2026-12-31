@@ -62,6 +62,11 @@ class DeviceStepUpViewModel(
                 onVerified(client.authenticateWithDevice(activity, pin).session)
             } catch (_: OryClientException.DeviceAuthentication.Cancelled) {
                 // The user closed the prompt; the button stays for another try.
+            } catch (e: OryClientException.DeviceAuthentication) {
+                _errorMessage.value = e.userMessage()
+                // This device's key cannot verify this account, so the screen stops offering it and
+                // the user verifies another way.
+                if (e.isUnusableKey()) _isEnrolled.value = false
             } catch (e: OryClientException) {
                 _errorMessage.value = e.userMessage()
             } finally {
@@ -70,3 +75,10 @@ class DeviceStepUpViewModel(
         }
     }
 }
+
+private fun OryClientException.DeviceAuthentication.isUnusableKey(): Boolean =
+    this is OryClientException.DeviceAuthentication.KeyNotRegistered ||
+        this is OryClientException.DeviceAuthentication.ReenrollmentRequired ||
+        this is OryClientException.DeviceAuthentication.EnrolledForAnotherAccount ||
+        this is OryClientException.DeviceAuthentication.BiometricsChanged ||
+        this is OryClientException.DeviceAuthentication.NotEnrolled

@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Uqinisekiso lurhoxisiwe.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Esi sixhobo simiselwe enye iakhawunti.</string>
     <string name="ory_device_failed" formatted="false">Uqinisekiso ngesixhobo aluphumelelanga.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Esi sixhobo asinakusetyenziswa ukungena ngaphandle kwephasiwedi. Ngena ngenye indlela.</string>
     <string name="ory_device_invalid_pin" formatted="false">Loo PIN ayichanekanga. Nceda uzame kwakhona.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Esi sixhobo asimiselwanga le akhawunti. Qinisekisa ngenye indlela.</string>
     <string name="ory_device_not_enabled" formatted="false">Uqinisekiso ngesixhobo aluvulwanga kule projekthi ye-Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">Akukho sixhobo sibhaliselwe uqinisekiso ngesixhobo kwesi sixhobo.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Omnye umsebenzi wesixhobo usaqhubeka. Nceda ulinde ude ugqitywe, uze uzame kwakhona.</string>
     <string name="ory_device_pin_required" formatted="false">Faka i-PIN yakho ukuze uqinisekise esi sixhobo.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Isitshixo sokungena kwesi sixhobo asisenakusetyenziswa. Misela kwakhona esi sixhobo.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Esi sixhobo simisiwe, kodwa ukuqinisekisa ngaso akuphumelelanga: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Uqinisekiso ngesixhobo alufumaneki kwesi sixhobo.</string>
     <string name="ory_error_address_verification_required" formatted="false">Nceda uqinisekise idilesi yakho ye-imeyili okanye inombolo yakho yomnxeba phambi kokuba ungene.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Le ndlela yokungena kufuneka iqhubeke kwibhrawuza.</string>
     <string name="ory_error_captcha_required" formatted="false">Le fomu ikhuselwe yi-captcha, kwaye olu setyenziso alunakuyibonisa.</string>
     <string name="ory_error_flow_expired" formatted="false">Oku kuthathe ixesha elide kakhulu. Nceda uqale kwakhona.</string>
     <string name="ory_error_network" formatted="false">Kwenzeke impazamo yenethiwekhi.</string>

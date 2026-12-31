@@ -324,6 +324,19 @@ class DeviceViewModelTest {
     }
 
     @Test
+    fun `a step-up after setting up that removed the key does not claim that the device is set up`() = runTest {
+        val cause = OryClientException.DeviceAuthentication.ReenrollmentRequired()
+        client.enrollDeviceResult = Result.failure(OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed(cause))
+        client.enrollStepUpRemovesKey = true
+        val vm = viewModel()
+
+        vm.enroll(activity, OryDeviceProtection.None)
+
+        assertEquals(OryDeviceEnrollmentState.NotEnrolled, vm.state.value.enrollment)
+        assertEquals(DeviceStatus.Failed(cause.userMessage()), vm.state.value.status)
+    }
+
+    @Test
     fun `verifying with this device steps the session up`() = runTest {
         client.deviceEnrollmentResult = Result.success(OryDeviceEnrollmentState.Enrolled(OryDeviceUserVerification.None))
         client.authenticateWithDeviceResult = Result.success(OryAuthenticatedSession(aal2))
@@ -334,6 +347,39 @@ class DeviceViewModelTest {
         assertEquals(listOf(aal2), changedSessions)
         assertEquals(OryAuthenticatorAssuranceLevel.AAL2, vm.state.value.assuranceLevel)
         assertIs<DeviceStatus.Done>(vm.state.value.status)
+    }
+
+    @Test
+    fun `a verification that removed the key shows this device as not set up`() = runTest {
+        // Given a key the account no longer has, which the client removes when Ory rejects it
+        client.deviceEnrollmentResult = Result.success(OryDeviceEnrollmentState.Enrolled(OryDeviceUserVerification.None))
+        val failure = OryClientException.DeviceAuthentication.KeyNotRegistered()
+        client.authenticateWithDeviceResult = Result.failure(failure)
+        val vm = viewModel()
+        client.deviceEnrollmentResult = Result.success(OryDeviceEnrollmentState.NotEnrolled)
+
+        // When
+        vm.verify(activity)
+
+        // Then
+        assertEquals(OryDeviceEnrollmentState.NotEnrolled, vm.state.value.enrollment)
+        assertEquals(DeviceStatus.Failed(failure.userMessage()), vm.state.value.status)
+    }
+
+    @Test
+    fun `a device list that removed the key shows this device as not set up`() = runTest {
+        // Given this device was removed elsewhere after the screen loaded
+        val other = device("key-2", "Pixel 8", isCurrentDevice = false)
+        client.enrolledDevicesResult = Result.success(listOf(device("key-1", "Pixel 10", isCurrentDevice = true), other))
+        client.deviceEnrollmentResult = Result.success(OryDeviceEnrollmentState.Enrolled(OryDeviceUserVerification.Platform))
+        val vm = viewModel()
+        client.whenListing = { client.deviceEnrollmentResult = Result.success(OryDeviceEnrollmentState.NotEnrolled) }
+
+        // When the user removes another device, which loads the list again
+        vm.remove(activity, other)
+
+        // Then
+        assertEquals(OryDeviceEnrollmentState.NotEnrolled, vm.state.value.enrollment)
     }
 
     @Test

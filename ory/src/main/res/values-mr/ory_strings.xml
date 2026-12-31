@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">पुष्टीकरण रद्द करण्यात आले.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">हे डिव्हाइस दुसऱ्या खात्यासाठी सेट अप केलेले आहे.</string>
     <string name="ory_device_failed" formatted="false">डिव्हाइस प्रमाणीकरण अयशस्वी झाले.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">हे डिव्हाइस पासवर्डशिवाय लॉग इन करण्यासाठी वापरता येत नाही. दुसऱ्या पद्धतीने लॉग इन करा.</string>
     <string name="ory_device_invalid_pin" formatted="false">हा पिन चुकीचा आहे. कृपया पुन्हा प्रयत्न करा.</string>
+    <string name="ory_device_key_not_registered" formatted="false">हे डिव्हाइस या खात्यासाठी सेट अप केलेले नाही. दुसऱ्या पद्धतीने पुष्टी करा.</string>
     <string name="ory_device_not_enabled" formatted="false">या Ory प्रोजेक्टसाठी डिव्हाइस प्रमाणीकरण सक्षम केलेले नाही.</string>
     <string name="ory_device_not_enrolled" formatted="false">या डिव्हाइसवर डिव्हाइस प्रमाणीकरण सेट अप केलेले नाही.</string>
     <string name="ory_device_operation_in_progress" formatted="false">डिव्हाइसची दुसरी क्रिया सुरू आहे. कृपया ती पूर्ण होईपर्यंत थांबा आणि पुन्हा प्रयत्न करा.</string>
     <string name="ory_device_pin_required" formatted="false">या डिव्हाइसची पुष्टी करण्यासाठी तुमचा पिन प्रविष्ट करा.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">या डिव्हाइसवरील लॉग इन की आता वापरता येत नाही. हे डिव्हाइस पुन्हा सेट अप करा.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">हे डिव्हाइस सेट अप झाले आहे, परंतु त्याद्वारे पुष्टी करणे अयशस्वी झाले: {details}</string>
     <string name="ory_device_unavailable" formatted="false">या डिव्हाइसवर डिव्हाइस प्रमाणीकरण उपलब्ध नाही.</string>
     <string name="ory_error_address_verification_required" formatted="false">कृपया लॉग इन करण्यापूर्वी तुमच्या ईमेल पत्त्याची किंवा फोन नंबरची पुष्टी करा.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">लॉग इनची ही पद्धत ब्राउझरमध्ये पुढे सुरू ठेवावी लागेल.</string>
     <string name="ory_error_captcha_required" formatted="false">हा फॉर्म कॅप्चाद्वारे संरक्षित आहे, जो हे ॲप दाखवू शकत नाही.</string>
     <string name="ory_error_flow_expired" formatted="false">याला खूप वेळ लागला. कृपया पुन्हा सुरुवात करा.</string>
     <string name="ory_error_network" formatted="false">नेटवर्क त्रुटी आली.</string>

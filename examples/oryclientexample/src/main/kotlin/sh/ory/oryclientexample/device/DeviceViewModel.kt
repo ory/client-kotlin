@@ -78,8 +78,7 @@ class DeviceViewModel(
 
     init {
         viewModelScope.launch {
-            loadEnrollment()
-            loadDevices()
+            loadDevicesAndEnrollment()
         }
     }
 
@@ -88,36 +87,32 @@ class DeviceViewModel(
      * the biometric prompt on [activity] for a key with biometrics, and proves the PIN for
      * [OryDeviceProtection.Pin]. Deriving a key from the PIN takes about a second, so the screen shows
      * progress while [DeviceUiState.isBusy]. When only the step-up fails, the device stays set up and
-     * the user can verify with it later.
+     * the user can verify with it later, unless the step-up removed a key that cannot be used.
      */
     fun enroll(activity: FragmentActivity, protection: OryDeviceProtection) = perform {
         val enrolled = try {
             client.enrollDevice(deviceName, protection, activity)
         } catch (e: OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed) {
-            loadEnrollment()
-            loadDevices()
+            loadDevicesAndEnrollment()
+            if (_state.value.enrollment == OryDeviceEnrollmentState.NotEnrolled) throw e.cause
             if (e.cause is OryClientException.DeviceAuthentication.Cancelled) return@perform e.userMessage()
             throw e
         }
         applySession(enrolled.session)
-        loadEnrollment()
         // Ory may list the account's devices only once the session has the new second factor.
-        loadDevices()
+        loadDevicesAndEnrollment()
         "This device is set up and verified."
     }
 
     fun reload() {
         _state.update { it.copy(loadError = null) }
-        viewModelScope.launch {
-            loadEnrollment()
-            loadDevices()
-        }
+        viewModelScope.launch { loadDevicesAndEnrollment() }
     }
 
     /** Verifies with this device's key: [pin] for a PIN key, the biometric prompt on [activity] for a biometric one. */
     fun verify(activity: FragmentActivity, pin: String? = null) = perform {
         applySession(client.authenticateWithDevice(activity, pin).session)
-        loadDevices()
+        loadDevicesAndEnrollment()
         "Verified with this device."
     }
 
@@ -129,7 +124,7 @@ class DeviceViewModel(
      */
     fun resetPin(newPin: String) = perform {
         client.resetDevicePIN(newPin)
-        loadDevices()
+        loadDevicesAndEnrollment()
         "Your PIN is changed. Use the new PIN from now on."
     }
 
@@ -141,8 +136,7 @@ class DeviceViewModel(
      */
     fun remove(activity: FragmentActivity, device: OryEnrolledDevice) = perform {
         client.removeDevice(device, activity)
-        loadEnrollment()
-        loadDevices()
+        loadDevicesAndEnrollment()
         refreshSession()
         "${device.name} can no longer sign in or verify with its key."
     }
@@ -153,8 +147,7 @@ class DeviceViewModel(
      */
     fun forget() = perform {
         client.forgetDevice()
-        loadEnrollment()
-        loadDevices()
+        loadDevicesAndEnrollment()
         "This device's key is forgotten here. You can set the device up again."
     }
 
@@ -167,6 +160,16 @@ class DeviceViewModel(
         }
         _state.update { it.copy(assuranceLevel = current.authenticatorAssuranceLevel) }
         onSessionChanged(current)
+    }
+
+    /**
+     * The list comes first: when the account no longer has this device's key, for example because it
+     * was removed on another device, listing removes it here, so the enrollment read after it offers
+     * setup instead of a key that can never sign again.
+     */
+    private suspend fun loadDevicesAndEnrollment() {
+        loadDevices()
+        loadEnrollment()
     }
 
     private suspend fun loadDevices() {
@@ -209,6 +212,8 @@ class DeviceViewModel(
                 // after a sign-in. A real app would confirm the password here, as the settings screen does.
                 DeviceStatus.Failed("For your security, sign out and sign in again, then try again.")
             } catch (e: OryClientException) {
+                // A failed step-up can remove this device's key.
+                loadEnrollment()
                 DeviceStatus.Failed(e.userMessage())
             }
             _state.update { it.copy(isBusy = false, status = status) }

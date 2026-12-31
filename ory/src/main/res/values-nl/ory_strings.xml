@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">De verificatie is geannuleerd.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Dit apparaat is ingesteld voor een ander account.</string>
     <string name="ory_device_failed" formatted="false">Apparaatauthenticatie is mislukt.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Dit apparaat kan niet worden gebruikt om zonder wachtwoord in te loggen. Log op een andere manier in.</string>
     <string name="ory_device_invalid_pin" formatted="false">Die pincode is onjuist. Probeer het opnieuw.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Dit apparaat is niet ingesteld voor dit account. Verifieer uw identiteit op een andere manier.</string>
     <string name="ory_device_not_enabled" formatted="false">Apparaatauthenticatie is niet ingeschakeld voor dit Ory-project.</string>
     <string name="ory_device_not_enrolled" formatted="false">Apparaatauthenticatie is niet ingesteld op dit apparaat.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Er wordt al een andere apparaatbewerking uitgevoerd. Wacht tot deze is voltooid en probeer het opnieuw.</string>
     <string name="ory_device_pin_required" formatted="false">Voer uw pincode in om dit apparaat te verifiëren.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">De inlogsleutel op dit apparaat kan niet meer worden gebruikt. Stel dit apparaat opnieuw in.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Dit apparaat is ingesteld, maar verifiëren ermee is mislukt: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Apparaatauthenticatie is niet beschikbaar op dit apparaat.</string>
     <string name="ory_error_address_verification_required" formatted="false">Verifieer uw e-mailadres of telefoonnummer voordat u inlogt.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Deze inlogmethode moet in een browser worden voortgezet.</string>
     <string name="ory_error_captcha_required" formatted="false">Dit formulier is beveiligd met een captcha die deze app niet kan weergeven.</string>
     <string name="ory_error_flow_expired" formatted="false">Dit duurde te lang. Begin opnieuw.</string>
     <string name="ory_error_network" formatted="false">Er is een netwerkfout opgetreden.</string>

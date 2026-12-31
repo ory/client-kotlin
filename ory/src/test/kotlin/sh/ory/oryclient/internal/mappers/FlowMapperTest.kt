@@ -151,7 +151,7 @@ class FlowMapperTest {
                     "meta": {},
                     "attributes": {
                       "node_type": "input", "name": "future", "type": "color",
-                      "autocomplete": "future-hint", "disabled": false
+                      "autocomplete": "future-hint", "inputmode": "future-mode", "disabled": false
                     }
                   }
                 ]
@@ -167,6 +167,7 @@ class FlowMapperTest {
         val field = (node.content as OryNodeContent.Input).field
         assertEquals("color", field.kind.value)
         assertEquals("future-hint", field.autocomplete?.value)
+        assertEquals("future-mode", field.inputMode?.value)
         assertEquals("warning", node.messages.single().kind.value)
     }
 
@@ -208,6 +209,7 @@ class FlowMapperTest {
 
         val fields = flow.nodes.map { (it.content as OryNodeContent.Input).field }
         assertTrue(fields.any { it.autocomplete == null })
+        assertTrue(fields.all { it.inputMode == null && it.maxLength == null })
     }
 
     @Test

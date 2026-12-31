@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">සත්‍යාපනය අවලංගු කරන ලදී.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">මෙම උපාංගය වෙනත් ගිණුමක් සඳහා සකසා ඇත.</string>
     <string name="ory_device_failed" formatted="false">උපාංග සත්‍යාපනය අසාර්ථක විය.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">මුරපදයකින් තොරව පුරනය වීමට මෙම උපාංගය භාවිත කළ නොහැක. වෙනත් ක්‍රමයකින් පුරනය වන්න.</string>
     <string name="ory_device_invalid_pin" formatted="false">එම PIN අංකය වැරදියි. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="ory_device_key_not_registered" formatted="false">මෙම උපාංගය මෙම ගිණුම සඳහා සකසා නැත. වෙනත් ක්‍රමයකින් සත්‍යාපනය කරන්න.</string>
     <string name="ory_device_not_enabled" formatted="false">මෙම Ory ව්‍යාපෘතිය සඳහා උපාංග සත්‍යාපනය සක්‍රීය කර නැත.</string>
     <string name="ory_device_not_enrolled" formatted="false">මෙම උපාංගයේ උපාංග සත්‍යාපනය තවමත් සකසා නැත.</string>
     <string name="ory_device_operation_in_progress" formatted="false">වෙනත් උපාංග මෙහෙයුමක් සිදු වෙමින් පවතී. කරුණාකර එය අවසන් වන තෙක් රැඳී සිට නැවත උත්සාහ කරන්න.</string>
     <string name="ory_device_pin_required" formatted="false">මෙම උපාංගය සත්‍යාපනය කිරීමට ඔබේ PIN අංකය ඇතුළත් කරන්න.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">මෙම උපාංගයේ පුරනය වීමේ යතුර තවදුරටත් භාවිත කළ නොහැක. මෙම උපාංගය නැවත සකසන්න.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">මෙම උපාංගය සකසා ඇත, නමුත් එය සමඟ සත්‍යාපනය අසාර්ථක විය: {details}</string>
     <string name="ory_device_unavailable" formatted="false">මෙම උපාංගයේ උපාංග සත්‍යාපනය ලබා ගත නොහැක.</string>
     <string name="ory_error_address_verification_required" formatted="false">පුරනය වීමට පෙර කරුණාකර ඔබේ විද්‍යුත් තැපැල් ලිපිනය හෝ දුරකථන අංකය සත්‍යාපනය කරන්න.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">මෙම පුරනය වීමේ ක්‍රමය බ්‍රවුසරයක ඉදිරියට කරගෙන යා යුතුය.</string>
     <string name="ory_error_captcha_required" formatted="false">මෙම පෝරමය Captcha මගින් ආරක්ෂා කර ඇති අතර, මෙම යෙදුමට එය පෙන්විය නොහැක.</string>
     <string name="ory_error_flow_expired" formatted="false">මේ සඳහා වැඩි කාලයක් ගත විය. කරුණාකර නැවත ආරම්භ කරන්න.</string>
     <string name="ory_error_network" formatted="false">ජාල දෝෂයක් සිදු විය.</string>

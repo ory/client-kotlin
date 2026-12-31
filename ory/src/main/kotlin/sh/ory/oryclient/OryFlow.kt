@@ -191,14 +191,21 @@ public class OryFlow internal constructor(
         }
 
     /**
-     * The button that returns to the previous step, for example from the credential
-     * step of a two-step registration to the profile step where the user can change
-     * their details, or from its one-time-code step to the credential methods.
+     * The button that returns to the previous step, in a two-step registration and
+     * in a recovery where the user can choose the address. Press it with
+     * [makeValues]. `null` on the first step and in flows without step navigation.
      *
      * Two-step registration first collects the profile (the identity traits) with
      * the [OryNodeGroup.Profile] action, then offers the credential methods in
-     * [availableMethods]. On a later step, press this action with [makeValues] to
-     * go back. `null` on the first step and in flows without step navigation.
+     * [availableMethods]. This action goes from the credential step to the profile
+     * step, where the user can change their details, or from the one-time-code step
+     * to the credential methods.
+     *
+     * In a recovery flow it goes from [OryFlowState.RecoveryConfirmingAddress] and
+     * [OryFlowState.RecoveryAwaitingCode] to the address choice, or to the address
+     * field when there was nothing to choose. The address choice has no such
+     * button: to let the user enter another address there, start a new recovery
+     * flow.
      *
      * Identifier-first login has no such button: the identifier step is followed
      * by the methods for that account. To let the user change the identifier,
@@ -227,16 +234,48 @@ public class OryFlow internal constructor(
      *   [OryUiMessageId.LoginCodeSentForAuthenticatedUser] for a re-authentication
      *   or a second factor;
      * - registration: [OryUiMessageId.RegistrationCodeSent];
-     * - recovery: [OryUiMessageId.RecoveryCodeSent];
+     * - recovery: [OryUiMessageId.RecoveryCodeSent], or
+     *   [OryUiMessageId.RecoveryCodeSentToMaskedAddress] when the user can choose
+     *   the recovery address;
      * - verification: [OryUiMessageId.VerificationEmailCodeSent], or
      *   [OryUiMessageId.VerificationPhoneCodeSent] for a phone number.
      *
      * `null` before a code was sent and in flows without one-time codes.
      */
     public val resendCodeAction: OryInputField?
-        get() = actions.firstOrNull {
-            it.group == OryNodeGroup.Code && (it.name == OryFieldName.Resend || it.name == OryFieldName.Email)
+        get() {
+            val names = buildSet {
+                add(OryFieldName.Resend)
+                add(OryFieldName.Email)
+                if (state == OryFlowState.RecoveryAwaitingCode) add(OryFieldName.RecoveryConfirmAddress)
+            }
+            return actions.firstOrNull { it.group == OryNodeGroup.Code && it.name in names }
         }
+
+    /**
+     * The recovery addresses the user can choose from, one button per address, in
+     * a recovery flow at [OryFlowState.RecoveryAwaitingAddressChoice]. Empty in
+     * every other flow and step.
+     *
+     * The [OryInputField.label] is the masked address, for example
+     * `al****@example.com`. Press the one the user picks with [makeValues]:
+     *
+     * ```kotlin
+     * for (address in flow.recoveryAddressActions) {
+     *     Button(onClick = { submit(flow, address) }) {
+     *         Text(address.label?.localizedText(LocalContext.current).orEmpty())
+     *     }
+     * }
+     * ```
+     *
+     * The [OryInputField.value] is an opaque token that is valid in this flow
+     * only. Do not show, store or compare it.
+     *
+     * See [OryRecoveryFlow.submitRecoveryFlow] for the steps before and after this
+     * one.
+     */
+    public val recoveryAddressActions: List<OryInputField>
+        get() = actions.filter { it.group == OryNodeGroup.Code && it.name == OryFieldName.RecoverySelectAddress }
 
     /**
      * The QR code and secret for linking an authenticator app, in a settings flow

@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Pengesahan telah dibatalkan.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Peranti ini telah disediakan untuk akaun lain.</string>
     <string name="ory_device_failed" formatted="false">Pengesahan peranti gagal.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Peranti ini tidak boleh digunakan untuk log masuk tanpa kata laluan. Log masuk dengan cara lain.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN itu salah. Sila cuba lagi.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Peranti ini tidak disediakan untuk akaun ini. Sahkan dengan cara lain.</string>
     <string name="ory_device_not_enabled" formatted="false">Pengesahan peranti tidak didayakan untuk projek Ory ini.</string>
     <string name="ory_device_not_enrolled" formatted="false">Peranti ini belum didaftarkan untuk pengesahan peranti.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Satu lagi operasi peranti sedang berjalan. Sila tunggu sehingga ia selesai dan cuba lagi.</string>
     <string name="ory_device_pin_required" formatted="false">Masukkan PIN anda untuk mengesahkan peranti ini.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Kunci log masuk pada peranti ini tidak boleh digunakan lagi. Sediakan semula peranti ini.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Peranti ini telah disediakan, tetapi pengesahan dengannya gagal: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Pengesahan peranti tidak tersedia pada peranti ini.</string>
     <string name="ory_error_address_verification_required" formatted="false">Sila sahkan alamat e-mel atau nombor telefon anda sebelum log masuk.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Kaedah log masuk ini perlu diteruskan dalam pelayar.</string>
     <string name="ory_error_captcha_required" formatted="false">Borang ini dilindungi oleh captcha yang tidak dapat dipaparkan oleh aplikasi ini.</string>
     <string name="ory_error_flow_expired" formatted="false">Proses ini mengambil masa terlalu lama. Sila mulakan semula.</string>
     <string name="ory_error_network" formatted="false">Ralat rangkaian telah berlaku.</string>

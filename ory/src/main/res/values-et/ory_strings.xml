@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Kinnitamine tühistati.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">See seade on seadistatud teise konto jaoks.</string>
     <string name="ory_device_failed" formatted="false">Seadmega autentimine ebaõnnestus.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Seda seadet ei saa kasutada ilma paroolita sisselogimiseks. Logige sisse mõnel muul viisil.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN-kood on vale. Palun proovige uuesti.</string>
+    <string name="ory_device_key_not_registered" formatted="false">See seade ei ole selle konto jaoks seadistatud. Kinnitage oma isik mõnel muul viisil.</string>
     <string name="ory_device_not_enabled" formatted="false">Seadmega autentimine ei ole selle Ory projekti jaoks lubatud.</string>
     <string name="ory_device_not_enrolled" formatted="false">See seade ei ole seadmega autentimiseks registreeritud.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Käimas on teine seadmetoiming. Palun oodake, kuni see lõpeb, ja proovige uuesti.</string>
     <string name="ory_device_pin_required" formatted="false">Selle seadme kinnitamiseks sisestage oma PIN-kood.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Selle seadme sisselogimisvõtit ei saa enam kasutada. Seadistage see seade uuesti.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">See seade on seadistatud, kuid sellega kinnitamine ebaõnnestus: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Seadmega autentimine ei ole selles seadmes saadaval.</string>
     <string name="ory_error_address_verification_required" formatted="false">Palun kinnitage enne sisselogimist oma e-posti aadress või telefoninumber.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Selle sisselogimisviisiga tuleb jätkata brauseris.</string>
     <string name="ory_error_captcha_required" formatted="false">See vorm on kaitstud captchaga, mida see rakendus ei saa kuvada.</string>
     <string name="ory_error_flow_expired" formatted="false">See võttis liiga kaua aega. Palun alustage uuesti.</string>
     <string name="ory_error_network" formatted="false">Tekkis võrguviga.</string>

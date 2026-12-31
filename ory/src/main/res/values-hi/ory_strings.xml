@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">सत्यापन रद्द कर दिया गया।</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">यह डिवाइस किसी दूसरे खाते के लिए सेट अप है।</string>
     <string name="ory_device_failed" formatted="false">डिवाइस प्रमाणीकरण विफल रहा।</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">इस डिवाइस का उपयोग पासवर्ड के बिना लॉग इन करने के लिए नहीं किया जा सकता। किसी अन्य तरीके से लॉग इन करें।</string>
     <string name="ory_device_invalid_pin" formatted="false">यह पिन गलत है। कृपया फिर से प्रयास करें।</string>
+    <string name="ory_device_key_not_registered" formatted="false">यह डिवाइस इस खाते के लिए सेट अप नहीं है। किसी अन्य तरीके से सत्यापित करें।</string>
     <string name="ory_device_not_enabled" formatted="false">इस Ory प्रोजेक्ट के लिए डिवाइस प्रमाणीकरण सक्षम नहीं है।</string>
     <string name="ory_device_not_enrolled" formatted="false">इस डिवाइस पर डिवाइस प्रमाणीकरण सेट अप नहीं किया गया है।</string>
     <string name="ory_device_operation_in_progress" formatted="false">डिवाइस की एक अन्य प्रक्रिया चल रही है। कृपया उसके पूरा होने की प्रतीक्षा करें और फिर से प्रयास करें।</string>
     <string name="ory_device_pin_required" formatted="false">इस डिवाइस को सत्यापित करने के लिए अपना पिन दर्ज करें।</string>
+    <string name="ory_device_reenrollment_required" formatted="false">इस डिवाइस पर लॉग इन कुंजी अब उपयोग नहीं की जा सकती। इस डिवाइस को दोबारा सेट अप करें।</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">यह डिवाइस सेट अप हो गया है, लेकिन इसके साथ सत्यापन विफल रहा: {details}</string>
     <string name="ory_device_unavailable" formatted="false">इस डिवाइस पर डिवाइस प्रमाणीकरण उपलब्ध नहीं है।</string>
     <string name="ory_error_address_verification_required" formatted="false">कृपया लॉग इन करने से पहले अपना ईमेल पता या फ़ोन नंबर सत्यापित करें।</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">लॉग इन के इस तरीके को ब्राउज़र में जारी रखना होगा।</string>
     <string name="ory_error_captcha_required" formatted="false">यह फ़ॉर्म कैप्चा से सुरक्षित है, जिसे यह ऐप नहीं दिखा सकता।</string>
     <string name="ory_error_flow_expired" formatted="false">इसमें बहुत अधिक समय लग गया। कृपया फिर से शुरू करें।</string>
     <string name="ory_error_network" formatted="false">एक नेटवर्क त्रुटि हुई।</string>

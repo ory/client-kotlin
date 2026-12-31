@@ -8,8 +8,8 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
  * projects in one app never read or overwrite each other's state.
  *
  * The path is part of the scope because self-hosted deployments can serve several
- * projects from one host under different paths. The result is hashed because
- * SharedPreferences names become file names and cannot contain a path separator.
+ * projects from one host under different paths. The result is hashed because the
+ * names become file names and cannot contain a path separator.
  */
 internal object ProjectScope {
 

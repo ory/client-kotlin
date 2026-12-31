@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">本人確認がキャンセルされました。</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">このデバイスは別のアカウント用に設定されています。</string>
     <string name="ory_device_failed" formatted="false">デバイス認証に失敗しました。</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">このデバイスでは、パスワードなしでログインすることはできません。別の方法でログインしてください。</string>
     <string name="ory_device_invalid_pin" formatted="false">PINが正しくありません。もう一度お試しください。</string>
+    <string name="ory_device_key_not_registered" formatted="false">このデバイスはこのアカウント用に設定されていません。別の方法で本人確認を行ってください。</string>
     <string name="ory_device_not_enabled" formatted="false">このOryプロジェクトではデバイス認証が有効になっていません。</string>
     <string name="ory_device_not_enrolled" formatted="false">このデバイスにはデバイス認証が登録されていません。</string>
     <string name="ory_device_operation_in_progress" formatted="false">別のデバイス操作が実行中です。完了するまでお待ちいただき、もう一度お試しください。</string>
     <string name="ory_device_pin_required" formatted="false">このデバイスを確認するには、PINを入力してください。</string>
+    <string name="ory_device_reenrollment_required" formatted="false">このデバイスのログインキーは使用できなくなりました。このデバイスをもう一度設定してください。</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">このデバイスは設定されましたが、このデバイスでの確認に失敗しました：{details}</string>
     <string name="ory_device_unavailable" formatted="false">このデバイスではデバイス認証を利用できません。</string>
     <string name="ory_error_address_verification_required" formatted="false">ログインする前に、メールアドレスまたは電話番号の検証を完了してください。</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">このログイン方法は、ブラウザで続行する必要があります。</string>
     <string name="ory_error_captcha_required" formatted="false">このフォームはCAPTCHAで保護されていますが、このアプリではCAPTCHAを表示できません。</string>
     <string name="ory_error_flow_expired" formatted="false">時間がかかりすぎました。最初からやり直してください。</string>
     <string name="ory_error_network" formatted="false">ネットワークエラーが発生しました。</string>

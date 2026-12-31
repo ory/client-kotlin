@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Проверката е откажана.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Овој уред е поставен за друга сметка.</string>
     <string name="ory_device_failed" formatted="false">Автентикацијата со уредот не успеа.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Овој уред не може да се користи за најава без лозинка. Најавете се на друг начин.</string>
     <string name="ory_device_invalid_pin" formatted="false">ПИН-кодот е неточен. Ве молиме обидете се повторно.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Овој уред не е поставен за оваа сметка. Потврдете на друг начин.</string>
     <string name="ory_device_not_enabled" formatted="false">Автентикацијата со уред не е овозможена за овој Ory проект.</string>
     <string name="ory_device_not_enrolled" formatted="false">Автентикацијата со уред не е поставена на овој уред.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Друга операција со уредот е во тек. Ве молиме почекајте да заврши и обидете се повторно.</string>
     <string name="ory_device_pin_required" formatted="false">Внесете го вашиот ПИН-код за да го потврдите овој уред.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Клучот за најава на овој уред повеќе не може да се користи. Поставете го овој уред повторно.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Овој уред е поставен, но проверката со него не успеа: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Автентикацијата со уред не е достапна на овој уред.</string>
     <string name="ory_error_address_verification_required" formatted="false">Ве молиме потврдете ја вашата е-маил адреса или телефонски број пред да се најавите.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Овој начин на најавување мора да продолжи во прелистувач.</string>
     <string name="ory_error_captcha_required" formatted="false">Овој формулар е заштитен со captcha, која оваа апликација не може да ја прикаже.</string>
     <string name="ory_error_flow_expired" formatted="false">Ова траеше предолго. Ве молиме започнете одново.</string>
     <string name="ory_error_network" formatted="false">Настана мрежна грешка.</string>

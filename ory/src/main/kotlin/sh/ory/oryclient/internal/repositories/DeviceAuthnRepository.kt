@@ -9,6 +9,7 @@ import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import sh.ory.oryclient.OryAuthenticatorAssuranceLevel
 import sh.ory.oryclient.OryClientException
+import sh.ory.oryclient.OryDeviceAuthenticationMethod
 import sh.ory.oryclient.OrySession
 import sh.ory.oryclient.internal.dto.ContinueWith
 import sh.ory.oryclient.internal.dto.DeviceAuthnKeyContext
@@ -22,6 +23,7 @@ import sh.ory.oryclient.internal.dto.DeviceAuthnSettingsBody
 import sh.ory.oryclient.internal.dto.UiContainer
 import sh.ory.oryclient.internal.dto.UiNode
 import sh.ory.oryclient.internal.dto.UiNodeAttributes
+import sh.ory.oryclient.internal.mappers.DeviceAuthnOptionsMapper
 import sh.ory.oryclient.internal.mappers.SessionMapper
 import sh.ory.oryclient.internal.mappers.parseInstant
 import sh.ory.oryclient.internal.network.FrontendRequests
@@ -32,6 +34,8 @@ internal class DeviceChallenge(
     val actionUrl: HttpUrl,
     val nonce: ByteArray,
     val identityId: String?,
+    /** The device keys a login flow lets sign in without a password; `null` when Ory sends no list. */
+    val firstFactorMethods: Set<OryDeviceAuthenticationMethod>? = null,
 )
 
 internal class DeviceLogin(
@@ -49,6 +53,18 @@ internal class PinEnrollment(
     /** The `client_key_id`s the identity holds after the enrollment. */
     val keyIds: Set<String>,
     val sealed: SealedPinSecret,
+)
+
+/** The identity's device keys, as the removal nodes of a settings flow list them. */
+internal class DeviceKeyListing(
+    val keys: List<ListedDeviceKey>,
+    /** The identity the settings flow belongs to. */
+    val identityId: String,
+    /**
+     * The id of every listed key; `null` when the flow does not render the device-authn form, so it
+     * says nothing about which keys exist.
+     */
+    val keyIds: Set<String>?,
 )
 
 /** A device key as a removal node of a settings flow lists it. */
@@ -103,7 +119,10 @@ internal interface DeviceAuthnRepository {
 
     suspend fun stepUpChallenge(sessionToken: String): DeviceChallenge
 
-    /** The challenge of a login flow without a session, for a first-factor device login. */
+    /**
+     * The challenge of a login flow without a session, for a first-factor device login, with the
+     * flow's first-factor list.
+     */
     suspend fun firstFactorChallenge(): DeviceChallenge
 
     /** [pinProof] goes with a PIN key's signature only. */
@@ -116,7 +135,7 @@ internal interface DeviceAuthnRepository {
     ): DeviceLogin
 
     /** The identity's device keys, from the removal nodes of a new settings flow. */
-    suspend fun listDeviceKeys(sessionToken: String): List<ListedDeviceKey>
+    suspend fun listDeviceKeys(sessionToken: String): DeviceKeyListing
 
     /** Removes the key [clientKeyId] from the identity through a new settings flow. */
     suspend fun removeDeviceKey(clientKeyId: String, sessionToken: String)
@@ -203,7 +222,14 @@ internal class LiveDeviceAuthnRepository(
 
     override suspend fun firstFactorChallenge(): DeviceChallenge {
         val flow = gateway.decoded(gateway.send(FrontendRequests.createLoginFlow()))
-        return challenge(flow.ui, identityId = null)
+        return DeviceChallenge(
+            actionUrl = actionUrl(flow.ui),
+            nonce = nonce(flow.ui.nodes),
+            identityId = null,
+            firstFactorMethods = DeviceAuthnOptionsMapper.firstFactorMethods(
+                stringValue(flow.ui.nodes, DeviceAuthnOptionsMapper.NODE_NAME),
+            ),
+        )
     }
 
     override suspend fun submitDeviceLogin(
@@ -223,9 +249,15 @@ internal class LiveDeviceAuthnRepository(
         return DeviceLogin(SessionMapper.map(login.session), login.sessionToken)
     }
 
-    override suspend fun listDeviceKeys(sessionToken: String): List<ListedDeviceKey> {
+    override suspend fun listDeviceKeys(sessionToken: String): DeviceKeyListing {
         val flow = gateway.decoded(gateway.send(FrontendRequests.createSettingsFlow(sessionToken)))
-        return flow.ui.nodes.mapNotNull(::listedKey)
+        val keys = flow.ui.nodes.mapNotNull(::listedKey)
+        val rendersDeviceAuthn = stringValue(flow.ui.nodes, NONCE_NODE) != null
+        return DeviceKeyListing(
+            keys = keys,
+            identityId = flow.identity.id,
+            keyIds = if (rendersDeviceAuthn) keys.map(ListedDeviceKey::clientKeyId).toSet() else null,
+        )
     }
 
     override suspend fun removeDeviceKey(clientKeyId: String, sessionToken: String) {
@@ -258,6 +290,12 @@ internal class LiveDeviceAuthnRepository(
             throw OryClientException.UnexpectedResponse(e)
         }
     }
+
+    private fun stringValue(nodes: List<UiNode>, name: String): String? = nodes
+        .map { it.attributes }
+        .filterIsInstance<UiNodeAttributes.Input>()
+        .firstOrNull { it.name == name }
+        ?.let { (it.value as? JsonPrimitive)?.takeIf(JsonPrimitive::isString)?.content }
 
     private fun sealedPinSecret(continueWith: List<ContinueWith>?): SealedPinSecret {
         val entry = continueWith.orEmpty().filterIsInstance<ContinueWith.PinEntryUi>().firstOrNull()

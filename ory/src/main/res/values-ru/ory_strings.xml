@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Проверка отменена.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Это устройство настроено для другого аккаунта.</string>
     <string name="ory_device_failed" formatted="false">Не удалось выполнить аутентификацию с помощью устройства.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Это устройство нельзя использовать для входа без пароля. Войдите другим способом.</string>
     <string name="ory_device_invalid_pin" formatted="false">Неверный PIN-код. Пожалуйста, попробуйте снова.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Это устройство не настроено для этого аккаунта. Подтвердите свою личность другим способом.</string>
     <string name="ory_device_not_enabled" formatted="false">Аутентификация с помощью устройства не включена для этого проекта Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">На этом устройстве не настроена аутентификация с помощью устройства.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Уже выполняется другая операция с устройством. Пожалуйста, дождитесь ее завершения и повторите попытку.</string>
     <string name="ory_device_pin_required" formatted="false">Введите PIN-код, чтобы подтвердить это устройство.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Ключ входа на этом устройстве больше нельзя использовать. Настройте это устройство заново.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Это устройство настроено, но проверка с его помощью не удалась: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Аутентификация с помощью устройства недоступна на этом устройстве.</string>
     <string name="ory_error_address_verification_required" formatted="false">Пожалуйста, подтвердите свой адрес электронной почты или номер телефона перед входом.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Для этого способа входа нужно продолжить в браузере.</string>
     <string name="ory_error_captcha_required" formatted="false">Эта форма защищена капчей, которую это приложение не может показать.</string>
     <string name="ory_error_flow_expired" formatted="false">Время ожидания истекло. Пожалуйста, начните заново.</string>
     <string name="ory_error_network" formatted="false">Произошла ошибка сети.</string>

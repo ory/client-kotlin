@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Wɔatwa nhwehwɛmu no mu.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Wɔahyehyɛ afidie yi ama akɔnt foforo.</string>
     <string name="ory_device_failed" formatted="false">Afidie nhwehwɛmu no anyɛ yie.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Wontumi de afidie yi nhyɛn mu a wonnhyɛ password. Fa ɔkwan foforo so hyɛn mu.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN no nyɛ papa. Yɛsrɛ wo, san bɔ mmɔden bio.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Wɔnhyehyɛɛ afidie yi mmaa akɔnt yi. Fa ɔkwan foforo so kyerɛ sɛ ɛyɛ wo.</string>
     <string name="ory_device_not_enabled" formatted="false">Afidie nhwehwɛmu nni dwuma wɔ saa Ory adwuma yi mu.</string>
     <string name="ory_device_not_enrolled" formatted="false">Wɔnkyerɛw afidie biara din mma afidie nhwehwɛmu wɔ afidie yi so.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Afidie dwuma foforo rekɔ so. Yɛsrɛ wo twɛn na ɛnwie, na afei san bɔ mmɔden bio.</string>
     <string name="ory_device_pin_required" formatted="false">Hyɛ wo PIN no na woahwehwɛ afidie yi mu.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Hyɛnmu safe a ɛwɔ afidie yi so no nyɛ adwuma bio. San hyehyɛ afidie yi bio.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Wɔahyehyɛ afidie yi, nanso nhwehwɛmu a wɔde yɛe no anyɛ yie: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Afidie nhwehwɛmu nni afidie yi so.</string>
     <string name="ory_error_address_verification_required" formatted="false">Yɛsrɛ wo hwehwɛ wo email adresee anaa wo telefon nɔma mu ansa na woahyɛn mu.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Ɛsɛ sɛ saa hyɛnmu kwan yi kɔ so wɔ browser mu.</string>
     <string name="ory_error_captcha_required" formatted="false">Captcha bɔ saa krataa yi ho ban, na saa aplikehyɛn yi ntumi nkyerɛ no.</string>
     <string name="ory_error_flow_expired" formatted="false">Eyi gyee bere tenten dodo. Yɛsrɛ wo, fi ase bio.</string>
     <string name="ory_error_network" formatted="false">Nɛtwɛk mfomso bi aba.</string>

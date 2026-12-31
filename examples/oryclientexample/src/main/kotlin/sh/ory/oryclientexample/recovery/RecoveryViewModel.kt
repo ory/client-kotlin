@@ -28,9 +28,12 @@ sealed interface RecoveryUiState {
 }
 
 /**
- * Drives the account-recovery flow (recover access by email). Recovery is
- * multi-step like verification: entering the address sends a code, entering
- * the code completes recovery. Each step re-renders the form.
+ * Drives the account-recovery flow (recover access with a code). Recovery is
+ * multi-step like verification, and each step re-renders the form. The project
+ * decides the steps: enter an address, choose one of the account's masked
+ * addresses, enter it in full, then enter the code; or only the email address
+ * and the code. Ory leaves out the steps it does not need, so nothing here
+ * depends on their order.
  *
  * On success `OryClient` has already stored the privileged session token. When
  * the result carries a settings handle the user sets a new password on that

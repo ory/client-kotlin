@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Текшерүү жокко чыгарылды.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Бул түзмөк башка аккаунт үчүн орнотулган.</string>
     <string name="ory_device_failed" formatted="false">Түзмөк аркылуу аутентификация ишке ашкан жок.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Бул түзмөк менен сырсөзсүз кирүүгө болбойт. Башка жол менен кириңиз.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN-код туура эмес. Сураныч, кайра аракет кылыңыз.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Бул түзмөк бул аккаунт үчүн орнотулган эмес. Башка жол менен ырастаңыз.</string>
     <string name="ory_device_not_enabled" formatted="false">Бул Ory долбоорунда түзмөк аркылуу аутентификация иштетилген эмес.</string>
     <string name="ory_device_not_enrolled" formatted="false">Бул түзмөктө түзмөк аркылуу аутентификация орнотулган эмес.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Түзмөктө башка операция аткарылып жатат. Сураныч, анын аякташын күтүп, кайра аракет кылыңыз.</string>
     <string name="ory_device_pin_required" formatted="false">Бул түзмөктү ырастоо үчүн PIN-кодуңузду киргизиңиз.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Бул түзмөктөгү кирүү ачкычын мындан ары колдонууга болбойт. Бул түзмөктү кайра орнотуңуз.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Бул түзмөк орнотулду, бирок аны менен текшерүү ишке ашкан жок: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Бул түзмөктө түзмөк аркылуу аутентификация жеткиликсиз.</string>
     <string name="ory_error_address_verification_required" formatted="false">Сураныч, кирүүдөн мурун электрондук почтаңызды же телефон номериңизди ырастаңыз.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Бул кирүү ыкмасын браузерде улантуу керек.</string>
     <string name="ory_error_captcha_required" formatted="false">Бул форма капча менен корголгон, ал эми бул тиркеме аны көрсөтө албайт.</string>
     <string name="ory_error_flow_expired" formatted="false">Өтө көп убакыт өттү. Сураныч, кайрадан баштаңыз.</string>
     <string name="ory_error_network" formatted="false">Тармак катасы келип чыкты.</string>

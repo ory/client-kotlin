@@ -2,6 +2,7 @@ package sh.ory.oryclient
 
 import java.time.Instant
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
@@ -49,6 +50,9 @@ class PublicModelsTest {
         assertNotEquals(message(), OryUiMessage(OryUiMessageId.InvalidCredentials, "Wrong", OryUiMessage.Kind.Info))
         assertNotEquals(registration(), OryRegistrationResult(identity(), session = null, verification = null))
         assertNotEquals(OryFlow("f", OryFlowKind.LOGIN, requiresCaptcha = true), OryFlow("f", OryFlowKind.LOGIN))
+        val code = OryInputField(OryFieldName.Code, OryInputField.Kind.Text)
+        assertNotEquals(OryInputField(OryFieldName.Code, OryInputField.Kind.Text, maxLength = 6), code)
+        assertNotEquals(OryInputField(OryFieldName.Code, OryInputField.Kind.Text, inputMode = OryInputField.InputMode.Text), code)
     }
 
     @Test
@@ -62,9 +66,86 @@ class PublicModelsTest {
     }
 
     @Test
-    fun `toString leaves out identity traits and hidden submission values`() {
-        assertFalse("b@example.com" in identity().toString())
-        assertFalse("csrf-abc" in Sample.flow().toString())
+    fun `toString of a model and of everything that contains it leaves out private values`() {
+        // Given models that hold typed values, codes, a PIN, a CSRF token, traits and an address
+        val message = codeSentMessage()
+        val field = OryInputField(OryFieldName.Code, OryInputField.Kind.Text, value = "private-code")
+        val flow = Sample.flow(
+            action = "https://example.com/self-service/login?flow=login-1",
+            values = mapOf("csrf_token" to "private-csrf-token"),
+            fields = listOf(field),
+        )
+        // Ory sends the masked address of this button without a context.
+        val recoveryAddress = OryInputField(
+            OryFieldName.RecoverySelectAddress,
+            OryInputField.Kind.Submit,
+            label = OryUiMessage(OryUiMessageId(1_070_000), "private-****@example.com", OryUiMessage.Kind.Info),
+            value = "private-address-token",
+        )
+        val flowOnSecondStep = OryFlow(
+            id = "flow-1",
+            kind = OryFlowKind.LOGIN,
+            messages = listOf(message),
+            nodes = listOf(OryNode("code", OryNodeGroup.Code, listOf(message), OryNodeContent.Input(field))),
+            actions = listOf(recoveryAddress),
+            submittedIdentifier = "private-identifier",
+        )
+        val identity = OryIdentity("identity-1", "default", """{"email":"private-trait"}""")
+        val session = OrySession("session-1", true, null, null, OryAuthenticatorAssuranceLevel.AAL1, identity)
+        val verification = OryVerificationHandle("verification-1", "private-address")
+        val values = OryFormValues()
+            .with(OryFieldName.Identifier, "private-identifier")
+            .with(OryFieldName.Password, "private-password")
+
+        // When each is described in the ways a log line can
+        val described = listOf(
+            message,
+            field,
+            recoveryAddress,
+            flow,
+            flowOnSecondStep,
+            OryFlowResult.Pending(flowOnSecondStep),
+            identity,
+            session,
+            OryAuthenticatedSession(session),
+            OryFlowResult.Success(OryLoginResult(session, verification)),
+            OryRegistrationResult(identity, OryAuthenticatedSession(session), verification),
+            OrySettingsResult(identity, OryNodeGroup.Profile, verification),
+            verification,
+            values,
+            OryDeviceProtection.Pin("private-pin"),
+            OryClientException.AddressVerificationRequired(verification),
+            OryClientException.Server(400, null, listOf(message)),
+        ).map { it.toString() } + listOf(
+            OryClientException.AddressVerificationRequired(verification).message.orEmpty(),
+            OryClientException.Server(400, null, listOf(message)).message.orEmpty(),
+        )
+
+        // Then none of the private values appears
+        for (text in described) {
+            assertFalse("private-" in text, text)
+        }
+    }
+
+    @Test
+    fun `toString keeps names, kinds and ids`() {
+        // Given a code field, and a flow and a handle that hold private values
+        val field = OryInputField(OryFieldName.Code, OryInputField.Kind.Text, value = "private-code")
+
+        // Then what identifies them stays readable
+        assertContains(field.toString(), "OryInputField(name=${OryFieldName.Code}, kind=text")
+        assertContains(Sample.flow(fields = listOf(field)).toString(), "OryInputField(name=${OryFieldName.Code}, kind=text")
+        assertEquals("OryVerificationHandle(flowId=verification-1)", verification().toString())
+    }
+
+    @Test
+    fun `toString of a message shows only its id and kind`() {
+        // Given a message without a context and one with a context
+        val wrongPassword = OryUiMessage(OryUiMessageId.InvalidCredentials, "Wrong", OryUiMessage.Kind.Error)
+
+        // Then neither shows its text
+        assertEquals("OryUiMessage(id=4000006, kind=error)", wrongPassword.toString())
+        assertEquals("OryUiMessage(id=1010014, kind=info)", codeSentMessage().toString())
     }
 
     @Test
@@ -99,6 +180,13 @@ class PublicModelsTest {
         text = "Wrong",
         kind = OryUiMessage.Kind.Error,
         context = mapOf("reason" to OryJsonValue.StringValue("x")),
+    )
+
+    private fun codeSentMessage() = OryUiMessage(
+        id = OryUiMessageId.LoginCodeSent,
+        text = "A code was sent to private-address.",
+        kind = OryUiMessage.Kind.Info,
+        context = mapOf("address" to OryJsonValue.StringValue("private-address")),
     )
 
     private fun verification() = OryVerificationHandle("verification-1", "a@example.com")

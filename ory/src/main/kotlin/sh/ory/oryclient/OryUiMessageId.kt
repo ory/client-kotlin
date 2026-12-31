@@ -61,6 +61,14 @@ public value class OryUiMessageId(public val value: Long) {
         /** A recovery code was sent to the email address the user entered (`1060003`). */
         public val RecoveryCodeSent: OryUiMessageId = OryUiMessageId(1_060_003)
 
+        /**
+         * A recovery code was sent to the address the message names in masked form
+         * (`1060004`). Sent instead of [RecoveryCodeSent] when the project lets the
+         * user choose the recovery address. The address is `masked_address` in
+         * [OryUiMessage.context].
+         */
+        public val RecoveryCodeSentToMaskedAddress: OryUiMessageId = OryUiMessageId(1_060_004)
+
         /** A verification code was sent to the email address (`1080003`). */
         public val VerificationEmailCodeSent: OryUiMessageId = OryUiMessageId(1_080_003)
 

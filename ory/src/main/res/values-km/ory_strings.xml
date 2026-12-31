@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">ការផ្ទៀងផ្ទាត់ត្រូវបានបោះបង់។</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ឧបករណ៍នេះត្រូវបានរៀបចំសម្រាប់គណនីផ្សេង។</string>
     <string name="ory_device_failed" formatted="false">ការផ្ទៀងផ្ទាត់ឧបករណ៍បានបរាជ័យ។</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">មិនអាចប្រើឧបករណ៍នេះដើម្បីចូលដោយគ្មានពាក្យសម្ងាត់បានទេ។ សូមចូលតាមវិធីផ្សេង។</string>
     <string name="ory_device_invalid_pin" formatted="false">លេខកូដ PIN នោះមិនត្រឹមត្រូវទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="ory_device_key_not_registered" formatted="false">ឧបករណ៍នេះមិនត្រូវបានរៀបចំសម្រាប់គណនីនេះទេ។ សូមផ្ទៀងផ្ទាត់តាមវិធីផ្សេង។</string>
     <string name="ory_device_not_enabled" formatted="false">ការផ្ទៀងផ្ទាត់ឧបករណ៍មិនត្រូវបានបើកសម្រាប់គម្រោង Ory នេះទេ។</string>
     <string name="ory_device_not_enrolled" formatted="false">ការផ្ទៀងផ្ទាត់ឧបករណ៍មិនទាន់ត្រូវបានរៀបចំនៅលើឧបករណ៍នេះនៅឡើយទេ។</string>
     <string name="ory_device_operation_in_progress" formatted="false">ប្រតិបត្តិការឧបករណ៍មួយផ្សេងទៀតកំពុងដំណើរការ។ សូមរង់ចាំឱ្យវាបញ្ចប់ ហើយព្យាយាមម្តងទៀត។</string>
     <string name="ory_device_pin_required" formatted="false">បញ្ចូលលេខកូដ PIN របស់អ្នក ដើម្បីផ្ទៀងផ្ទាត់ឧបករណ៍នេះ។</string>
+    <string name="ory_device_reenrollment_required" formatted="false">សោចូលនៅលើឧបករណ៍នេះលែងអាចប្រើបានទៀតហើយ។ សូមរៀបចំឧបករណ៍នេះម្តងទៀត។</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ឧបករណ៍នេះត្រូវបានរៀបចំហើយ ប៉ុន្តែការផ្ទៀងផ្ទាត់ជាមួយវាបានបរាជ័យ៖ {details}</string>
     <string name="ory_device_unavailable" formatted="false">ការផ្ទៀងផ្ទាត់ឧបករណ៍មិនមាននៅលើឧបករណ៍នេះទេ។</string>
     <string name="ory_error_address_verification_required" formatted="false">សូមផ្ទៀងផ្ទាត់អាសយដ្ឋានអ៊ីមែល ឬលេខទូរស័ព្ទរបស់អ្នក មុនពេលចូល។</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">វិធីចូលនេះត្រូវបន្តនៅក្នុងកម្មវិធីរុករក។</string>
     <string name="ory_error_captcha_required" formatted="false">ទម្រង់នេះត្រូវបានការពារដោយ Captcha ដែលកម្មវិធីនេះមិនអាចបង្ហាញបានទេ។</string>
     <string name="ory_error_flow_expired" formatted="false">វាចំណាយពេលយូរពេក។ សូមចាប់ផ្តើមម្តងទៀត។</string>
     <string name="ory_error_network" formatted="false">មានកំហុសបណ្តាញកើតឡើង។</string>

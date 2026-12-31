@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">പരിശോധന റദ്ദാക്കി.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ഈ ഉപകരണം മറ്റൊരു അക്കൗണ്ടിനായി സജ്ജമാക്കിയിരിക്കുന്നു.</string>
     <string name="ory_device_failed" formatted="false">ഉപകരണ ആധികാരികത പരിശോധന പരാജയപ്പെട്ടു.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">പാസ്‌വേഡ് ഇല്ലാതെ സൈൻ ഇൻ ചെയ്യാൻ ഈ ഉപകരണം ഉപയോഗിക്കാൻ കഴിയില്ല. മറ്റൊരു രീതിയിൽ സൈൻ ഇൻ ചെയ്യുക.</string>
     <string name="ory_device_invalid_pin" formatted="false">ആ PIN തെറ്റാണ്. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="ory_device_key_not_registered" formatted="false">ഈ ഉപകരണം ഈ അക്കൗണ്ടിനായി സജ്ജമാക്കിയിട്ടില്ല. മറ്റൊരു രീതിയിൽ സ്ഥിരീകരിക്കുക.</string>
     <string name="ory_device_not_enabled" formatted="false">ഈ Ory പ്രോജക്റ്റിൽ ഉപകരണ ആധികാരികത പരിശോധന പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.</string>
     <string name="ory_device_not_enrolled" formatted="false">ഈ ഉപകരണത്തിൽ ഉപകരണ ആധികാരികത പരിശോധന ഇതുവരെ സജ്ജമാക്കിയിട്ടില്ല.</string>
     <string name="ory_device_operation_in_progress" formatted="false">മറ്റൊരു ഉപകരണ പ്രവർത്തനം പുരോഗമിക്കുകയാണ്. അത് പൂർത്തിയാകുന്നതുവരെ കാത്തിരുന്ന് ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="ory_device_pin_required" formatted="false">ഈ ഉപകരണം പരിശോധിക്കാൻ നിങ്ങളുടെ PIN നൽകുക.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">ഈ ഉപകരണത്തിലെ സൈൻ ഇൻ കീ ഇനി ഉപയോഗിക്കാൻ കഴിയില്ല. ഈ ഉപകരണം വീണ്ടും സജ്ജമാക്കുക.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ഈ ഉപകരണം സജ്ജമാക്കി, എന്നാൽ അത് ഉപയോഗിച്ചുള്ള പരിശോധന പരാജയപ്പെട്ടു: {details}</string>
     <string name="ory_device_unavailable" formatted="false">ഈ ഉപകരണത്തിൽ ഉപകരണ ആധികാരികത പരിശോധന ലഭ്യമല്ല.</string>
     <string name="ory_error_address_verification_required" formatted="false">സൈൻ ഇൻ ചെയ്യുന്നതിന് മുമ്പ് ദയവായി നിങ്ങളുടെ ഇമെയിൽ വിലാസമോ ഫോൺ നമ്പറോ സ്ഥിരീകരിക്കുക.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ഈ സൈൻ ഇൻ രീതി ഒരു ബ്രൗസറിൽ തുടരേണ്ടതുണ്ട്.</string>
     <string name="ory_error_captcha_required" formatted="false">ഈ ഫോം ഒരു ക്യാപ്ച ഉപയോഗിച്ച് പരിരക്ഷിച്ചിരിക്കുന്നു, അത് ഈ ആപ്പിന് കാണിക്കാനാകില്ല.</string>
     <string name="ory_error_flow_expired" formatted="false">ഇതിന് വളരെയധികം സമയമെടുത്തു. ദയവായി വീണ്ടും ആരംഭിക്കുക.</string>
     <string name="ory_error_network" formatted="false">ഒരു നെറ്റ്‌വർക്ക് പിശക് സംഭവിച്ചു.</string>

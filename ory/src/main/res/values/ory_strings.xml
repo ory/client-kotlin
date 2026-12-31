@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Verification was cancelled.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">This device is set up for another account.</string>
     <string name="ory_device_failed" formatted="false">Device authentication failed.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">This device cannot be used to sign in without a password. Sign in another way.</string>
     <string name="ory_device_invalid_pin" formatted="false">That PIN is incorrect. Please try again.</string>
+    <string name="ory_device_key_not_registered" formatted="false">This device is not set up for this account. Verify another way.</string>
     <string name="ory_device_not_enabled" formatted="false">Device authentication is not enabled for this Ory project.</string>
     <string name="ory_device_not_enrolled" formatted="false">No device is enrolled for device authentication on this device.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Another device operation is in progress. Please wait for it to finish and try again.</string>
     <string name="ory_device_pin_required" formatted="false">Enter your PIN to verify this device.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">The sign-in key on this device can no longer be used. Set up this device again.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">This device is set up, but verifying with it failed: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Device authentication is not available on this device.</string>
     <string name="ory_error_address_verification_required" formatted="false">Please verify your email address or phone number before signing in.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">This sign-in method needs to continue in a browser.</string>
     <string name="ory_error_captcha_required" formatted="false">This form is protected by a captcha, which this app cannot show.</string>
     <string name="ory_error_flow_expired" formatted="false">This took too long. Please start again.</string>
     <string name="ory_error_network" formatted="false">A network error occurred.</string>

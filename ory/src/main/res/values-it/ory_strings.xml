@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">La verifica è stata annullata.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Questo dispositivo è configurato per un altro account.</string>
     <string name="ory_device_failed" formatted="false">L\'autenticazione del dispositivo non è riuscita.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Questo dispositivo non può essere usato per accedere senza password. Accedi in un altro modo.</string>
     <string name="ory_device_invalid_pin" formatted="false">Il PIN non è corretto. Riprova.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Questo dispositivo non è configurato per questo account. Verifica la tua identità in un altro modo.</string>
     <string name="ory_device_not_enabled" formatted="false">L\'autenticazione del dispositivo non è abilitata per questo progetto Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">L\'autenticazione del dispositivo non è stata configurata su questo dispositivo.</string>
     <string name="ory_device_operation_in_progress" formatted="false">È in corso un\'altra operazione sul dispositivo. Attendi che finisca e riprova.</string>
     <string name="ory_device_pin_required" formatted="false">Inserisci il tuo PIN per verificare questo dispositivo.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">La chiave di accesso su questo dispositivo non può più essere usata. Configura di nuovo questo dispositivo.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Questo dispositivo è configurato, ma la verifica con esso non è riuscita: {details}</string>
     <string name="ory_device_unavailable" formatted="false">L\'autenticazione del dispositivo non è disponibile su questo dispositivo.</string>
     <string name="ory_error_address_verification_required" formatted="false">Verifica il tuo indirizzo email o numero di telefono prima di accedere.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Questo metodo di accesso deve proseguire in un browser.</string>
     <string name="ory_error_captcha_required" formatted="false">Questo modulo è protetto da un captcha che questa app non può mostrare.</string>
     <string name="ory_error_flow_expired" formatted="false">È passato troppo tempo. Ricomincia da capo.</string>
     <string name="ory_error_network" formatted="false">Si è verificato un errore di rete.</string>

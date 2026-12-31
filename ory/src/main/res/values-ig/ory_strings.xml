@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">E kagbuola nyocha ahụ.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">E doziri ngwaọrụ a maka akaụntụ ọzọ.</string>
     <string name="ory_device_failed" formatted="false">Nkwenye ngwaọrụ agaghị nke ọma.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Enweghị ike iji ngwaọrụ a banye na-enweghị okwuntughe. Jiri ụzọ ọzọ banye.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN ahụ ezighị ezi. Biko gbalịa ọzọ.</string>
+    <string name="ory_device_key_not_registered" formatted="false">E dozighị ngwaọrụ a maka akaụntụ a. Jiri ụzọ ọzọ gosi na ọ bụ gị.</string>
     <string name="ory_device_not_enabled" formatted="false">Agbanyeghị nkwenye ngwaọrụ maka ọrụ Ory a.</string>
     <string name="ory_device_not_enrolled" formatted="false">Ọ dịghị ngwaọrụ edebanyere aha maka nkwenye ngwaọrụ na ngwaọrụ a.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Ọrụ ngwaọrụ ọzọ na-aga n\'ihu. Biko chere ka ọ gwụchaa, wee gbalịa ọzọ.</string>
     <string name="ory_device_pin_required" formatted="false">Tinye PIN gị iji nyochaa ngwaọrụ a.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Ọ dịghịzi ike iji igodo ịbanye dị na ngwaọrụ a. Dozie ngwaọrụ a ọzọ.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">E doziri ngwaọrụ a, mana nyocha site na ya agaghị nke ọma: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Nkwenye ngwaọrụ adịghị na ngwaọrụ a.</string>
     <string name="ory_error_address_verification_required" formatted="false">Biko nyochaa adreesị email gị ma ọ bụ nọmba ekwentị gị tupu ị banye.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Ụzọ nbanye a ga-aga n\'ihu n\'ihe nchọgharị weebụ.</string>
     <string name="ory_error_captcha_required" formatted="false">E jiri captcha chekwaa fọm a, nke ngwa a na-enweghị ike igosi.</string>
     <string name="ory_error_flow_expired" formatted="false">Nke a were ogologo oge. Biko malite ọzọ.</string>
     <string name="ory_error_network" formatted="false">Njehie netwọk mere.</string>

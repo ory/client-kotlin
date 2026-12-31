@@ -9,8 +9,8 @@ import sh.ory.oryclient.internal.deviceauthn.BiometricPrompter
 import sh.ory.oryclient.internal.deviceauthn.DeviceKeyRecords
 import sh.ory.oryclient.internal.deviceauthn.DeviceKeys
 import sh.ory.oryclient.internal.deviceauthn.DevicePinVault
+import sh.ory.oryclient.internal.deviceauthn.FileDeviceKeyRecords
 import sh.ory.oryclient.internal.deviceauthn.PinSealingKeys
-import sh.ory.oryclient.internal.deviceauthn.SharedPreferencesDeviceKeyRecords
 import sh.ory.oryclient.internal.network.ClientIdentification
 import sh.ory.oryclient.internal.network.InstallationIdStore
 import sh.ory.oryclient.internal.network.OkHttpHttpClient
@@ -65,7 +65,7 @@ internal class OryClientComponents(
                 deviceAuthn = configuration.applicationContext?.let { context ->
                     DeviceAuthnComponents(
                         keys = AndroidKeystoreDeviceKeys(),
-                        records = SharedPreferencesDeviceKeyRecords(context, configuration.projectUrl),
+                        records = FileDeviceKeyRecords(context, configuration.projectUrl),
                         prompter = AndroidBiometricPrompter(context),
                         pinSealingKeys = AndroidKeystorePinSealingKeys(),
                     )

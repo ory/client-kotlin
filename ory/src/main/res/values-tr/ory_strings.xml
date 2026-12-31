@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Doğrulama iptal edildi.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Bu cihaz başka bir hesap için ayarlanmış.</string>
     <string name="ory_device_failed" formatted="false">Cihaz kimlik doğrulaması başarısız oldu.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Bu cihaz parola olmadan giriş yapmak için kullanılamaz. Başka bir yöntemle giriş yapın.</string>
     <string name="ory_device_invalid_pin" formatted="false">Girdiğiniz PIN yanlış. Lütfen tekrar deneyin.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Bu cihaz bu hesap için ayarlanmamış. Başka bir yöntemle doğrulama yapın.</string>
     <string name="ory_device_not_enabled" formatted="false">Cihaz kimlik doğrulaması bu Ory projesinde etkin değil.</string>
     <string name="ory_device_not_enrolled" formatted="false">Bu cihaz, cihaz kimlik doğrulaması için kaydedilmemiş.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Başka bir cihaz işlemi devam ediyor. Lütfen tamamlanmasını bekleyip tekrar deneyin.</string>
     <string name="ory_device_pin_required" formatted="false">Bu cihazı doğrulamak için PIN kodunuzu girin.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Bu cihazdaki giriş anahtarı artık kullanılamıyor. Bu cihazı yeniden ayarlayın.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Bu cihaz ayarlandı, ancak bu cihazla doğrulama başarısız oldu: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Cihaz kimlik doğrulaması bu cihazda kullanılamıyor.</string>
     <string name="ory_error_address_verification_required" formatted="false">Giriş yapmadan önce lütfen e-posta adresinizi veya telefon numaranızı doğrulayın.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Bu giriş yöntemine bir tarayıcıda devam edilmesi gerekiyor.</string>
     <string name="ory_error_captcha_required" formatted="false">Bu form, bu uygulamanın gösteremediği bir CAPTCHA ile korunuyor.</string>
     <string name="ory_error_flow_expired" formatted="false">Bu işlem çok uzun sürdü. Lütfen yeniden başlayın.</string>
     <string name="ory_error_network" formatted="false">Bir ağ hatası oluştu.</string>

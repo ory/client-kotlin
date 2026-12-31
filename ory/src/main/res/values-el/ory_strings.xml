@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Η επαλήθευση ακυρώθηκε.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Αυτή η συσκευή έχει ρυθμιστεί για άλλον λογαριασμό.</string>
     <string name="ory_device_failed" formatted="false">Ο έλεγχος ταυτότητας μέσω συσκευής απέτυχε.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Αυτή η συσκευή δεν μπορεί να χρησιμοποιηθεί για σύνδεση χωρίς κωδικό πρόσβασης. Συνδεθείτε με άλλον τρόπο.</string>
     <string name="ory_device_invalid_pin" formatted="false">Το PIN είναι λανθασμένο. Παρακαλούμε δοκιμάστε ξανά.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Αυτή η συσκευή δεν έχει ρυθμιστεί για αυτόν τον λογαριασμό. Επαληθεύστε την ταυτότητά σας με άλλον τρόπο.</string>
     <string name="ory_device_not_enabled" formatted="false">Ο έλεγχος ταυτότητας μέσω συσκευής δεν είναι ενεργοποιημένος για αυτό το έργο Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">Αυτή η συσκευή δεν έχει καταχωριστεί για έλεγχο ταυτότητας μέσω συσκευής.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Μια άλλη λειτουργία της συσκευής βρίσκεται σε εξέλιξη. Παρακαλούμε περιμένετε να ολοκληρωθεί και δοκιμάστε ξανά.</string>
     <string name="ory_device_pin_required" formatted="false">Εισαγάγετε το PIN σας για να επαληθεύσετε αυτήν τη συσκευή.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Το κλειδί σύνδεσης σε αυτήν τη συσκευή δεν μπορεί πλέον να χρησιμοποιηθεί. Ρυθμίστε ξανά αυτήν τη συσκευή.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Αυτή η συσκευή ρυθμίστηκε, αλλά η επαλήθευση με αυτήν απέτυχε: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Ο έλεγχος ταυτότητας μέσω συσκευής δεν είναι διαθέσιμος σε αυτήν τη συσκευή.</string>
     <string name="ory_error_address_verification_required" formatted="false">Παρακαλούμε επαληθεύστε τη διεύθυνση email ή τον αριθμό τηλεφώνου σας πριν συνδεθείτε.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Αυτή η μέθοδος σύνδεσης πρέπει να συνεχιστεί σε πρόγραμμα περιήγησης.</string>
     <string name="ory_error_captcha_required" formatted="false">Αυτή η φόρμα προστατεύεται από captcha, το οποίο αυτή η εφαρμογή δεν μπορεί να εμφανίσει.</string>
     <string name="ory_error_flow_expired" formatted="false">Η διαδικασία διήρκεσε πάρα πολύ. Παρακαλούμε ξεκινήστε από την αρχή.</string>
     <string name="ory_error_network" formatted="false">Παρουσιάστηκε σφάλμα δικτύου.</string>

@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">ચકાસણી રદ કરવામાં આવી.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">આ ઉપકરણ બીજા એકાઉન્ટ માટે સેટ કરેલું છે.</string>
     <string name="ory_device_failed" formatted="false">ઉપકરણ પ્રમાણીકરણ નિષ્ફળ થયું.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">આ ઉપકરણનો ઉપયોગ પાસવર્ડ વિના સાઇન ઇન કરવા માટે કરી શકાતો નથી. બીજી રીતે સાઇન ઇન કરો.</string>
     <string name="ory_device_invalid_pin" formatted="false">આ પિન ખોટો છે. કૃપા કરીને ફરીથી પ્રયાસ કરો.</string>
+    <string name="ory_device_key_not_registered" formatted="false">આ ઉપકરણ આ એકાઉન્ટ માટે સેટ કરેલું નથી. બીજી રીતે તમારી ઓળખ ચકાસો.</string>
     <string name="ory_device_not_enabled" formatted="false">આ Ory પ્રોજેક્ટ માટે ઉપકરણ પ્રમાણીકરણ સક્ષમ નથી.</string>
     <string name="ory_device_not_enrolled" formatted="false">આ ઉપકરણ પર ઉપકરણ પ્રમાણીકરણ સેટ કરેલું નથી.</string>
     <string name="ory_device_operation_in_progress" formatted="false">ઉપકરણની બીજી પ્રક્રિયા ચાલુ છે. કૃપા કરીને તે પૂર્ણ થાય ત્યાં સુધી રાહ જુઓ અને ફરીથી પ્રયાસ કરો.</string>
     <string name="ory_device_pin_required" formatted="false">આ ઉપકરણ ચકાસવા માટે તમારો પિન દાખલ કરો.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">આ ઉપકરણ પરની સાઇન-ઇન કી હવે વાપરી શકાતી નથી. આ ઉપકરણને ફરીથી સેટ કરો.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">આ ઉપકરણ સેટ થઈ ગયું છે, પરંતુ તેના વડે ચકાસણી નિષ્ફળ થઈ: {details}</string>
     <string name="ory_device_unavailable" formatted="false">આ ઉપકરણ પર ઉપકરણ પ્રમાણીકરણ ઉપલબ્ધ નથી.</string>
     <string name="ory_error_address_verification_required" formatted="false">કૃપા કરીને સાઇન ઇન કરતા પહેલાં તમારું ઇમેઇલ સરનામું અથવા ફોન નંબર ચકાસો.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">સાઇન ઇન કરવાની આ પદ્ધતિ બ્રાઉઝરમાં ચાલુ રાખવી પડશે.</string>
     <string name="ory_error_captcha_required" formatted="false">આ ફોર્મ કેપ્ચા વડે સુરક્ષિત છે, જે આ ઍપ બતાવી શકતી નથી.</string>
     <string name="ory_error_flow_expired" formatted="false">આમાં ઘણો વધારે સમય લાગ્યો. કૃપા કરીને ફરીથી શરૂ કરો.</string>
     <string name="ory_error_network" formatted="false">નેટવર્ક ભૂલ આવી.</string>

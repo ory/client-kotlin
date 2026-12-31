@@ -65,6 +65,8 @@ internal sealed interface UiNodeAttributes {
         val disabled: Boolean = false,
         val required: Boolean = false,
         val autocomplete: String? = null,
+        val inputmode: String? = null,
+        val maxlength: Int? = null,
         val options: List<Option> = emptyList(),
     ) : UiNodeAttributes {
 

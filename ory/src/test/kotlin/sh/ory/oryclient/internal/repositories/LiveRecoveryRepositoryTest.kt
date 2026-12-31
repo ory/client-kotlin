@@ -10,6 +10,8 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import sh.ory.oryclient.OryClientException
 import sh.ory.oryclient.OryFieldName
 import sh.ory.oryclient.OryFlowKind
+import sh.ory.oryclient.OryFlowState
+import sh.ory.oryclient.OryUiMessageId
 import sh.ory.oryclient.internal.network.HttpMethod
 import sh.ory.oryclient.internal.network.RequestAuthorization
 import sh.ory.oryclient.internal.network.RequestTarget
@@ -38,6 +40,33 @@ class LiveRecoveryRepositoryTest {
             RequestTarget.Path("/self-service/recovery/flows", query = mapOf("id" to "recovery-2")),
             client.lastRequest!!.target,
         )
+    }
+
+    @Test
+    fun `a replacement of a flow with a choice of address starts at the address`() = runTest {
+        // Given too many codes in a flow where the user can choose the recovery address
+        client.enqueue(400, Fixtures.load("error-recovery-retry"))
+        client.enqueue(200, Fixtures.load("recovery-v2-awaiting-address"))
+
+        // When it is submitted
+        val outcome = recovery.submitRecovery(actionUrl, emptyMap())
+
+        // Then
+        assertIs<RecoverySubmissionOutcome.Pending>(outcome)
+        assertEquals(OryFlowState.RecoveryAwaitingAddress, outcome.flow.state)
+    }
+
+    @Test
+    fun `a completed flow submitted again without a new session stays pending with the server's message`() = runTest {
+        // Given the answer to "Resend code" on a flow the user already completed
+        client.enqueue(200, Fixtures.load("recovery-v2-completed-resubmitted"))
+
+        // When it is submitted
+        val outcome = recovery.submitRecovery(actionUrl, emptyMap())
+
+        // Then the server's error is shown instead of a recovery without a session
+        assertIs<RecoverySubmissionOutcome.Pending>(outcome)
+        assertEquals(listOf(OryUiMessageId.RecoveryCodeInvalidOrAlreadyUsed), outcome.flow.messages.map { it.id })
     }
 
     @Test

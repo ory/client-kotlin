@@ -23,8 +23,8 @@ public value class OryFieldName(public val wireName: String) {
         public val CsrfToken: OryFieldName = OryFieldName("csrf_token")
 
         /**
-         * The step navigation of a two-step registration. Its
-         * [OryFlow.previousStepAction] goes back to the profile step.
+         * The step navigation of a two-step registration, and of a recovery where
+         * the user can choose the address. See [OryFlow.previousStepAction].
          */
         public val Screen: OryFieldName = OryFieldName("screen")
 
@@ -36,5 +36,25 @@ public value class OryFieldName(public val wireName: String) {
          * sent, a button with this name sends a new one.
          */
         public val Email: OryFieldName = OryFieldName("email")
+
+        /**
+         * The address field of a recovery flow at
+         * [OryFlowState.RecoveryAwaitingAddress]: an email address or a phone
+         * number.
+         */
+        public val RecoveryAddress: OryFieldName = OryFieldName("recovery_address")
+
+        /**
+         * A button for one of the masked recovery addresses. See
+         * [OryFlow.recoveryAddressActions].
+         */
+        public val RecoverySelectAddress: OryFieldName = OryFieldName("recovery_select_address")
+
+        /**
+         * The field of a recovery flow at [OryFlowState.RecoveryConfirmingAddress]
+         * where the user enters the chosen address in full. Once a code was sent, a
+         * button with this name sends a new one.
+         */
+        public val RecoveryConfirmAddress: OryFieldName = OryFieldName("recovery_confirm_address")
     }
 }

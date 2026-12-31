@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Kinansela ang pag-verify.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Naka-set up ang device na ito para sa ibang account.</string>
     <string name="ory_device_failed" formatted="false">Nabigo ang pagpapatotoo gamit ang device.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Hindi magagamit ang device na ito para mag-sign in nang walang password. Mag-sign in sa ibang paraan.</string>
     <string name="ory_device_invalid_pin" formatted="false">Mali ang PIN na iyon. Mangyaring subukan muli.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Hindi naka-set up ang device na ito para sa account na ito. Mag-verify sa ibang paraan.</string>
     <string name="ory_device_not_enabled" formatted="false">Hindi naka-enable ang pagpapatotoo gamit ang device para sa Ory project na ito.</string>
     <string name="ory_device_not_enrolled" formatted="false">Hindi pa nakarehistro ang device na ito para sa pagpapatotoo gamit ang device.</string>
     <string name="ory_device_operation_in_progress" formatted="false">May isa pang operasyon ng device na kasalukuyang isinasagawa. Mangyaring hintaying matapos ito at subukan muli.</string>
     <string name="ory_device_pin_required" formatted="false">Ilagay ang iyong PIN para i-verify ang device na ito.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Hindi na magagamit ang sign-in key sa device na ito. I-set up muli ang device na ito.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Naka-set up na ang device na ito, ngunit nabigo ang pag-verify gamit ito: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Hindi magagamit ang pagpapatotoo gamit ang device sa device na ito.</string>
     <string name="ory_error_address_verification_required" formatted="false">Mangyaring i-verify ang iyong email address o numero ng telepono bago mag-sign in.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Kailangang ipagpatuloy sa isang browser ang paraan ng pag-sign in na ito.</string>
     <string name="ory_error_captcha_required" formatted="false">Protektado ang form na ito ng captcha na hindi maipakita ng app na ito.</string>
     <string name="ory_error_flow_expired" formatted="false">Masyadong natagalan ito. Mangyaring magsimulang muli.</string>
     <string name="ory_error_network" formatted="false">Nagkaroon ng error sa network.</string>

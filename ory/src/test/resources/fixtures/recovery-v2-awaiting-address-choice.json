@@ -1,0 +1,101 @@
+{
+  "id": "recovery-1",
+  "type": "api",
+  "expires_at": "2035-01-01T00:00:00Z",
+  "issued_at": "2026-01-01T00:00:00Z",
+  "request_url": "https://example.com/self-service/recovery/api",
+  "active": "code",
+  "ui": {
+    "action": "https://example.com/self-service/recovery?flow=recovery-1",
+    "method": "POST",
+    "nodes": [
+      {
+        "type": "input",
+        "group": "default",
+        "attributes": {
+          "name": "csrf_token",
+          "type": "hidden",
+          "value": "csrf-rec",
+          "required": true,
+          "disabled": false,
+          "node_type": "input"
+        },
+        "messages": [],
+        "meta": {}
+      },
+      {
+        "type": "input",
+        "group": "code",
+        "attributes": {
+          "name": "recovery_select_address",
+          "type": "submit",
+          "value": "Ybhk9fzm1JNJe0KUxK3W1tOoIBj1Q3wh+w3GIOkxrVk=",
+          "disabled": false,
+          "node_type": "input"
+        },
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070000,
+            "text": "al****@example.com",
+            "type": "info"
+          }
+        }
+      },
+      {
+        "type": "input",
+        "group": "code",
+        "attributes": {
+          "name": "recovery_select_address",
+          "type": "submit",
+          "value": "7py3KW4prWlYmLTgPMyRGczXdvimDpXpx8lma30xQTo=",
+          "disabled": false,
+          "node_type": "input"
+        },
+        "messages": [],
+        "meta": {
+          "label": {
+            "id": 1070000,
+            "text": "ba****@example.org",
+            "type": "info"
+          }
+        }
+      },
+      {
+        "type": "input",
+        "group": "code",
+        "attributes": {
+          "name": "method",
+          "type": "hidden",
+          "value": "code",
+          "disabled": false,
+          "node_type": "input"
+        },
+        "messages": [],
+        "meta": {}
+      },
+      {
+        "type": "input",
+        "group": "code",
+        "attributes": {
+          "name": "recovery_address",
+          "type": "hidden",
+          "value": "alex@example.com",
+          "disabled": false,
+          "node_type": "input"
+        },
+        "messages": [],
+        "meta": {}
+      }
+    ],
+    "messages": [
+      {
+        "id": 1060006,
+        "text": "How do you want to recover your account?",
+        "type": "info"
+      }
+    ]
+  },
+  "state": "recovery_awaiting_address_choice",
+  "transient_payload": {}
+}

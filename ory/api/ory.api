@@ -201,7 +201,19 @@ public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$Fail
 	public fun hashCode ()I
 }
 
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$FirstFactorNotAllowed : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
 public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$InvalidPin : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$KeyNotRegistered : sh/ory/oryclient/OryClientException$DeviceAuthentication {
 	public fun <init> ()V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
@@ -226,6 +238,12 @@ public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$Oper
 }
 
 public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$PinRequired : sh/ory/oryclient/OryClientException$DeviceAuthentication {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class sh/ory/oryclient/OryClientException$DeviceAuthentication$ReenrollmentRequired : sh/ory/oryclient/OryClientException$DeviceAuthentication {
 	public fun <init> ()V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
@@ -576,6 +594,9 @@ public final class sh/ory/oryclient/OryFieldName$Companion {
 	public final fun getMethod-lNAbgz0 ()Ljava/lang/String;
 	public final fun getPassword-lNAbgz0 ()Ljava/lang/String;
 	public final fun getProvider-lNAbgz0 ()Ljava/lang/String;
+	public final fun getRecoveryAddress-lNAbgz0 ()Ljava/lang/String;
+	public final fun getRecoveryConfirmAddress-lNAbgz0 ()Ljava/lang/String;
+	public final fun getRecoverySelectAddress-lNAbgz0 ()Ljava/lang/String;
 	public final fun getResend-lNAbgz0 ()Ljava/lang/String;
 	public final fun getScreen-lNAbgz0 ()Ljava/lang/String;
 	public final fun getTotpCode-lNAbgz0 ()Ljava/lang/String;
@@ -602,6 +623,7 @@ public final class sh/ory/oryclient/OryFlow {
 	public final fun getMessages ()Ljava/util/List;
 	public final fun getNodes ()Ljava/util/List;
 	public final fun getPreviousStepAction ()Lsh/ory/oryclient/OryInputField;
+	public final fun getRecoveryAddressActions ()Ljava/util/List;
 	public final fun getRequestedAal ()Lsh/ory/oryclient/OryAuthenticatorAssuranceLevel;
 	public final fun getRequiresCaptcha ()Z
 	public final fun getResendCodeAction ()Lsh/ory/oryclient/OryInputField;
@@ -703,13 +725,15 @@ public final class sh/ory/oryclient/OryIdentity {
 }
 
 public final class sh/ory/oryclient/OryInputField {
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryUiMessage;Ljava/lang/String;ZZLjava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryUiMessage;Ljava/lang/String;ZZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryUiMessage;Ljava/lang/String;ZZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lsh/ory/oryclient/OryUiMessage;Ljava/lang/String;ZZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAutocomplete-q55BQgk ()Ljava/lang/String;
 	public final fun getGroup-uetFPzw ()Ljava/lang/String;
+	public final fun getInputMode-ZL6EmDg ()Ljava/lang/String;
 	public final fun getKind-XF3rOlk ()Ljava/lang/String;
 	public final fun getLabel ()Lsh/ory/oryclient/OryUiMessage;
+	public final fun getMaxLength ()Ljava/lang/Integer;
 	public final fun getName-lNAbgz0 ()Ljava/lang/String;
 	public final fun getOptions ()Ljava/util/List;
 	public final fun getValue ()Ljava/lang/String;
@@ -743,6 +767,26 @@ public final class sh/ory/oryclient/OryInputField$Autocomplete$Companion {
 	public final fun getUrl-IQPBwBU ()Ljava/lang/String;
 	public final fun getUsername-IQPBwBU ()Ljava/lang/String;
 	public final fun getUsernameWebauthn-IQPBwBU ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField$InputMode {
+	public static final field Companion Lsh/ory/oryclient/OryInputField$InputMode$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lsh/ory/oryclient/OryInputField$InputMode;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class sh/ory/oryclient/OryInputField$InputMode$Companion {
+	public final fun getNumeric--WthX0I ()Ljava/lang/String;
+	public final fun getText--WthX0I ()Ljava/lang/String;
 }
 
 public final class sh/ory/oryclient/OryInputField$Kind {
@@ -1287,6 +1331,7 @@ public final class sh/ory/oryclient/OryUiMessageId$Companion {
 	public final fun getLoginCodeSentForAuthenticatedUser-JH2s9mE ()J
 	public final fun getRecoveryCodeInvalidOrAlreadyUsed-JH2s9mE ()J
 	public final fun getRecoveryCodeSent-JH2s9mE ()J
+	public final fun getRecoveryCodeSentToMaskedAddress-JH2s9mE ()J
 	public final fun getRegistrationCodeSent-JH2s9mE ()J
 	public final fun getVerificationCodeInvalidOrAlreadyUsed-JH2s9mE ()J
 	public final fun getVerificationEmailCodeSent-JH2s9mE ()J

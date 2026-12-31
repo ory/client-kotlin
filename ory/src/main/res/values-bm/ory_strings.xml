@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Kɔrɔbɔli dabilala.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Nin minɛn in labɛnna jatebɔsɛbɛn wɛrɛ kama.</string>
     <string name="ory_device_failed" formatted="false">Minɛn kɔrɔbɔli ma ɲɛ.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">I tɛ se ka don ni nin minɛn ye, ni gundo kuma tɛ. I ka don ni cogo wɛrɛ ye.</string>
     <string name="ory_device_invalid_pin" formatted="false">O PIN ma bɛn. I ka segin k\'a lajɛ.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Nin minɛn in ma labɛn nin jatebɔsɛbɛn in kama. A jira ni cogo wɛrɛ ye ko i yɛrɛ don.</string>
     <string name="ory_device_not_enabled" formatted="false">Minɛn kɔrɔbɔli ma labɛn nin Ory porozɛ in na.</string>
     <string name="ory_device_not_enrolled" formatted="false">Minɛn si ma sɛbɛn minɛn kɔrɔbɔli kama nin minɛn in kan.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Minɛn baara wɛrɛ bɛ kɛ sisan. I ka makɔnɔ a ka ban, o kɔfɛ ka segin k\'a lajɛ.</string>
     <string name="ory_device_pin_required" formatted="false">I ka PIN don walasa ka nin minɛn in kɔrɔbɔ.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Donni kilisi min be nin minɛn in na, a tɛ se ka kɛ tuguni. Nin minɛn in labɛn tuguni.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Nin minɛn in labɛnna, nka a kɔrɔbɔli ma ɲɛ: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Minɛn kɔrɔbɔli tɛ sɔrɔ nin minɛn in kan.</string>
     <string name="ory_error_address_verification_required" formatted="false">I ka i ka bataki adirɛsi walima i ka telefɔni nimɔrɔ kɔrɔbɔ sani i ka don.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Nin donni fɛɛrɛ in ka kan ka taa a fɛ navigatɛri kɔnɔ.</string>
     <string name="ory_error_captcha_required" formatted="false">Nin formilɛri in lakananen don ni kaptja ye, nin porogaramu in tɛ se k\'o jira.</string>
     <string name="ory_error_flow_expired" formatted="false">Nin mɛnna kojugu. I ka a daminɛ kokura.</string>
     <string name="ory_error_network" formatted="false">Rezo fili dɔ kɛra.</string>

@@ -51,16 +51,26 @@ public value class OryFlowState(public val value: String) {
         /** A settings flow whose last change was saved. */
         public val Success: OryFlowState = OryFlowState("success")
 
-        /** A recovery flow that waits for the address to recover. */
+        /**
+         * A recovery flow that waits for a recovery address of the account. The
+         * first step when the project lets the user choose a recovery address.
+         */
         public val RecoveryAwaitingAddress: OryFlowState = OryFlowState("recovery_awaiting_address")
 
-        /** A recovery flow that waits for the user to choose one of several recovery addresses. */
+        /**
+         * A recovery flow that waits for the user to choose one of several recovery
+         * addresses. Show [OryFlow.recoveryAddressActions].
+         */
         public val RecoveryAwaitingAddressChoice: OryFlowState = OryFlowState("recovery_awaiting_address_choice")
 
-        /** A recovery flow that waits for the user to confirm the masked address to send a code to. */
+        /** A recovery flow that waits for the user to enter the masked address they chose in full. */
         public val RecoveryConfirmingAddress: OryFlowState = OryFlowState("recovery_confirming_address")
 
-        /** A recovery flow that sent a code and waits for it. */
+        /**
+         * A recovery flow that waits for the code sent to the recovery address. Ory
+         * also shows this step for an address it does not know, and sends no code
+         * then.
+         */
         public val RecoveryAwaitingCode: OryFlowState = OryFlowState("recovery_awaiting_code")
     }
 }

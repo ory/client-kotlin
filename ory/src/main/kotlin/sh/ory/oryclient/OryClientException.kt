@@ -85,8 +85,11 @@ public sealed class OryClientException(
         is DeviceAuthentication.Cancelled -> localizer.text(R.string.ory_device_cancelled)
         is DeviceAuthentication.BiometricsUnavailable -> localizer.text(R.string.ory_device_biometrics_unavailable)
         is DeviceAuthentication.BiometricsChanged -> localizer.text(R.string.ory_device_biometrics_changed)
+        is DeviceAuthentication.FirstFactorNotAllowed -> localizer.text(R.string.ory_device_first_factor_not_allowed)
         is DeviceAuthentication.PinRequired -> localizer.text(R.string.ory_device_pin_required)
         is DeviceAuthentication.InvalidPin -> localizer.text(R.string.ory_device_invalid_pin)
+        is DeviceAuthentication.KeyNotRegistered -> localizer.text(R.string.ory_device_key_not_registered)
+        is DeviceAuthentication.ReenrollmentRequired -> localizer.text(R.string.ory_device_reenrollment_required)
         is DeviceAuthentication.Failed -> localizer.text(R.string.ory_device_failed)
         is DeviceAuthentication.StepUpAfterEnrollmentFailed -> localizer.text(
             R.string.ory_device_step_up_after_enrollment_failed,
@@ -372,6 +375,25 @@ public sealed class OryClientException(
         }
 
         /**
+         * The Ory project does not let this device's key sign in without a password.
+         *
+         * [OryDeviceLogin.loginWithDevice] throws this before it unlocks the PIN or
+         * shows the biometric prompt, when the login flow lists the device keys that
+         * may sign in without a password and this key's kind is not among them.
+         * The sign-in is never submitted, so no PIN attempt counts, and the key stays
+         * on the device: it still steps a session up with
+         * [OryDeviceStepUp.authenticateWithDevice]. Sign the user in another
+         * way, for example with their password. Check ahead of time with
+         * [OryFlow.firstFactorDeviceMethods] of a login flow.
+         */
+        public class FirstFactorNotAllowed :
+            DeviceAuthentication("This Ory project does not let this device's key sign in without a password.") {
+            override fun equals(other: Any?): Boolean = other is FirstFactorNotAllowed
+
+            override fun hashCode(): Int = FirstFactorNotAllowed::class.hashCode()
+        }
+
+        /**
          * This device's key has a PIN, and the call needs it, but none was given.
          * The signature alone cannot sign in or step up with a PIN key.
          *
@@ -396,12 +418,63 @@ public sealed class OryClientException(
          * reveal the lock; [OryEnrolledDevice.isLocked] reports it. Let the user
          * try again. A user who forgot the PIN, or whose key is locked, signs in
          * another way and sets a new PIN with [OryDeviceManagement.resetDevicePIN].
+         *
+         * Signed out, [OryDeviceLogin.loginWithDevice] also throws this for a key
+         * that was removed from the account, for example on another device, because
+         * Ory answers every failed device sign-in the same way. When the PIN keeps
+         * failing, let the user sign in another way: [OryDeviceManagement.enrolledDevices]
+         * then removes a key the account no longer has from this device.
          */
         public class InvalidPin :
             DeviceAuthentication("Ory rejected the PIN of this device's key.") {
             override fun equals(other: Any?): Boolean = other is InvalidPin
 
             override fun hashCode(): Int = InvalidPin::class.hashCode()
+        }
+
+        /**
+         * The signed-in account does not have this device's key, for example because
+         * it was removed on another device or by support.
+         *
+         * Thrown when the key steps a session up: by
+         * [OryDeviceStepUp.authenticateWithDevice], and by calls that step up on the
+         * way, such as [OryDeviceManagement.removeDevice]. Offer another second
+         * factor.
+         *
+         * When the device list of the key's account confirms that the key is gone,
+         * the client removes the key and its record from this device before it
+         * throws. When Ory does not show the complete list, for example before the
+         * second factor, the key stays, because it may belong to another account than the signed-in
+         * one. Once the session has its second factor, call
+         * [OryDeviceManagement.enrolledDevices], which removes a key the account no
+         * longer has, then read [OryDeviceEnrollment.deviceEnrollment] to decide
+         * whether to offer [OryDeviceEnrollment.enrollDevice].
+         */
+        public class KeyNotRegistered :
+            DeviceAuthentication("The signed-in account does not have this device's key.") {
+            override fun equals(other: Any?): Boolean = other is KeyNotRegistered
+
+            override fun hashCode(): Int = KeyNotRegistered::class.hashCode()
+        }
+
+        /**
+         * Ory no longer accepts this device's key, so the device has to be enrolled
+         * again.
+         *
+         * Thrown when the key steps a session up, like [KeyNotRegistered], when the
+         * key was enrolled before Ory recorded how its user is verified, or with
+         * relaxed attestation that expired or that the project turned off. The key
+         * can never sign again, so the client removes it and its record from this
+         * device before it throws: [OryDeviceEnrollment.deviceEnrollment] then reports
+         * [OryDeviceEnrollmentState.NotEnrolled]. Offer another second factor, or
+         * enroll this device again with [OryDeviceEnrollment.enrollDevice]. The old
+         * key stays in [OryDeviceManagement.enrolledDevices] until it is removed.
+         */
+        public class ReenrollmentRequired :
+            DeviceAuthentication("Ory no longer accepts this device's key; enroll the device again.") {
+            override fun equals(other: Any?): Boolean = other is ReenrollmentRequired
+
+            override fun hashCode(): Int = ReenrollmentRequired::class.hashCode()
         }
 
         /**
@@ -425,11 +498,14 @@ public sealed class OryClientException(
          * [cause] says why, for example [Cancelled] when the user dismissed the
          * biometric prompt.
          *
-         * The enrollment succeeded: this device holds the key, and
-         * [OryDeviceEnrollment.deviceEnrollment] reports
-         * [OryDeviceEnrollmentState.Enrolled]. Call
-         * [OryDeviceStepUp.authenticateWithDevice] to retry only the step-up. When
-         * [cause] is [BiometricsChanged], the key was removed again; enroll again.
+         * Read [OryDeviceEnrollment.deviceEnrollment] to decide what to offer:
+         *
+         * - [OryDeviceEnrollmentState.Enrolled]: this device holds the new key. Do
+         *   not enroll again; call [OryDeviceStepUp.authenticateWithDevice] to retry
+         *   only the step-up.
+         * - [OryDeviceEnrollmentState.NotEnrolled]: the step-up found that the key
+         *   cannot be used and removed it, for example when [cause] is
+         *   [BiometricsChanged]. Enroll again.
          *
          * @property cause The step-up's failure.
          */

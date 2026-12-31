@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "sh.ory"
-version = "0.1.0"
+version = "0.2.0"
 
 android {
     namespace = "sh.ory.oryclient"
@@ -94,6 +94,7 @@ dependencies {
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockwebserver3)
+    testImplementation(libs.okhttp.tls)
 
     androidTestImplementation(libs.kotlin.test.junit)
     androidTestImplementation(libs.kotlinx.coroutines.test)

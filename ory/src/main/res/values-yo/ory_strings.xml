@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">A ti fagilé ìjẹ́rìísí náà.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">A ti ṣètò ẹ̀rọ yìí fún àkọ́ọ̀lẹ̀ mìíràn.</string>
     <string name="ory_device_failed" formatted="false">Ìjẹ́rìísí ẹ̀rọ kùnà.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">A kò lè lo ẹ̀rọ yìí láti wọlé láìsí ọ̀rọ̀ìgbaniwọlé. Wọlé ní ọ̀nà míì.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN yẹn kò tọ̀nà. Jọ̀wọ́ tún gbìyànjú.</string>
+    <string name="ory_device_key_not_registered" formatted="false">A kò ṣètò ẹ̀rọ yìí fún àkọ́ọ̀lẹ̀ yìí. Fi hàn ní ọ̀nà míì pé ìwọ ni.</string>
     <string name="ory_device_not_enabled" formatted="false">Ìjẹ́rìísí ẹ̀rọ kò ṣiṣẹ́ fún iṣẹ́ akanṣe Ory yìí.</string>
     <string name="ory_device_not_enrolled" formatted="false">Kò sí ẹ̀rọ tí a forúkọ rẹ̀ sílẹ̀ fún ìjẹ́rìísí ẹ̀rọ lórí ẹ̀rọ yìí.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Iṣẹ́ ẹ̀rọ mìíràn ń lọ lọ́wọ́. Jọ̀wọ́ dúró kí ó parí, kí o sì tún gbìyànjú.</string>
     <string name="ory_device_pin_required" formatted="false">Tẹ PIN rẹ láti jẹ́rìí ẹ̀rọ yìí.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">A kò lè lo kọ́kọ́rọ́ ìwọlé tó wà lórí ẹ̀rọ yìí mọ́. Ṣètò ẹ̀rọ yìí lẹ́ẹ̀kan sí i.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">A ti ṣètò ẹ̀rọ yìí, ṣùgbọ́n ìjẹ́rìísí pẹ̀lú rẹ̀ kùnà: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Ìjẹ́rìísí ẹ̀rọ kò sí lórí ẹ̀rọ yìí.</string>
     <string name="ory_error_address_verification_required" formatted="false">Jọ̀wọ́ jẹ́rìí àdírẹ́ẹ̀sì ìméèlì tàbí nọ́mbà fóònù rẹ kí o tó wọlé.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Ọ̀nà ìwọlé yìí gbọ́dọ̀ tẹ̀síwájú nínú aṣàwákiri.</string>
     <string name="ory_error_captcha_required" formatted="false">Captcha ló ń dáàbò bo fọ́ọ̀mù yìí, ohun èlò yìí kò sì lè ṣàfihàn rẹ̀.</string>
     <string name="ory_error_flow_expired" formatted="false">Èyí ti pẹ́ jù. Jọ̀wọ́ tún bẹ̀rẹ̀.</string>
     <string name="ory_error_network" formatted="false">Àṣìṣe nẹ́tíwọ́ọ̀kì kan ṣẹlẹ̀.</string>

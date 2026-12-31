@@ -5,10 +5,13 @@ import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import sh.ory.oryclient.OryClientException
+import sh.ory.oryclient.OryDeviceAuthenticationMethod
 import sh.ory.oryclient.OryUiMessageId
 import sh.ory.oryclient.internal.network.HttpMethod
 import sh.ory.oryclient.internal.network.RequestAuthorization
@@ -47,6 +50,16 @@ class LiveDeviceAuthnRepositoryTest {
         assertFailsWith<OryClientException.DeviceAuthentication.NotEnabled> {
             repository.enrollmentChallenge("ory_st_1")
         }
+    }
+
+    @Test
+    fun `a list from a flow without device authentication says nothing about which keys exist`() = runTest {
+        client.enqueue(200, Fixtures.load("settings-flow"))
+
+        val listing = repository.listDeviceKeys("ory_st_1")
+
+        assertTrue(listing.keys.isEmpty())
+        assertNull(listing.keyIds)
     }
 
     @Test
@@ -220,7 +233,7 @@ class LiveDeviceAuthnRepositoryTest {
     fun `the identity's keys come from the removal nodes of a settings flow`() = runTest {
         client.enqueue(200, Fixtures.load("settings-flow-deviceauthn-keys"))
 
-        val keys = repository.listDeviceKeys("ory_st_1")
+        val listing = repository.listDeviceKeys("ory_st_1")
 
         // Matched by node name, so a key whose label carries another message id still lists, and a
         // node without key details lists with its id only.
@@ -238,8 +251,11 @@ class LiveDeviceAuthnRepositoryTest {
                 ListedDeviceKey("key-old", "Old Pixel", Instant.parse("2025-01-01T00:00:00Z"), "Android", "confirmed", null),
                 ListedDeviceKey("key-bare", "", null, "", "", null),
             ),
-            keys,
+            listing.keys,
         )
+        // And the listing names its account and every key it lists.
+        assertEquals("identity-1", listing.identityId)
+        assertEquals(setOf("key-pixel", "key-iphone", "key-old", "key-bare"), listing.keyIds)
         val request = client.lastRequest!!
         assertEquals(HttpMethod.GET, request.method)
         assertEquals(RequestTarget.Path("/self-service/settings/api"), request.target)
@@ -342,6 +358,20 @@ class LiveDeviceAuthnRepositoryTest {
         val request = client.lastRequest!!
         assertEquals(RequestTarget.Path("/self-service/login/api"), request.target)
         assertEquals(RequestAuthorization.None, request.authorization)
+        // A flow without the options node carries no first-factor list.
+        assertNull(challenge.firstFactorMethods)
+    }
+
+    @Test
+    fun `the first-factor challenge carries the flow's first-factor list`() = runTest {
+        client.enqueue(200, Fixtures.load("login-flow-deviceauthn-first-factor"))
+
+        val challenge = repository.firstFactorChallenge()
+
+        assertEquals(
+            setOf(OryDeviceAuthenticationMethod.Pin, OryDeviceAuthenticationMethod.Biometric),
+            challenge.firstFactorMethods,
+        )
     }
 
     @Test

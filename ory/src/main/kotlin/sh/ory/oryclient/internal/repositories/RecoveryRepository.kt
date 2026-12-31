@@ -25,7 +25,7 @@ internal sealed interface RecoverySubmissionOutcome {
      * issued; [settingsFlowId] is the settings flow for choosing a new password,
      * absent when the project skips that step.
      */
-    data class Completed(val token: String?, val settingsFlowId: String?) : RecoverySubmissionOutcome
+    data class Completed(val token: String, val settingsFlowId: String?) : RecoverySubmissionOutcome
 
     data class Pending(val flow: OryFlow) : RecoverySubmissionOutcome
 }
@@ -57,13 +57,15 @@ internal class LiveRecoveryRepository(
             }
         }
         return when {
-            // Both a 2xx and a 400 carry the flow; completion is read from its state.
             response.isSuccessful || response.status == 400 -> {
                 val dto = gateway.decodedFlow(response, RecoveryFlow.serializer())
-                if (dto.state == PASSED_CHALLENGE) {
-                    val continuation = ContinuationMapper.map(dto.continueWith)
+                val continuation = ContinuationMapper.map(dto.continueWith)
+                val token = continuation.sessionToken
+                // A completed flow that is submitted again can keep its state and report an error in
+                // its messages; only the submission that completes it carries a session token.
+                if (dto.state == PASSED_CHALLENGE && token != null) {
                     RecoverySubmissionOutcome.Completed(
-                        token = continuation.sessionToken,
+                        token = token,
                         settingsFlowId = continuation.settings?.flowId,
                     )
                 } else {

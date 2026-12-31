@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">ማረጋገጫው ተሰርዟል።</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ይህ መሣሪያ ለሌላ መለያ ተዘጋጅቷል።</string>
     <string name="ory_device_failed" formatted="false">የመሣሪያ ማረጋገጫ አልተሳካም።</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">ይህ መሣሪያ ያለ የይለፍ ቃል ለመግባት መጠቀም አይቻልም። በሌላ መንገድ ይግቡ።</string>
     <string name="ory_device_invalid_pin" formatted="false">ያስገቡት ፒን ትክክል አይደለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="ory_device_key_not_registered" formatted="false">ይህ መሣሪያ ለዚህ መለያ አልተዘጋጀም። በሌላ መንገድ ያረጋግጡ።</string>
     <string name="ory_device_not_enabled" formatted="false">የመሣሪያ ማረጋገጫ ለዚህ የOry ፕሮጀክት አልነቃም።</string>
     <string name="ory_device_not_enrolled" formatted="false">በዚህ መሣሪያ ላይ ለመሣሪያ ማረጋገጫ የተመዘገበ መሣሪያ የለም።</string>
     <string name="ory_device_operation_in_progress" formatted="false">ሌላ የመሣሪያ ሥራ በሂደት ላይ ነው። እባክዎ እስኪጠናቀቅ ይጠብቁ እና እንደገና ይሞክሩ።</string>
     <string name="ory_device_pin_required" formatted="false">ይህን መሣሪያ ለማረጋገጥ ፒንዎን ያስገቡ።</string>
+    <string name="ory_device_reenrollment_required" formatted="false">በዚህ መሣሪያ ላይ ያለው የመግቢያ ቁልፍ ከእንግዲህ ጥቅም ላይ ሊውል አይችልም። ይህን መሣሪያ እንደገና ያዘጋጁት።</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ይህ መሣሪያ ተዘጋጅቷል፣ ነገር ግን በእሱ ማረጋገጥ አልተሳካም፦ {details}</string>
     <string name="ory_device_unavailable" formatted="false">የመሣሪያ ማረጋገጫ በዚህ መሣሪያ ላይ አይገኝም።</string>
     <string name="ory_error_address_verification_required" formatted="false">እባክዎ ከመግባትዎ በፊት የኢሜይል አድራሻዎን ወይም ስልክ ቁጥርዎን ያረጋግጡ።</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ይህ የመግቢያ ዘዴ በአሳሽ ውስጥ መቀጠል አለበት።</string>
     <string name="ory_error_captcha_required" formatted="false">ይህ ቅጽ በካፕቻ የተጠበቀ ነው፤ ይህ መተግበሪያ ደግሞ ካፕቻውን ማሳየት አይችልም።</string>
     <string name="ory_error_flow_expired" formatted="false">ይህ በጣም ረጅም ጊዜ ወስዷል። እባክዎ እንደገና ይጀምሩ።</string>
     <string name="ory_error_network" formatted="false">የአውታረ መረብ ስህተት ተከስቷል።</string>

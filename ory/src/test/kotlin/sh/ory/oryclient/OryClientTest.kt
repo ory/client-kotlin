@@ -1,13 +1,16 @@
 package sh.ory.oryclient
 
+import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
@@ -84,6 +87,32 @@ class OryClientTest {
         }
         assertFailsWith<IllegalArgumentException> {
             OryClientConfiguration(projectUrl = "not a url", sessionStorage = storage)
+        }
+    }
+
+    @Test
+    fun `configuration allows http only for a server on the same machine`() {
+        val allowed = listOf(
+            "https://example.projects.oryapis.com",
+            "http://localhost:4433",
+            "http://LOCALHOST",
+            "http://127.0.0.1:4433",
+            "http://[::1]:4433",
+            "http://10.0.2.2:4433",
+        )
+        val refused = listOf(
+            "http://example.projects.oryapis.com",
+            "http://192.168.1.10:4433",
+            "http://localhost.example.com",
+            "http://127.0.0.1.example.com",
+            "http://10.0.2.20",
+            "http://localhost@example.com",
+        )
+
+        for (url in allowed) OryClientConfiguration(url, storage)
+        for (url in refused) {
+            val error = assertFailsWith<IllegalArgumentException>(url) { OryClientConfiguration(url, storage) }
+            assertContains(error.message.orEmpty(), "must use https")
         }
     }
 
@@ -632,6 +661,39 @@ class OryClientTest {
         assertIs<CancellationException>(failure)
         assertNull(storage.sessionToken())
         assertEquals(OryAuthenticationState.SignedOut, client.currentAuthenticationState())
+    }
+
+    @Test
+    fun `logout clears a token it cannot read, then rethrows`() = runTest {
+        // Given a stored token that cannot be read
+        storage.store("token-1")
+        val readFailure = IOException("unreadable")
+        val unreadable = object : OrySessionStorage by storage {
+            override suspend fun sessionToken(): String? = throw readFailure
+        }
+        val client = client(sessionStorage = unreadable)
+
+        // When
+        val error = assertFailsWith<OryClientException.Storage> { client.logout() }
+
+        // Then the token is gone, and the app learns that nothing was revoked
+        assertSame(readFailure, error.cause)
+        assertNull(storage.sessionToken())
+        assertEquals(0, sessionRepository.revokeCalls)
+        assertEquals(OryAuthenticationState.SignedOut, client.currentAuthenticationState())
+    }
+
+    @Test
+    fun `logout reports a clear that failed after a failed read`() = runTest {
+        val clearFailure = IOException("not cleared")
+        val broken = object : OrySessionStorage by storage {
+            override suspend fun sessionToken(): String? = throw IOException("unreadable")
+            override suspend fun clear() = throw clearFailure
+        }
+
+        val error = assertFailsWith<OryClientException.Storage> { client(sessionStorage = broken).logout() }
+
+        assertSame(clearFailure, error.cause)
     }
 
     @Test

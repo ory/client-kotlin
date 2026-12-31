@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Растаудан бас тартылды.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Бұл құрылғы басқа тіркелгі үшін орнатылған.</string>
     <string name="ory_device_failed" formatted="false">Құрылғы арқылы аутентификация сәтсіз аяқталды.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Бұл құрылғыны құпиясөзсіз кіру үшін пайдалану мүмкін емес. Басқа тәсілмен кіріңіз.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN-код қате. Қайталап көріңіз.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Бұл құрылғы осы тіркелгі үшін орнатылмаған. Басқа тәсілмен растаңыз.</string>
     <string name="ory_device_not_enabled" formatted="false">Осы Ory жобасы үшін құрылғы арқылы аутентификация қосылмаған.</string>
     <string name="ory_device_not_enrolled" formatted="false">Осы құрылғыда құрылғы арқылы аутентификация орнатылмаған.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Құрылғыда басқа операция орындалып жатыр. Оның аяқталуын күтіп, қайталап көріңіз.</string>
     <string name="ory_device_pin_required" formatted="false">Осы құрылғыны растау үшін PIN-кодыңызды енгізіңіз.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Осы құрылғыдағы кіру кілтін енді пайдалану мүмкін емес. Бұл құрылғыны қайта орнатыңыз.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Бұл құрылғы орнатылды, бірақ ол арқылы растау сәтсіз аяқталды: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Осы құрылғыда құрылғы арқылы аутентификация қолжетімсіз.</string>
     <string name="ory_error_address_verification_required" formatted="false">Кірмес бұрын электрондық пошта мекенжайыңызды немесе телефон нөміріңізді растаңыз.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Бұл кіру тәсілін браузерде жалғастыру қажет.</string>
     <string name="ory_error_captcha_required" formatted="false">Бұл форма captcha арқылы қорғалған, ал бұл қосымша оны көрсете алмайды.</string>
     <string name="ory_error_flow_expired" formatted="false">Тым көп уақыт өтті. Қайтадан бастаңыз.</string>
     <string name="ory_error_network" formatted="false">Желі қатесі орын алды.</string>

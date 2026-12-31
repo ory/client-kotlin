@@ -3,6 +3,7 @@ package sh.ory.oryclient.internal.repositories
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlinx.coroutines.test.runTest
@@ -62,6 +63,32 @@ class LiveRepositoriesTest {
         assertEquals("ory_st_test", outcome.token)
         assertEquals(OryAuthenticatorAssuranceLevel.AAL2, outcome.session.authenticatorAssuranceLevel)
         assertEquals(HttpMethod.POST, client.lastRequest!!.method)
+    }
+
+    @Test
+    fun `an exception for a broken login response does not quote the response`() = runTest {
+        // Given login responses with a session token that the client cannot decode
+        val token = "private-session-token"
+        val bodies = listOf(
+            """{"session_token": "$token", "session": """,
+            """{"session_token": "$token" "session": {}}""",
+            """{"session_token": "$token"}""",
+            """{"session_token": {"value": "$token"}, "session": {}}""",
+            """{"session_token": "$token", "session": "$token"}""",
+            token,
+        )
+
+        for (body in bodies) {
+            client.enqueue(200, body)
+
+            // When the submit throws
+            val exception = assertFailsWith<OryClientException.UnexpectedResponse>(body) {
+                login.submitLogin("https://example.com/x".toHttpUrl(), emptyMap(), sessionToken = null)
+            }
+
+            // Then a crash report, which prints the exception with its causes, has no part of the token
+            assertFalse("private-" in exception.stackTraceToString(), exception.stackTraceToString())
+        }
     }
 
     @Test

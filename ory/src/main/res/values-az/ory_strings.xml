@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Təsdiqləmə ləğv edildi.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Bu cihaz başqa hesab üçün qurulub.</string>
     <string name="ory_device_failed" formatted="false">Cihaz autentifikasiyası uğursuz oldu.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Bu cihazla parolsuz daxil olmaq mümkün deyil. Başqa üsulla daxil olun.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN yanlışdır. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Bu cihaz bu hesab üçün qurulmayıb. Başqa üsulla təsdiq edin.</string>
     <string name="ory_device_not_enabled" formatted="false">Bu Ory layihəsi üçün cihaz autentifikasiyası aktiv deyil.</string>
     <string name="ory_device_not_enrolled" formatted="false">Bu cihazda cihaz autentifikasiyası qurulmayıb.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Başqa bir cihaz əməliyyatı davam edir. Zəhmət olmasa, onun bitməsini gözləyin və yenidən cəhd edin.</string>
     <string name="ory_device_pin_required" formatted="false">Bu cihazı təsdiqləmək üçün PIN kodunuzu daxil edin.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Bu cihazdakı daxilolma açarı artıq istifadə edilə bilməz. Bu cihazı yenidən qurun.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Bu cihaz quruldu, lakin onunla təsdiqləmə uğursuz oldu: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Bu cihazda cihaz autentifikasiyası mövcud deyil.</string>
     <string name="ory_error_address_verification_required" formatted="false">Zəhmət olmasa, daxil olmazdan əvvəl e-poçt ünvanınızı və ya telefon nömrənizi təsdiq edin.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Bu daxilolma üsulu brauzerdə davam etdirilməlidir.</string>
     <string name="ory_error_captcha_required" formatted="false">Bu forma captcha ilə qorunur, lakin bu tətbiq onu göstərə bilmir.</string>
     <string name="ory_error_flow_expired" formatted="false">Bu proses çox uzun çəkdi. Zəhmət olmasa, yenidən başlayın.</string>
     <string name="ory_error_network" formatted="false">Şəbəkə xətası baş verdi.</string>

@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">ਪੁਸ਼ਟੀ ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ।</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ਇਹ ਡਿਵਾਈਸ ਕਿਸੇ ਹੋਰ ਖਾਤੇ ਲਈ ਸੈੱਟ ਹੈ।</string>
     <string name="ory_device_failed" formatted="false">ਡਿਵਾਈਸ ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫਲ ਰਹੀ।</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਪਾਸਵਰਡ ਤੋਂ ਬਿਨਾਂ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਕਿਸੇ ਹੋਰ ਤਰੀਕੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
     <string name="ory_device_invalid_pin" formatted="false">ਇਹ ਪਿੰਨ ਗਲਤ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="ory_device_key_not_registered" formatted="false">ਇਹ ਡਿਵਾਈਸ ਇਸ ਖਾਤੇ ਲਈ ਸੈੱਟ ਨਹੀਂ ਹੈ। ਕਿਸੇ ਹੋਰ ਤਰੀਕੇ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ।</string>
     <string name="ory_device_not_enabled" formatted="false">ਇਸ Ory ਪ੍ਰੋਜੈਕਟ ਲਈ ਡਿਵਾਈਸ ਪ੍ਰਮਾਣਿਕਤਾ ਚਾਲੂ ਨਹੀਂ ਹੈ।</string>
     <string name="ory_device_not_enrolled" formatted="false">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਡਿਵਾਈਸ ਪ੍ਰਮਾਣਿਕਤਾ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ।</string>
     <string name="ory_device_operation_in_progress" formatted="false">ਡਿਵਾਈਸ ਦੀ ਇੱਕ ਹੋਰ ਕਾਰਵਾਈ ਚੱਲ ਰਹੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇਸਦੇ ਪੂਰਾ ਹੋਣ ਦੀ ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="ory_device_pin_required" formatted="false">ਇਸ ਡਿਵਾਈਸ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਆਪਣਾ ਪਿੰਨ ਦਾਖਲ ਕਰੋ।</string>
+    <string name="ory_device_reenrollment_required" formatted="false">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਸਾਈਨ ਇਨ ਕੁੰਜੀ ਹੁਣ ਵਰਤੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਦੁਬਾਰਾ ਸੈੱਟ ਕਰੋ।</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ਇਹ ਡਿਵਾਈਸ ਸੈੱਟ ਹੋ ਗਈ ਹੈ, ਪਰ ਇਸ ਨਾਲ ਪੁਸ਼ਟੀ ਅਸਫਲ ਰਹੀ: {details}</string>
     <string name="ory_device_unavailable" formatted="false">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਡਿਵਾਈਸ ਪ੍ਰਮਾਣਿਕਤਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
     <string name="ory_error_address_verification_required" formatted="false">ਕਿਰਪਾ ਕਰਕੇ ਸਾਈਨ ਇਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਈਮੇਲ ਪਤੇ ਜਾਂ ਫੋਨ ਨੰਬਰ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ਸਾਈਨ ਇਨ ਕਰਨ ਦੇ ਇਸ ਤਰੀਕੇ ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਜਾਰੀ ਰੱਖਣਾ ਪਵੇਗਾ।</string>
     <string name="ory_error_captcha_required" formatted="false">ਇਹ ਫਾਰਮ ਕੈਪਚਾ ਨਾਲ ਸੁਰੱਖਿਅਤ ਹੈ, ਜਿਸਨੂੰ ਇਹ ਐਪ ਨਹੀਂ ਦਿਖਾ ਸਕਦੀ।</string>
     <string name="ory_error_flow_expired" formatted="false">ਇਸ ਵਿੱਚ ਬਹੁਤ ਜ਼ਿਆਦਾ ਸਮਾਂ ਲੱਗ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।</string>
     <string name="ory_error_network" formatted="false">ਨੈੱਟਵਰਕ ਗਲਤੀ ਹੋਈ।</string>

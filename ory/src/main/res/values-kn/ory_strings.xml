@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">ಪರಿಶೀಲನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ಈ ಸಾಧನವನ್ನು ಬೇರೊಂದು ಖಾತೆಗಾಗಿ ಹೊಂದಿಸಲಾಗಿದೆ.</string>
     <string name="ory_device_failed" formatted="false">ಸಾಧನ ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ಸೈನ್ ಇನ್ ಮಾಡಲು ಈ ಸಾಧನವನ್ನು ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
     <string name="ory_device_invalid_pin" formatted="false">ಆ PIN ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="ory_device_key_not_registered" formatted="false">ಈ ಸಾಧನವನ್ನು ಈ ಖಾತೆಗಾಗಿ ಹೊಂದಿಸಲಾಗಿಲ್ಲ. ಬೇರೆ ರೀತಿಯಲ್ಲಿ ನಿಮ್ಮ ಗುರುತನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
     <string name="ory_device_not_enabled" formatted="false">ಈ Ory ಪ್ರಾಜೆಕ್ಟ್‌ಗೆ ಸಾಧನ ದೃಢೀಕರಣವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿಲ್ಲ.</string>
     <string name="ory_device_not_enrolled" formatted="false">ಈ ಸಾಧನದಲ್ಲಿ ಸಾಧನ ದೃಢೀಕರಣವನ್ನು ಇನ್ನೂ ಹೊಂದಿಸಲಾಗಿಲ್ಲ.</string>
     <string name="ory_device_operation_in_progress" formatted="false">ಮತ್ತೊಂದು ಸಾಧನ ಕಾರ್ಯಾಚರಣೆ ಪ್ರಗತಿಯಲ್ಲಿದೆ. ದಯವಿಟ್ಟು ಅದು ಮುಗಿಯುವವರೆಗೆ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="ory_device_pin_required" formatted="false">ಈ ಸಾಧನವನ್ನು ಪರಿಶೀಲಿಸಲು ನಿಮ್ಮ PIN ಅನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">ಈ ಸಾಧನದಲ್ಲಿನ ಸೈನ್ ಇನ್ ಕೀಯನ್ನು ಇನ್ನು ಮುಂದೆ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಈ ಸಾಧನವನ್ನು ಮತ್ತೆ ಹೊಂದಿಸಿ.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ಈ ಸಾಧನವನ್ನು ಹೊಂದಿಸಲಾಗಿದೆ, ಆದರೆ ಅದರೊಂದಿಗೆ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ: {details}</string>
     <string name="ory_device_unavailable" formatted="false">ಈ ಸಾಧನದಲ್ಲಿ ಸಾಧನ ದೃಢೀಕರಣ ಲಭ್ಯವಿಲ್ಲ.</string>
     <string name="ory_error_address_verification_required" formatted="false">ಸೈನ್ ಇನ್ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ಈ ಸೈನ್ ಇನ್ ವಿಧಾನವನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮುಂದುವರಿಸಬೇಕು.</string>
     <string name="ory_error_captcha_required" formatted="false">ಈ ಫಾರ್ಮ್ ಕ್ಯಾಪ್ಚಾದಿಂದ ರಕ್ಷಿತವಾಗಿದೆ, ಅದನ್ನು ಈ ಆ್ಯಪ್ ತೋರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
     <string name="ory_error_flow_expired" formatted="false">ಇದಕ್ಕೆ ತುಂಬಾ ಸಮಯ ಹಿಡಿಯಿತು. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ.</string>
     <string name="ory_error_network" formatted="false">ನೆಟ್‌ವರ್ಕ್ ದೋಷ ಸಂಭವಿಸಿದೆ.</string>

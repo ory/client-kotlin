@@ -2,6 +2,7 @@ package sh.ory.oryclient.internal.network
 
 import java.io.IOException
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
@@ -26,13 +27,17 @@ internal class OkHttpHttpClient(
 
     // The token is applied by the last network interceptor, so no user
     // interceptor sees it and every hop, redirects included, re-checks the
-    // origin before it is attached. Ory API flows reject requests that carry
-    // cookies (error 4000001), so a cookie jar on the base client is
-    // deliberately overridden.
-    private val client: OkHttpClient = (baseClient?.newBuilder() ?: OkHttpClient.Builder())
-        .cookieJar(CookieJar.NO_COOKIES)
-        .addNetworkInterceptor(SessionTokenInterceptor(baseUrl))
-        .build()
+    // origin before it is attached. The same interceptor stops a redirect that
+    // would repeat the body on another origin. Ory API flows reject requests
+    // that carry cookies (error 4000001), so a cookie jar on the base client is
+    // deliberately overridden. So is a cache: it would write the session token
+    // and the user's data to readable files.
+    internal val client: OkHttpClient =
+        (baseClient?.newBuilder() ?: OkHttpClient.Builder().readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS))
+            .cookieJar(CookieJar.NO_COOKIES)
+            .cache(null)
+            .addNetworkInterceptor(SessionTokenInterceptor(baseUrl))
+            .build()
 
     override suspend fun <R> send(request: FrontendRequest<R>): HttpResponse<R> {
         val okRequest = buildOkRequest(request, installationIdStore?.id())
@@ -65,16 +70,19 @@ internal class OkHttpHttpClient(
 
     private fun buildOkRequest(request: FrontendRequest<*>, installationId: UUID?): Request {
         val url = resolveUrl(request.target)
-        if (request.authorization is RequestAuthorization.SessionToken && !url.isSameOrigin(baseUrl)) {
+        if (!url.isSameOrigin(baseUrl)) {
             throw OryClientException.UnexpectedResponse(
-                IllegalArgumentException("Refusing to send the session token outside the project origin."),
+                IllegalArgumentException(
+                    "Refusing to send a request to ${url.origin} because the project URL is " +
+                        "${baseUrl.origin} and the two origins must match.",
+                ),
             )
         }
         val builder = Request.Builder()
             .url(url)
             .header("Accept", "application/json")
             .header(ClientIdentification.HEADER, clientIdentification)
-        if (installationId != null && url.isSameOrigin(baseUrl)) {
+        if (installationId != null) {
             builder.header(InstallationIdStore.HEADER, installationId.toString())
         }
 
@@ -131,6 +139,9 @@ internal class OkHttpHttpClient(
     private companion object {
         val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         const val MAX_RESPONSE_BYTES = 5L * 1024 * 1024
+
+        // Ory Network lets a submit wait for web hooks until 30 seconds after the request started.
+        const val READ_TIMEOUT_SECONDS = 60L
     }
 }
 
@@ -141,25 +152,42 @@ internal class OkHttpHttpClient(
 internal class SessionTokenTag(val value: String)
 
 /**
- * Attaches the session token only to requests for the project origin, so a
+ * Attaches the session token only to requests for the project origin. A
  * redirect to another origin is followed without it and without the
- * installation ID.
+ * installation ID, and is not followed at all when it would repeat the body:
+ * the caller then gets the redirect response itself.
+ *
+ * The response names the request without the token, so the app's interceptors
+ * cannot read it there either.
  */
 internal class SessionTokenInterceptor(private val projectUrl: HttpUrl) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
-        if (!request.url.isSameOrigin(projectUrl)) {
-            return chain.proceed(
-                request.newBuilder()
-                    .removeHeader("X-Session-Token")
-                    .removeHeader(InstallationIdStore.HEADER)
-                    .build(),
-            )
-        }
-        val token = request.tag(SessionTokenTag::class.java) ?: return chain.proceed(request)
-        return chain.proceed(request.newBuilder().header("X-Session-Token", token.value).build())
+        val token = request.tag(SessionTokenTag::class.java)
+        val response = chain.proceed(
+            when {
+                !request.url.isSameOrigin(projectUrl) ->
+                    request.newBuilder()
+                        .removeHeader("X-Session-Token")
+                        .removeHeader(InstallationIdStore.HEADER)
+                        .build()
+                token != null -> request.newBuilder().header("X-Session-Token", token.value).build()
+                else -> request
+            },
+        ).newBuilder().request(request).build()
+        // OkHttp repeats the body only for 307 and 308, and does not follow a
+        // redirect without a Location. Throwing here would look like a network
+        // failure that is worth a retry.
+        val repeatsBody = request.body != null && response.code in 307..308
+        val location = response.header("Location")?.let(request.url::resolve)
+        if (!repeatsBody || location == null || location.isSameOrigin(projectUrl)) return response
+        return response.newBuilder().removeHeader("Location").build()
     }
 }
 
 internal fun HttpUrl.isSameOrigin(other: HttpUrl): Boolean =
     scheme == other.scheme && host == other.host && port == other.port
+
+/** Scheme, host and port for an error message, without the path and query. */
+private val HttpUrl.origin: String
+    get() = redact().removeSuffix("/...")

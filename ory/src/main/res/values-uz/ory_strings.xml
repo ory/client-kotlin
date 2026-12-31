@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Tekshiruv bekor qilindi.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Ushbu qurilma boshqa hisob uchun sozlangan.</string>
     <string name="ory_device_failed" formatted="false">Qurilma orqali autentifikatsiya muvaffaqiyatsiz tugadi.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Ushbu qurilmadan parolsiz kirish uchun foydalanib boʻlmaydi. Boshqa usulda kiring.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN notoʻgʻri. Iltimos, qayta urinib koʻring.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Ushbu qurilma bu hisob uchun sozlanmagan. Boshqa usulda tasdiqlang.</string>
     <string name="ory_device_not_enabled" formatted="false">Ushbu Ory loyihasida qurilma orqali autentifikatsiya yoqilmagan.</string>
     <string name="ory_device_not_enrolled" formatted="false">Ushbu qurilmada qurilma orqali autentifikatsiya sozlanmagan.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Qurilma bilan boshqa amal bajarilmoqda. Iltimos, u tugashini kuting va qayta urinib koʻring.</string>
     <string name="ory_device_pin_required" formatted="false">Ushbu qurilmani tasdiqlash uchun PIN kodingizni kiriting.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Ushbu qurilmadagi kirish kalitidan endi foydalanib boʻlmaydi. Ushbu qurilmani qayta sozlang.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Ushbu qurilma sozlandi, lekin u orqali tekshirish muvaffaqiyatsiz tugadi: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Ushbu qurilmada qurilma orqali autentifikatsiya mavjud emas.</string>
     <string name="ory_error_address_verification_required" formatted="false">Iltimos, kirishdan oldin elektron pochta manzilingiz yoki telefon raqamingizni tasdiqlang.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Bu kirish usulini brauzerda davom ettirish kerak.</string>
     <string name="ory_error_captcha_required" formatted="false">Bu shakl captcha bilan himoyalangan, ammo bu ilova uni koʻrsata olmaydi.</string>
     <string name="ory_error_flow_expired" formatted="false">Bu juda uzoq davom etdi. Iltimos, qaytadan boshlang.</string>
     <string name="ory_error_network" formatted="false">Tarmoq xatosi yuz berdi.</string>

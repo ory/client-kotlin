@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Weryfikacja została anulowana.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">To urządzenie jest skonfigurowane dla innego konta.</string>
     <string name="ory_device_failed" formatted="false">Uwierzytelnienie za pomocą urządzenia nie powiodło się.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Tego urządzenia nie można używać do logowania bez hasła. Zaloguj się w inny sposób.</string>
     <string name="ory_device_invalid_pin" formatted="false">Nieprawidłowy PIN. Spróbuj ponownie.</string>
+    <string name="ory_device_key_not_registered" formatted="false">To urządzenie nie jest skonfigurowane dla tego konta. Potwierdź tożsamość w inny sposób.</string>
     <string name="ory_device_not_enabled" formatted="false">Uwierzytelnianie za pomocą urządzenia nie jest włączone w tym projekcie Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">Na tym urządzeniu nie skonfigurowano uwierzytelniania za pomocą urządzenia.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Trwa już inna operacja na urządzeniu. Poczekaj, aż się zakończy, i spróbuj ponownie.</string>
     <string name="ory_device_pin_required" formatted="false">Wprowadź PIN, aby zweryfikować to urządzenie.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Klucza logowania na tym urządzeniu nie można już używać. Skonfiguruj to urządzenie ponownie.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">To urządzenie zostało skonfigurowane, ale weryfikacja za jego pomocą nie powiodła się: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Uwierzytelnianie za pomocą urządzenia nie jest dostępne na tym urządzeniu.</string>
     <string name="ory_error_address_verification_required" formatted="false">Zanim się zalogujesz, zweryfikuj swój adres e-mail lub numer telefonu.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Logowanie tą metodą trzeba kontynuować w przeglądarce.</string>
     <string name="ory_error_captcha_required" formatted="false">Ten formularz jest chroniony zabezpieczeniem captcha, którego ta aplikacja nie może wyświetlić.</string>
     <string name="ory_error_flow_expired" formatted="false">Upłynęło zbyt dużo czasu. Zacznij od nowa.</string>
     <string name="ory_error_network" formatted="false">Wystąpił błąd sieci.</string>

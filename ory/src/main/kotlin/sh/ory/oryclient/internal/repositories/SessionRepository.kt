@@ -26,6 +26,12 @@ internal class LiveSessionRepository(
             throw OryClientException.SessionExpired()
         }
         gateway.decoded(response)
+        // A redirect ends as a GET that revoked nothing, for example at a proxy's sign-in page.
+        if (response.status != 204) {
+            throw OryClientException.UnexpectedResponse(
+                IllegalStateException("Expected status 204 for a logout, got ${response.status}"),
+            )
+        }
     }
 
     private companion object {

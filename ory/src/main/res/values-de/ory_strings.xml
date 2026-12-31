@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Die Überprüfung wurde abgebrochen.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Dieses Gerät ist für ein anderes Konto eingerichtet.</string>
     <string name="ory_device_failed" formatted="false">Die Geräteauthentifizierung ist fehlgeschlagen.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Mit diesem Gerät ist die Anmeldung ohne Passwort nicht möglich. Melden Sie sich auf andere Weise an.</string>
     <string name="ory_device_invalid_pin" formatted="false">Diese PIN ist falsch. Bitte versuchen Sie es erneut.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Dieses Gerät ist nicht für dieses Konto eingerichtet. Bestätigen Sie Ihre Identität auf andere Weise.</string>
     <string name="ory_device_not_enabled" formatted="false">Die Geräteauthentifizierung ist für dieses Ory-Projekt nicht aktiviert.</string>
     <string name="ory_device_not_enrolled" formatted="false">Die Geräteauthentifizierung wurde auf diesem Gerät nicht eingerichtet.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Ein anderer Gerätevorgang läuft bereits. Bitte warten Sie, bis er abgeschlossen ist, und versuchen Sie es erneut.</string>
     <string name="ory_device_pin_required" formatted="false">Geben Sie Ihre PIN ein, um dieses Gerät zu verifizieren.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Der Anmeldeschlüssel auf diesem Gerät kann nicht mehr verwendet werden. Richten Sie dieses Gerät erneut ein.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Dieses Gerät ist eingerichtet, aber die Überprüfung damit ist fehlgeschlagen: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Die Geräteauthentifizierung ist auf diesem Gerät nicht verfügbar.</string>
     <string name="ory_error_address_verification_required" formatted="false">Bitte bestätigen Sie Ihre E-Mail-Adresse oder Telefonnummer, bevor Sie sich anmelden.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Diese Anmeldemethode muss in einem Browser fortgesetzt werden.</string>
     <string name="ory_error_captcha_required" formatted="false">Dieses Formular ist durch ein Captcha geschützt, das diese App nicht anzeigen kann.</string>
     <string name="ory_error_flow_expired" formatted="false">Das hat zu lange gedauert. Bitte beginnen Sie von vorn.</string>
     <string name="ory_error_network" formatted="false">Ein Netzwerkfehler ist aufgetreten.</string>

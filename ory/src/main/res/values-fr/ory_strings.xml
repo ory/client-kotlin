@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">La vérification a été annulée.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Cet appareil est configuré pour un autre compte.</string>
     <string name="ory_device_failed" formatted="false">L\'authentification par l\'appareil a échoué.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Cet appareil ne peut pas être utilisé pour se connecter sans mot de passe. Connectez-vous d\'une autre manière.</string>
     <string name="ory_device_invalid_pin" formatted="false">Ce code PIN est incorrect. Veuillez réessayer.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Cet appareil n\'est pas configuré pour ce compte. Confirmez votre identité d\'une autre manière.</string>
     <string name="ory_device_not_enabled" formatted="false">L\'authentification par l\'appareil n\'est pas activée pour ce projet Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">L\'authentification par l\'appareil n\'a pas été configurée sur cet appareil.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Une autre opération sur l\'appareil est en cours. Veuillez attendre qu\'elle se termine, puis réessayer.</string>
     <string name="ory_device_pin_required" formatted="false">Saisissez votre code PIN pour vérifier cet appareil.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">La clé de connexion de cet appareil ne peut plus être utilisée. Configurez à nouveau cet appareil.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Cet appareil est configuré, mais la vérification avec celui-ci a échoué : {details}</string>
     <string name="ory_device_unavailable" formatted="false">L\'authentification par l\'appareil n\'est pas disponible sur cet appareil.</string>
     <string name="ory_error_address_verification_required" formatted="false">Veuillez vérifier votre adresse e-mail ou votre numéro de téléphone avant de vous connecter.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Cette méthode de connexion doit se poursuivre dans un navigateur.</string>
     <string name="ory_error_captcha_required" formatted="false">Ce formulaire est protégé par un captcha que cette application ne peut pas afficher.</string>
     <string name="ory_error_flow_expired" formatted="false">Cela a pris trop de temps. Veuillez recommencer.</string>
     <string name="ory_error_network" formatted="false">Une erreur réseau s\'est produite.</string>

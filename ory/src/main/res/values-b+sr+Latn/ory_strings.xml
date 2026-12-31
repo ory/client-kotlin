@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Verifikacija je otkazana.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Ovaj uređaj je podešen za drugi nalog.</string>
     <string name="ory_device_failed" formatted="false">Autentifikacija uređajem nije uspela.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Ovaj uređaj se ne može koristiti za prijavu bez lozinke. Prijavite se na drugi način.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN nije ispravan. Molimo vas pokušajte ponovo.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Ovaj uređaj nije podešen za ovaj nalog. Potvrdite identitet na drugi način.</string>
     <string name="ory_device_not_enabled" formatted="false">Autentifikacija uređajem nije omogućena za ovaj Ory projekat.</string>
     <string name="ory_device_not_enrolled" formatted="false">Na ovom uređaju nije podešena autentifikacija uređajem.</string>
     <string name="ory_device_operation_in_progress" formatted="false">U toku je druga operacija sa uređajem. Molimo vas sačekajte da se završi i pokušajte ponovo.</string>
     <string name="ory_device_pin_required" formatted="false">Unesite svoj PIN da biste verifikovali ovaj uređaj.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Ključ za prijavu na ovom uređaju više se ne može koristiti. Ponovo podesite ovaj uređaj.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Ovaj uređaj je podešen, ali verifikacija pomoću njega nije uspela: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Autentifikacija uređajem nije dostupna na ovom uređaju.</string>
     <string name="ory_error_address_verification_required" formatted="false">Molimo vas da pre prijave verifikujete svoju email adresu ili broj telefona.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Ovaj način prijave mora da se nastavi u pregledaču.</string>
     <string name="ory_error_captcha_required" formatted="false">Ovaj formular je zaštićen captcha proverom, koju ova aplikacija ne može da prikaže.</string>
     <string name="ory_error_flow_expired" formatted="false">Ovo je trajalo predugo. Molimo vas počnite ispočetka.</string>
     <string name="ory_error_network" formatted="false">Došlo je do mrežne greške.</string>

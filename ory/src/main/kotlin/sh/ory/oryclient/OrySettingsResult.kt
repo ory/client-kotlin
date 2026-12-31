@@ -55,9 +55,15 @@ public class OrySettingsResult(
      */
     public val changedMethod: OryNodeGroup,
     /**
-     * The verification the user should complete next for a changed address, or
-     * `null` when nothing needs verifying. Fetch it with
-     * [OryClient.getVerificationFlow] and complete it with
+     * The verification the user should complete next for a changed address, when
+     * the server names it, as the `verify_new_address` and `show_verification_ui`
+     * settings hooks ask it to. Without them this is `null`, also when Ory sends a
+     * code to the new address because the project verifies addresses with a code.
+     * Let the user verify the address in a flow from
+     * [OryClient.createVerificationFlow], which sends a code of its own when they
+     * submit the address.
+     *
+     * Fetch it with [OryClient.getVerificationFlow] and complete it with
      * [OryClient.submitVerificationFlow]. After successful verification, call
      * [OryClient.currentSession] to read the identity with the change applied
      * and the address verified.

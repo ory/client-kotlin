@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">ధృవీకరణ రద్దు చేయబడింది.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ఈ పరికరం మరొక ఖాతా కోసం సెటప్ చేయబడింది.</string>
     <string name="ory_device_failed" formatted="false">పరికర ప్రామాణీకరణ విఫలమైంది.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">ఈ పరికరాన్ని పాస్‌వర్డ్ లేకుండా లాగిన్ అవ్వడానికి ఉపయోగించలేరు. వేరే విధంగా లాగిన్ అవ్వండి.</string>
     <string name="ory_device_invalid_pin" formatted="false">ఆ PIN సరైనది కాదు. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="ory_device_key_not_registered" formatted="false">ఈ పరికరం ఈ ఖాతా కోసం సెటప్ చేయబడలేదు. వేరే విధంగా ధృవీకరించండి.</string>
     <string name="ory_device_not_enabled" formatted="false">ఈ Ory ప్రాజెక్ట్‌కు పరికర ప్రామాణీకరణ ప్రారంభించబడలేదు.</string>
     <string name="ory_device_not_enrolled" formatted="false">ఈ పరికరంలో పరికర ప్రామాణీకరణ ఇంకా సెటప్ చేయబడలేదు.</string>
     <string name="ory_device_operation_in_progress" formatted="false">మరొక పరికర చర్య జరుగుతోంది. దయచేసి అది పూర్తయ్యే వరకు వేచి ఉండి మళ్లీ ప్రయత్నించండి.</string>
     <string name="ory_device_pin_required" formatted="false">ఈ పరికరాన్ని ధృవీకరించడానికి మీ PINను నమోదు చేయండి.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">ఈ పరికరంలోని లాగిన్ కీని ఇకపై ఉపయోగించలేరు. ఈ పరికరాన్ని మళ్లీ సెటప్ చేయండి.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ఈ పరికరం సెటప్ చేయబడింది, కానీ దానితో ధృవీకరణ విఫలమైంది: {details}</string>
     <string name="ory_device_unavailable" formatted="false">ఈ పరికరంలో పరికర ప్రామాణీకరణ అందుబాటులో లేదు.</string>
     <string name="ory_error_address_verification_required" formatted="false">లాగిన్ అయ్యే ముందు దయచేసి మీ ఇమెయిల్ చిరునామాను లేదా ఫోన్ నంబర్‌ను ధృవీకరించండి.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ఈ లాగిన్ పద్ధతిని బ్రౌజర్‌లో కొనసాగించాలి.</string>
     <string name="ory_error_captcha_required" formatted="false">ఈ ఫారమ్ క్యాప్చాతో రక్షించబడింది, దాన్ని ఈ యాప్‌లో చూపించడం సాధ్యం కాదు.</string>
     <string name="ory_error_flow_expired" formatted="false">దీనికి చాలా సమయం పట్టింది. దయచేసి మళ్లీ ప్రారంభించండి.</string>
     <string name="ory_error_network" formatted="false">నెట్‌వర్క్ లోపం సంభవించింది.</string>

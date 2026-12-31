@@ -8,6 +8,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -38,6 +39,7 @@ fun RecoveryScreen(
                 modifier = Modifier.padding(start = 16.dp, top = 16.dp),
             )
             FlowForm(
+                modifier = Modifier.weight(1f, fill = false),
                 flow = current.flow,
                 value = { field -> viewModel.formValues[field] },
                 onValueChange = viewModel::setValue,
@@ -45,6 +47,16 @@ fun RecoveryScreen(
                 isSubmitting = isSubmitting,
                 submitError = submitError,
             )
+            // Ory offers no way back from the address choice, so the app starts over.
+            if (current.flow.recoveryAddressActions.isNotEmpty()) {
+                TextButton(
+                    onClick = viewModel::start,
+                    enabled = !isSubmitting,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                ) {
+                    Text("Use a different address")
+                }
+            }
         }
 
         is RecoveryUiState.SetNewPassword -> setNewPassword(current.settings)

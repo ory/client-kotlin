@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Праверка скасавана.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Гэта прылада наладжана для іншага ўліковага запісу.</string>
     <string name="ory_device_failed" formatted="false">Не ўдалося выканаць аўтэнтыфікацыю з дапамогай прылады.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Гэтую прыладу нельга выкарыстоўваць для ўваходу без пароля. Увайдзіце іншым спосабам.</string>
     <string name="ory_device_invalid_pin" formatted="false">Няправільны PIN-код. Калі ласка, паспрабуйце яшчэ раз.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Гэтая прылада не наладжана для гэтага ўліковага запісу. Пацвердзіце сваю асобу іншым спосабам.</string>
     <string name="ory_device_not_enabled" formatted="false">Аўтэнтыфікацыя з дапамогай прылады не ўключана для гэтага праекта Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">На гэтай прыладзе не наладжана аўтэнтыфікацыя з дапамогай прылады.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Ужо выконваецца іншая аперацыя з прыладай. Калі ласка, дачакайцеся яе завяршэння і паспрабуйце яшчэ раз.</string>
     <string name="ory_device_pin_required" formatted="false">Увядзіце PIN-код, каб пацвердзіць гэту прыладу.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Ключ уваходу на гэтай прыладзе больш нельга выкарыстоўваць. Наладзьце гэту прыладу зноў.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Гэта прылада наладжана, але праверка з яе дапамогай не ўдалася: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Аўтэнтыфікацыя з дапамогай прылады недаступная на гэтай прыладзе.</string>
     <string name="ory_error_address_verification_required" formatted="false">Калі ласка, пацвердзіце свой электронны адрас або нумар тэлефона перад уваходам.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Каб скарыстацца гэтым спосабам уваходу, трэба працягнуць у браўзеры.</string>
     <string name="ory_error_captcha_required" formatted="false">Гэта форма абаронена праверкай captcha, якую гэта праграма не можа паказаць.</string>
     <string name="ory_error_flow_expired" formatted="false">Час чакання скончыўся. Калі ласка, пачніце зноў.</string>
     <string name="ory_error_network" formatted="false">Адбылася памылка сеткі.</string>

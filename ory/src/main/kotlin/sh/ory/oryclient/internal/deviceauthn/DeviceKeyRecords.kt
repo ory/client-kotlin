@@ -1,13 +1,12 @@
 package sh.ory.oryclient.internal.deviceauthn
 
 import android.content.Context
-import android.content.SharedPreferences
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
+import sh.ory.oryclient.internal.NoBackupFile
 import sh.ory.oryclient.internal.ProjectScope
 import sh.ory.oryclient.internal.network.OryJson
 
@@ -54,38 +53,25 @@ internal interface DeviceKeyRecords {
     suspend fun clear()
 }
 
-/** Keeps the record of a project's device key in the app's private SharedPreferences. */
-internal class SharedPreferencesDeviceKeyRecords(
+/** Keeps the record of a project's device key in a file that is never backed up. */
+internal class FileDeviceKeyRecords(
     context: Context,
     projectUrl: String,
 ) : DeviceKeyRecords {
 
     override val scope: String = "sh.ory.oryclient.device.${ProjectScope.of(projectUrl)}"
 
-    private val applicationContext = context.applicationContext
-
-    private val preferences: SharedPreferences by lazy {
-        applicationContext.getSharedPreferences(scope, Context.MODE_PRIVATE)
-    }
+    private val file = NoBackupFile(context, scope, preferencesKey = "device_key")
 
     override suspend fun read(): DeviceKeyRecord? = withContext(Dispatchers.IO) {
-        preferences.getString(KEY, null)?.let(DeviceKeyRecord::decode)
+        file.read()?.let(DeviceKeyRecord::decode)
     }
 
     override suspend fun write(record: DeviceKeyRecord): Unit = withContext(Dispatchers.IO) {
-        val json = OryJson.encodeToString(DeviceKeyRecord.serializer(), record)
-        if (!preferences.edit().putString(KEY, json).commit()) {
-            throw IOException("The device key record could not be saved.")
-        }
+        file.write(OryJson.encodeToString(DeviceKeyRecord.serializer(), record))
     }
 
     override suspend fun clear(): Unit = withContext(Dispatchers.IO) {
-        if (!preferences.edit().remove(KEY).commit()) {
-            throw IOException("The device key record could not be removed.")
-        }
-    }
-
-    private companion object {
-        const val KEY = "device_key"
+        file.clear()
     }
 }

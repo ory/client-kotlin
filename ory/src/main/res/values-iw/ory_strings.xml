@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">האימות בוטל.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">מכשיר זה מוגדר עבור חשבון אחר.</string>
     <string name="ory_device_failed" formatted="false">אימות המכשיר נכשל.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">לא ניתן להשתמש במכשיר זה כדי להתחבר ללא סיסמה. התחבר בדרך אחרת.</string>
     <string name="ory_device_invalid_pin" formatted="false">קוד ה-PIN שגוי. אנא נסה שוב.</string>
+    <string name="ory_device_key_not_registered" formatted="false">מכשיר זה אינו מוגדר עבור חשבון זה. אמת את זהותך בדרך אחרת.</string>
     <string name="ory_device_not_enabled" formatted="false">אימות מכשיר אינו מופעל בפרויקט Ory זה.</string>
     <string name="ory_device_not_enrolled" formatted="false">אימות מכשיר לא הוגדר במכשיר זה.</string>
     <string name="ory_device_operation_in_progress" formatted="false">פעולה אחרת במכשיר כבר מתבצעת. אנא המתן לסיומה ונסה שוב.</string>
     <string name="ory_device_pin_required" formatted="false">הזן את קוד ה-PIN שלך כדי לאמת מכשיר זה.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">לא ניתן עוד להשתמש במפתח ההתחברות שבמכשיר זה. הגדר מחדש את המכשיר הזה.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">המכשיר הוגדר, אך האימות באמצעותו נכשל: {details}</string>
     <string name="ory_device_unavailable" formatted="false">אימות מכשיר אינו זמין במכשיר זה.</string>
     <string name="ory_error_address_verification_required" formatted="false">אנא אמת את כתובת האימייל או את מספר הטלפון שלך לפני ההתחברות.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">יש להמשיך את שיטת ההתחברות הזו בדפדפן.</string>
     <string name="ory_error_captcha_required" formatted="false">טופס זה מוגן באמצעות captcha, שהאפליקציה הזו אינה יכולה להציג.</string>
     <string name="ory_error_flow_expired" formatted="false">הפעולה ארכה זמן רב מדי. אנא התחל מחדש.</string>
     <string name="ory_error_network" formatted="false">אירעה שגיאת רשת.</string>

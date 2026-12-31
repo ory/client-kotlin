@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Barlag ýatyryldy.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Bu enjam başga hasap üçin sazlanan.</string>
     <string name="ory_device_failed" formatted="false">Enjam arkaly tassyklama şowsuz boldy.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Bu enjamy parolsyz girmek üçin ulanyp bolmaýar. Başga usul bilen giriň.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN nädogry. Haýyş edýäris, täzeden synanyşyň.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Bu enjam bu hasap üçin sazlanmadyk. Başga usul bilen tassyklaň.</string>
     <string name="ory_device_not_enabled" formatted="false">Bu Ory taslamasy üçin enjam arkaly tassyklama işjeňleşdirilmedik.</string>
     <string name="ory_device_not_enrolled" formatted="false">Bu enjamda enjam arkaly tassyklama sazlanmadyk.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Enjam bilen başga bir amal ýerine ýetirilýär. Haýyş edýäris, onuň tamamlanmagyna garaşyň we täzeden synanyşyň.</string>
     <string name="ory_device_pin_required" formatted="false">Bu enjamy tassyklamak üçin PIN koduňyzy giriziň.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Bu enjamdaky giriş açary indi ulanylyp bilinmeýär. Bu enjamy täzeden sazlaň.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Bu enjam sazlandy, ýöne onuň bilen barlag şowsuz boldy: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Bu enjamda enjam arkaly tassyklama elýeterli däl.</string>
     <string name="ory_error_address_verification_required" formatted="false">Haýyş edýäris, girmezden öň e-poçta salgyňyzy ýa-da telefon belgiňizi tassyklaň.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Bu giriş usuly brauzerde dowam etdirilmeli.</string>
     <string name="ory_error_captcha_required" formatted="false">Bu forma captcha bilen goralýar, ýöne bu programma ony görkezip bilmeýär.</string>
     <string name="ory_error_flow_expired" formatted="false">Bu gaty köp wagt aldy. Haýyş edýäris, täzeden başlaň.</string>
     <string name="ory_error_network" formatted="false">Tor ýalňyşlygy ýüze çykdy.</string>

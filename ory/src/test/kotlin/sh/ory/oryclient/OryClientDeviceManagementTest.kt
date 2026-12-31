@@ -166,6 +166,140 @@ class OryClientDeviceManagementTest {
         assertFalse(devices.single().isCurrentDevice)
     }
 
+    // Reconciling this device's key
+
+    @Test
+    fun `a list without this device's key removes the key and its record`() = runTest {
+        listOf(emptyList(), listOf(listed("other-key"))).forEach { listedKeys ->
+            // Given this device's key, which the account no longer has, for example after it was
+            // removed on another device
+            storage.store("ory_st_1")
+            thisDevice()
+            repository.listedKeys = Result.success(listedKeys)
+
+            // When the app lists the devices
+            val devices = client().enrolledDevices()
+
+            // Then the key that can never sign again is gone from this device
+            assertEquals(listedKeys.map { it.clientKeyId }, devices.map { it.clientKeyId })
+            assertTrue(devices.none { it.isCurrentDevice })
+            assertNull(records.record)
+            assertNull(keys.publicKey("this-device"))
+            assertEquals(OryDeviceEnrollmentState.NotEnrolled, client().deviceEnrollment())
+        }
+    }
+
+    @Test
+    fun `a list with this device's key keeps it`() = runTest {
+        storage.store("ory_st_1")
+        val record = thisDevice()
+        repository.listedKeys = Result.success(listOf(listed("other-key"), listed(record.clientKeyId)))
+
+        client().enrolledDevices()
+
+        assertEquals(record, records.record)
+        assertTrue(keys.deleted.isEmpty())
+    }
+
+    @Test
+    fun `a failed list keeps this device's key`() = runTest {
+        storage.store("ory_st_1")
+        val record = thisDevice()
+        repository.listedKeys = Result.failure(OryClientException.Network(java.io.IOException("offline")))
+
+        assertFailsWith<OryClientException.Network> { client().enrolledDevices() }
+
+        assertEquals(record, records.record)
+        assertTrue(keys.deleted.isEmpty())
+    }
+
+    @Test
+    fun `another account's list keeps this device's key`() = runTest {
+        // Given this device's key of identity-1 while identity-2 is signed in
+        storage.store("ory_st_1")
+        val record = thisDevice()
+        repository.listedIdentityId = "identity-2"
+        repository.listedKeys = Result.success(listOf(listed("their-key")))
+
+        client().enrolledDevices()
+
+        assertEquals(record, records.record)
+    }
+
+    @Test
+    fun `a list from a flow without device authentication keeps this device's key`() = runTest {
+        storage.store("ory_st_1")
+        val record = thisDevice()
+        repository.listsKeyIds = false
+
+        client().enrolledDevices()
+
+        assertEquals(record, records.record)
+    }
+
+    @Test
+    fun `a key enrolled while the list loads is kept`() = runTest {
+        // Given a list fetched before a new enrollment replaced this device's key
+        storage.store("ory_st_1")
+        thisDevice()
+        val replacement = DeviceKeyRecord(
+            schemaVersion = DeviceKeyRecord.SCHEMA_VERSION,
+            clientKeyId = keys.preload("new-key"),
+            keyAlias = "new-key",
+            userVerification = OryDeviceUserVerification.None.value,
+            identityId = "identity-1",
+        )
+        repository.listedKeys = Result.success(listOf(listed("other-key")))
+        repository.duringListing = { records.write(replacement) }
+
+        // When
+        client().enrolledDevices()
+
+        // Then the replacement, which the list could not know about, stays with its key
+        assertEquals(replacement, records.record)
+        assertFalse("new-key" in keys.deleted)
+    }
+
+    @Test
+    fun `a key enrolled while the list loads is marked as this device when the list has it`() = runTest {
+        // Given an enrollment that replaces this device's key before Ory answers the list
+        storage.store("ory_st_1")
+        thisDevice()
+        val replacementId = keys.preload("new-key")
+        repository.duringListing = {
+            records.write(DeviceKeyRecord(DeviceKeyRecord.SCHEMA_VERSION, replacementId, "new-key", "none", "identity-1"))
+        }
+        repository.listedKeys = Result.success(listOf(listed("other-key"), listed(replacementId)))
+
+        // When / Then
+        assertEquals(listOf(false, true), client().enrolledDevices().map { it.isCurrentDevice })
+    }
+
+    @Test
+    fun `a list while another device operation runs keeps this device's key`() = runTest {
+        // Given a removal of another device that is still waiting for Ory
+        storage.store("ory_st_1")
+        val record = thisDevice()
+        val releaseRemoval = CompletableDeferred<Unit>()
+        val removalStarted = CompletableDeferred<Unit>()
+        repository.duringSubmit = {
+            removalStarted.complete(Unit)
+            releaseRemoval.await()
+        }
+        val client = client()
+        val removal = async { client.removeDevice(anotherDevice()) }
+        removalStarted.await()
+        repository.listedKeys = Result.success(listOf(listed("other-key")))
+
+        // When the devices are listed meanwhile
+        client.enrolledDevices()
+
+        // Then the key stays, and the next list after the operation can remove it
+        assertEquals(record, records.record)
+        releaseRemoval.complete(Unit)
+        removal.await()
+    }
+
     @Test
     fun `enrolledDevices without a session throws NotAuthenticated`() = runTest {
         assertFailsWith<OryClientException.NotAuthenticated> { client().enrolledDevices() }
@@ -220,6 +354,28 @@ class OryClientDeviceManagementTest {
         assertEquals(record.clientKeyId, repository.lastLogin?.first)
         assertEquals(listOf("other-key" to "aal1-token", "other-key" to "aal2-token"), repository.removals)
         assertEquals("aal2-token", storage.sessionToken())
+    }
+
+    @Test
+    fun `the step-up of a removal keeps another account's key`() = runTest {
+        // Given this device's key of one account while another account, which Ory does not name
+        // before the second factor, removes one of its devices
+        storage.store("aal1-token")
+        val record = thisDevice()
+        repository.removalFailures += OryClientException.SecondFactorRequired()
+        repository.submitLoginResult = Result.failure(
+            OryClientException.Server(
+                status = 400,
+                errorId = null,
+                messages = listOf(OryUiMessage(OryUiMessageId(4_000_042), "Rejected.", OryUiMessage.Kind.Error)),
+            ),
+        )
+        repository.listedKeys = Result.failure(OryClientException.SecondFactorRequired())
+
+        // When / Then
+        assertFailsWith<OryClientException.DeviceAuthentication.KeyNotRegistered> { client().removeDevice(anotherDevice()) }
+        assertEquals(record, records.record)
+        assertTrue(keys.deleted.isEmpty())
     }
 
     @Test

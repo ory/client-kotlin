@@ -323,8 +323,8 @@ public interface OryVerificationFlow {
 }
 
 /**
- * Recovering access to an account, typically by an emailed one-time code, when
- * the user forgot their password.
+ * Recovering access to an account with a one-time code sent to an email address
+ * or a phone number, when the user forgot their password.
  */
 public interface OryRecoveryFlow {
     /**
@@ -356,12 +356,40 @@ public interface OryRecoveryFlow {
      * Submits the flow with the user's [values], pressing [action] (one of
      * [OryFlow.actions]). Hidden fields are included automatically.
      *
-     * Recovery is multi-step: submitting the address sends a code, and
-     * submitting the code completes recovery. Each intermediate step, and a
-     * wrong code ([OryUiMessageId.RecoveryCodeInvalidOrAlreadyUsed]), returns
-     * [OryFlowResult.Pending] with the flow to re-render (now showing the code
-     * field, or messages). For privacy the server answers an unknown address the
-     * same way as a known one.
+     * Recovery is multi-step, and Ory decides the steps. Each one returns
+     * [OryFlowResult.Pending] with the flow to render next, so follow
+     * [OryFlow.state] and do not assume that every step appears:
+     *
+     * 1. [OryFlowState.RecoveryAwaitingAddress]: the user enters a recovery
+     *    address of the account.
+     * 2. [OryFlowState.RecoveryAwaitingAddressChoice]: the user picks where to
+     *    send the code from the account's masked addresses,
+     *    [OryFlow.recoveryAddressActions]. Skipped when the account has no other
+     *    address than the one entered.
+     * 3. [OryFlowState.RecoveryConfirmingAddress]: the user enters the picked
+     *    address in full. Skipped when they picked the address they entered in
+     *    step 1.
+     * 4. [OryFlowState.RecoveryAwaitingCode]: the user enters the code.
+     *    [OryFlow.resendCodeAction] sends a new one.
+     *
+     * [OryFlow.previousStepAction] goes back from steps 3 and 4. Ory does not
+     * tell whether an address is right: an unknown one in step 1, or a wrong one
+     * in step 3, leads to step 4 as well, and no code arrives. So keep the way
+     * back visible there.
+     *
+     * A project that does not let the user choose the address has two steps
+     * instead: [OryFlowState.ChooseMethod] asks for the email address and
+     * [OryFlowState.SentEmail] for the code. New Ory Network projects use the four
+     * steps above. Rendering [OryFlow.nodes] and [OryFlow.actions] covers both.
+     *
+     * A wrong code returns the same step with
+     * [OryUiMessageId.RecoveryCodeInvalidOrAlreadyUsed]. After too many wrong
+     * codes the returned flow is a new one that starts at the address and says why
+     * in its [OryFlow.messages]. The same happens when the code of a completed flow
+     * is sent again more than a few seconds later. A new code, "Back" or another
+     * code in a completed flow returns that flow in [OryFlowState.PassedChallenge]
+     * with [OryUiMessageId.RecoveryCodeInvalidOrAlreadyUsed]; it cannot complete
+     * again, so start a new recovery flow.
      *
      * On success the user is signed into a privileged session — its token is
      * already stored — and [OryFlowResult.Success] carries an
@@ -373,8 +401,12 @@ public interface OryRecoveryFlow {
      * throws [OryClientException.Server] with status 422.
      *
      * ```kotlin
-     * val values = flow.makeValues()
-     *     .with(OryFieldName("email"), email)
+     * val addressField = if (flow.state == OryFlowState.RecoveryAwaitingAddress) {
+     *     OryFieldName.RecoveryAddress
+     * } else {
+     *     OryFieldName.Email
+     * }
+     * val values = flow.makeValues().with(addressField, address)
      * val result = ory.submitRecoveryFlow(flow, values, flow.actions.first { it.value == "code" })
      * ```
      *
@@ -651,17 +683,17 @@ public interface OrySessionManagement {
 
     /**
      * Revokes the session server-side and clears the stored token. The local
-     * token is cleared even when the server call fails, or when the calling
-     * coroutine is cancelled before the server answers, for example because its
-     * `viewModelScope` ended; the failure or the `CancellationException` is
-     * still thrown afterwards. Either way [authenticationState] becomes
-     * [OryAuthenticationState.SignedOut].
+     * token is cleared even when it cannot be read, when the server call fails, or
+     * when the calling coroutine is cancelled before the server answers, for
+     * example because its `viewModelScope` ended; the failure or the
+     * `CancellationException` is still thrown afterwards. Either way
+     * [authenticationState] becomes [OryAuthenticationState.SignedOut].
      *
      * After a failure or a cancellation the session can still be active on the
      * server until it expires.
      *
-     * @throws OryClientException.Storage when the stored token cannot be read or
-     *   cleared, so it stays on this device.
+     * @throws OryClientException.Storage when the stored token cannot be read, so it
+     *   is cleared but not revoked, or cannot be cleared, so it stays on this device.
      * @throws OryClientException when the server call fails.
      */
     public suspend fun logout()

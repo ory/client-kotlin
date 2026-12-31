@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Se ha cancelado la verificación.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Este dispositivo está configurado para otra cuenta.</string>
     <string name="ory_device_failed" formatted="false">La autenticación del dispositivo ha fallado.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Este dispositivo no se puede usar para iniciar sesión sin contraseña. Inicie sesión de otra forma.</string>
     <string name="ory_device_invalid_pin" formatted="false">El PIN es incorrecto. Por favor, inténtelo de nuevo.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Este dispositivo no está configurado para esta cuenta. Verifique su identidad de otra forma.</string>
     <string name="ory_device_not_enabled" formatted="false">La autenticación del dispositivo no está habilitada para este proyecto de Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">La autenticación del dispositivo no se ha configurado en este dispositivo.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Hay otra operación del dispositivo en curso. Espere a que termine e inténtelo de nuevo.</string>
     <string name="ory_device_pin_required" formatted="false">Introduzca su PIN para verificar este dispositivo.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">La clave de inicio de sesión de este dispositivo ya no se puede usar. Vuelva a configurar este dispositivo.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Este dispositivo está configurado, pero la verificación con él ha fallado: {details}</string>
     <string name="ory_device_unavailable" formatted="false">La autenticación del dispositivo no está disponible en este dispositivo.</string>
     <string name="ory_error_address_verification_required" formatted="false">Verifique su dirección de correo electrónico o su número de teléfono antes de iniciar sesión.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Este método de inicio de sesión debe continuar en un navegador.</string>
     <string name="ory_error_captcha_required" formatted="false">Este formulario está protegido por un captcha que esta aplicación no puede mostrar.</string>
     <string name="ory_error_flow_expired" formatted="false">Ha tardado demasiado. Vuelva a empezar.</string>
     <string name="ory_error_network" formatted="false">Se ha producido un error de red.</string>

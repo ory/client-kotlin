@@ -22,6 +22,9 @@ public class OryVerificationResult {
  *
  * Render it by fetching the flow with [OryClient.getVerificationFlow], then
  * submit as usual.
+ *
+ * `toString` leaves out [address], as a guard against logging it by mistake. The
+ * property still returns it.
  */
 public class OryVerificationHandle(
     /** The id of the verification flow already created for the new identity. */
@@ -36,5 +39,5 @@ public class OryVerificationHandle(
 
     override fun hashCode(): Int = Objects.hash(flowId, address)
 
-    override fun toString(): String = "OryVerificationHandle(flowId=$flowId, address=$address)"
+    override fun toString(): String = "OryVerificationHandle(flowId=$flowId)"
 }

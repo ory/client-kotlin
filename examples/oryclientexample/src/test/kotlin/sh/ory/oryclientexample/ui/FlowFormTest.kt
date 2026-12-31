@@ -123,6 +123,18 @@ class FlowFormTest {
         assertEquals(false, options.autoCorrectEnabled)
     }
 
+    @Test
+    fun `a code gets the number keyboard only when it has only digits`() {
+        fun keyboard(inputMode: OryInputField.InputMode?) = keyboardOptions(
+            OryInputField(OryFieldName.Code, Kind.Text, autocomplete = Autocomplete.OneTimeCode, inputMode = inputMode),
+        ).keyboardType
+
+        assertEquals(KeyboardType.Number, keyboard(OryInputField.InputMode.Numeric))
+        assertEquals(KeyboardType.Number, keyboard(null))
+        assertEquals(KeyboardType.Ascii, keyboard(OryInputField.InputMode.Text))
+        assertEquals(KeyboardType.Ascii, keyboard(OryInputField.InputMode("future-mode")))
+    }
+
     private fun field(name: OryFieldName, kind: Kind, autocomplete: Autocomplete?): OryInputField =
         OryInputField(name = name, kind = kind, autocomplete = autocomplete)
 }

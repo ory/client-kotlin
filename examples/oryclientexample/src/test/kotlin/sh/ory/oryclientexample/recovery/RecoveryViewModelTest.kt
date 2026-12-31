@@ -13,7 +13,11 @@ import sh.ory.oryclient.OryFieldName
 import sh.ory.oryclient.OryFlow
 import sh.ory.oryclient.OryFlowKind
 import sh.ory.oryclient.OryFlowResult
+import sh.ory.oryclient.OryFlowState
+import sh.ory.oryclient.OryInputField
+import sh.ory.oryclient.OryNode
 import sh.ory.oryclient.OryNodeContent
+import sh.ory.oryclient.OryNodeGroup
 import sh.ory.oryclient.OryRecoveryResult
 import sh.ory.oryclient.OrySettingsHandle
 import sh.ory.oryclientexample.support.FakeOryClient
@@ -72,6 +76,45 @@ class RecoveryViewModelTest {
         val next = assertIs<RecoveryUiState.Form>(vm.state.value)
         assertEquals(listOf(OryFieldName.Code.wireName), next.flow.nodes.map { it.id })
         assertEquals(next.flow.makeValues(), vm.formValues)
+    }
+
+    @Test
+    fun `recovery shows each step Ory returns, and the way back from the code to the address choice`() = runTest {
+        // Given a recovery whose account has a second address
+        val choose = OryInputField(OryFieldName.RecoverySelectAddress, OryInputField.Kind.Submit, value = "token", group = OryNodeGroup.Code)
+        val back = OryInputField(OryFieldName.Screen, OryInputField.Kind.Submit, value = "previous", group = OryNodeGroup.Code)
+        val resend = OryInputField(OryFieldName.RecoveryConfirmAddress, OryInputField.Kind.Submit, value = "b@example.org", group = OryNodeGroup.Code)
+        val code = OryInputField(OryFieldName.Code, OryInputField.Kind.Text, group = OryNodeGroup.Code)
+        val choice = OryFlow("recovery-1", OryFlowKind.RECOVERY, actions = listOf(choose), state = OryFlowState.RecoveryAwaitingAddressChoice)
+        val codeStep = OryFlow(
+            "recovery-1",
+            OryFlowKind.RECOVERY,
+            nodes = listOf(OryNode("code", OryNodeGroup.Code, content = OryNodeContent.Input(code))),
+            actions = listOf(FakeOryClient.codeAction(), resend, back),
+            state = OryFlowState.RecoveryAwaitingCode,
+        )
+        client.submitRecoveryResult = Result.success(OryFlowResult.Pending(choice))
+        val vm = viewModel()
+        fun shownFlow() = assertIs<RecoveryUiState.Form>(vm.state.value).flow
+
+        // When the address is entered, then the choice is shown
+        vm.submit(FakeOryClient.codeAction())
+        assertEquals(listOf(choose), shownFlow().recoveryAddressActions)
+
+        // When an address is chosen that needs no confirmation, then the code step follows
+        client.submitRecoveryResult = Result.success(OryFlowResult.Pending(codeStep))
+        vm.submit(choose)
+        assertEquals(resend, shownFlow().resendCodeAction)
+
+        // When a new code is requested, then the typed one is cleared
+        vm.setValue(code, "123456")
+        vm.submit(resend)
+        assertEquals("", vm.formValues[code])
+
+        // When the user goes back, then the choice is shown again
+        client.submitRecoveryResult = Result.success(OryFlowResult.Pending(choice))
+        vm.submit(assertNotNull(shownFlow().previousStepAction))
+        assertEquals(choice, shownFlow())
     }
 
     @Test

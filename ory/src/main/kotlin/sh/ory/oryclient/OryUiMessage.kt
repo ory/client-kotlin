@@ -18,9 +18,10 @@ import sh.ory.oryclient.internal.localization.OryLocalizer
  *   as `min_length` or a duplicate identifier. Empty when Ory sends none. Use
  *   them to build your own text for a message [id].
  *
- * `toString` leaves out [text] and [context] of the messages that carry a
- * credential, such as the authenticator app secret and the backup codes, so they
- * do not reach logs.
+ * `toString` shows only [id] and [kind]. It leaves out [text] and [context], because
+ * they can contain what the user typed or a secret such as a backup code. This is a
+ * guard against logging them by mistake; the properties still return them. If you
+ * want the text in a log, read [text] yourself.
  */
 public class OryUiMessage(
     public val id: OryUiMessageId,
@@ -56,17 +57,7 @@ public class OryUiMessage(
 
     override fun hashCode(): Int = Objects.hash(id, text, kind, context)
 
-    override fun toString(): String =
-        if (id in credentialMessageIds) {
-            "OryUiMessage(id=$id, kind=$kind)"
-        } else {
-            "OryUiMessage(id=$id, text=$text, kind=$kind, context=$context)"
-        }
-
-    private companion object {
-        /** The TOTP secret, one backup code, and the list of backup codes carry the credential in text and context. */
-        val credentialMessageIds = setOf(OryUiMessageId(1_050_006), OryUiMessageId(1_050_009), OryUiMessageId(1_050_015))
-    }
+    override fun toString(): String = "OryUiMessage(id=$id, kind=$kind)"
 
     /**
      * The type of an [OryUiMessage].

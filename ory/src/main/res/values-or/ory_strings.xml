@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">ଯାଞ୍ଚ ବାତିଲ କରାଗଲା।</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ଏହି ଡିଭାଇସ ଅନ୍ୟ ଏକ ଖାତା ପାଇଁ ସେଟ ଅପ କରାଯାଇଛି।</string>
     <string name="ory_device_failed" formatted="false">ଡିଭାଇସ ପ୍ରମାଣୀକରଣ ବିଫଳ ହେଲା।</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">ପାସୱାର୍ଡ ବିନା ସାଇନ ଇନ କରିବା ପାଇଁ ଏହି ଡିଭାଇସ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ। ଅନ୍ୟ ଉପାୟରେ ସାଇନ ଇନ କରନ୍ତୁ।</string>
     <string name="ory_device_invalid_pin" formatted="false">ଏହି ପିନ ଭୁଲ ଅଟେ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="ory_device_key_not_registered" formatted="false">ଏହି ଡିଭାଇସ ଏହି ଖାତା ପାଇଁ ସେଟ ଅପ ହୋଇନାହିଁ। ଅନ୍ୟ ଉପାୟରେ ଆପଣଙ୍କ ପରିଚୟ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
     <string name="ory_device_not_enabled" formatted="false">ଏହି Ory ପ୍ରୋଜେକ୍ଟ ପାଇଁ ଡିଭାଇସ ପ୍ରମାଣୀକରଣ ସକ୍ଷମ କରାଯାଇନାହିଁ।</string>
     <string name="ory_device_not_enrolled" formatted="false">ଏହି ଡିଭାଇସରେ ଡିଭାଇସ ପ୍ରମାଣୀକରଣ ସେଟ ଅପ କରାଯାଇନାହିଁ।</string>
     <string name="ory_device_operation_in_progress" formatted="false">ଡିଭାଇସର ଅନ୍ୟ ଏକ କାର୍ଯ୍ୟ ଚାଲିଛି। ଦୟାକରି ଏହା ଶେଷ ହେବା ପର୍ଯ୍ୟନ୍ତ ଅପେକ୍ଷା କରନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="ory_device_pin_required" formatted="false">ଏହି ଡିଭାଇସକୁ ଯାଞ୍ଚ କରିବା ପାଇଁ ଆପଣଙ୍କ ପିନ ଲେଖନ୍ତୁ।</string>
+    <string name="ory_device_reenrollment_required" formatted="false">ଏହି ଡିଭାଇସରେ ଥିବା ସାଇନ ଇନ କୀ ଆଉ ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ। ଏହି ଡିଭାଇସକୁ ପୁଣି ସେଟ ଅପ କରନ୍ତୁ।</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ଏହି ଡିଭାଇସ ସେଟ ଅପ ହୋଇଛି, କିନ୍ତୁ ଏହା ସହିତ ଯାଞ୍ଚ ବିଫଳ ହେଲା: {details}</string>
     <string name="ory_device_unavailable" formatted="false">ଏହି ଡିଭାଇସରେ ଡିଭାଇସ ପ୍ରମାଣୀକରଣ ଉପଲବ୍ଧ ନାହିଁ।</string>
     <string name="ory_error_address_verification_required" formatted="false">ସାଇନ ଇନ କରିବା ପୂର୍ବରୁ ଦୟାକରି ଆପଣଙ୍କ ଇମେଲ ଠିକଣା କିମ୍ବା ଫୋନ ନମ୍ବର ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ସାଇନ ଇନ କରିବାର ଏହି ପଦ୍ଧତିକୁ ଏକ ବ୍ରାଉଜରରେ ଜାରି ରଖିବାକୁ ପଡ଼ିବ।</string>
     <string name="ory_error_captcha_required" formatted="false">ଏହି ଫର୍ମଟି କ୍ୟାପଚା ଦ୍ୱାରା ସୁରକ୍ଷିତ, ଯାହାକୁ ଏହି ଆପ ଦେଖାଇପାରିବ ନାହିଁ।</string>
     <string name="ory_error_flow_expired" formatted="false">ଏଥିରେ ବହୁତ ସମୟ ଲାଗିଲା। ଦୟାକରି ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।</string>
     <string name="ory_error_network" formatted="false">ଏକ ନେଟୱାର୍କ ତ୍ରୁଟି ଘଟିଲା।</string>

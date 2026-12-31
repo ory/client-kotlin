@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Verifieringen avbröts.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Den här enheten är konfigurerad för ett annat konto.</string>
     <string name="ory_device_failed" formatted="false">Enhetsautentiseringen misslyckades.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Den här enheten kan inte användas för att logga in utan lösenord. Logga in på ett annat sätt.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN-koden är felaktig. Försök igen.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Den här enheten är inte konfigurerad för det här kontot. Verifiera på ett annat sätt.</string>
     <string name="ory_device_not_enabled" formatted="false">Enhetsautentisering är inte aktiverad för det här Ory-projektet.</string>
     <string name="ory_device_not_enrolled" formatted="false">Den här enheten är inte registrerad för enhetsautentisering.</string>
     <string name="ory_device_operation_in_progress" formatted="false">En annan enhetsåtgärd pågår. Vänta tills den är klar och försök igen.</string>
     <string name="ory_device_pin_required" formatted="false">Ange din PIN-kod för att verifiera den här enheten.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Inloggningsnyckeln på den här enheten kan inte längre användas. Konfigurera den här enheten igen.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Den här enheten är konfigurerad, men verifieringen med den misslyckades: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Enhetsautentisering är inte tillgänglig på den här enheten.</string>
     <string name="ory_error_address_verification_required" formatted="false">Verifiera din e-postadress eller ditt telefonnummer innan du loggar in.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">För den här inloggningsmetoden måste du fortsätta i en webbläsare.</string>
     <string name="ory_error_captcha_required" formatted="false">Det här formuläret skyddas av en captcha som den här appen inte kan visa.</string>
     <string name="ory_error_flow_expired" formatted="false">Det här tog för lång tid. Börja om från början.</string>
     <string name="ory_error_network" formatted="false">Ett nätverksfel uppstod.</string>

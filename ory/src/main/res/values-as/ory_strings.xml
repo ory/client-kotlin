@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">যাচাইকৰণ বাতিল কৰা হ’ল।</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">এই ডিভাইচটো আন এটা একাউণ্টৰ বাবে ছেট আপ কৰা হৈছে।</string>
     <string name="ory_device_failed" formatted="false">ডিভাইচ প্ৰমাণীকৰণ বিফল হ’ল।</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">এই ডিভাইচটো পাছৱৰ্ড অবিহনে ছাইন ইন কৰিবলৈ ব্যৱহাৰ কৰিব নোৱাৰি। আন এটা উপায়েৰে ছাইন ইন কৰক।</string>
     <string name="ory_device_invalid_pin" formatted="false">এই পিনটো ভুল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।</string>
+    <string name="ory_device_key_not_registered" formatted="false">এই ডিভাইচটো এই একাউণ্টৰ বাবে ছেট আপ কৰা নাই। আন এটা উপায়েৰে যাচাই কৰক।</string>
     <string name="ory_device_not_enabled" formatted="false">এই Ory প্ৰজেক্টৰ বাবে ডিভাইচ প্ৰমাণীকৰণ সক্ষম কৰা হোৱা নাই।</string>
     <string name="ory_device_not_enrolled" formatted="false">এই ডিভাইচত ডিভাইচ প্ৰমাণীকৰণ ছেট আপ কৰা হোৱা নাই।</string>
     <string name="ory_device_operation_in_progress" formatted="false">ডিভাইচৰ আন এটা কাৰ্য চলি আছে। অনুগ্ৰহ কৰি সেইটো শেষ নোহোৱালৈকে অপেক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
     <string name="ory_device_pin_required" formatted="false">এই ডিভাইচটো যাচাই কৰিবলৈ আপোনাৰ পিন দিয়ক।</string>
+    <string name="ory_device_reenrollment_required" formatted="false">এই ডিভাইচত থকা ছাইন-ইন চাবিটো আৰু ব্যৱহাৰ কৰিব নোৱাৰি। এই ডিভাইচটো পুনৰ ছেট আপ কৰক।</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">এই ডিভাইচটো ছেট আপ কৰা হৈছে, কিন্তু ইয়াৰ সহায়ত যাচাই কৰাটো বিফল হ’ল: {details}</string>
     <string name="ory_device_unavailable" formatted="false">এই ডিভাইচত ডিভাইচ প্ৰমাণীকৰণ উপলব্ধ নহয়।</string>
     <string name="ory_error_address_verification_required" formatted="false">ছাইন ইন কৰাৰ আগতে অনুগ্ৰহ কৰি আপোনাৰ ইমেইল ঠিকনা বা ফোন নম্বৰ যাচাই কৰক।</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ছাইন ইন কৰাৰ এই পদ্ধতিটো এটা ব্ৰাউজাৰত অব্যাহত ৰাখিব লাগিব।</string>
     <string name="ory_error_captcha_required" formatted="false">এই ফৰ্মখন captcha-ৰে সুৰক্ষিত, যিটো এই এপে দেখুৱাব নোৱাৰে।</string>
     <string name="ory_error_flow_expired" formatted="false">ইয়াত বহুত বেছি সময় লাগিল। অনুগ্ৰহ কৰি পুনৰ আৰম্ভ কৰক।</string>
     <string name="ory_error_network" formatted="false">এটা নেটৱৰ্ক ত্ৰুটি হ’ল।</string>

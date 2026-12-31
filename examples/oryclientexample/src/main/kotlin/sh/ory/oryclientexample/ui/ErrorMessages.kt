@@ -36,7 +36,13 @@ fun OryClientException.userMessage(): String = when (this) {
     is OryClientException.DeviceAuthentication.BiometricsChanged ->
         "Your fingerprints or face changed, so this device's sign-in was removed. Sign in another way and set it up again."
     is OryClientException.DeviceAuthentication.StepUpAfterEnrollmentFailed -> "This device is set up. Verify with it to finish."
+    is OryClientException.DeviceAuthentication.FirstFactorNotAllowed ->
+        "This project does not allow signing in with this device without a password. Sign in with your password."
     is OryClientException.DeviceAuthentication.PinRequired -> "Enter this device's PIN."
+    is OryClientException.DeviceAuthentication.KeyNotRegistered ->
+        "This device is not set up for this account, so it cannot verify it. Verify another way."
+    is OryClientException.DeviceAuthentication.ReenrollmentRequired ->
+        "This device's key can no longer be used. Set the device up again or verify another way."
     is OryClientException.DeviceAuthentication.InvalidPin ->
         "That PIN is incorrect, or too many wrong PINs locked it. Try again, or sign in with your password."
     is OryClientException.PinPolicyViolation -> violation.userMessage()

@@ -11,6 +11,7 @@ import java.util.UUID
 import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import sh.ory.oryclient.OryDeviceAuthenticationMethod
 import sh.ory.oryclient.OrySession
 import androidx.fragment.app.FragmentActivity
 import sh.ory.oryclient.internal.deviceauthn.AttestedDeviceKey
@@ -24,6 +25,7 @@ import sh.ory.oryclient.internal.deviceauthn.PinSealingKeys
 import sh.ory.oryclient.internal.deviceauthn.PinTransportKey
 import sh.ory.oryclient.internal.repositories.DeviceAuthnRepository
 import sh.ory.oryclient.internal.repositories.DeviceChallenge
+import sh.ory.oryclient.internal.repositories.DeviceKeyListing
 import sh.ory.oryclient.internal.repositories.DeviceLogin
 import sh.ory.oryclient.internal.repositories.ListedDeviceKey
 import sh.ory.oryclient.internal.repositories.PinEnrollment
@@ -141,13 +143,13 @@ internal class InMemoryDeviceKeyRecords(
 ) : DeviceKeyRecords {
     var record: DeviceKeyRecord? = null
 
-    /** Thrown after the write, as when SharedPreferences changed in memory but not on disk. */
+    /** Thrown after the write, as when the call was cancelled once the record was saved. */
     var failAfterWrite: Exception? = null
 
-    /** Thrown before the write, as when SharedPreferences cannot commit. */
+    /** Thrown before the write, as when the disk is full. */
     var failWrite: Exception? = null
 
-    /** Thrown by every read, as when SharedPreferences cannot be opened. */
+    /** Thrown by every read, as when the file cannot be opened. */
     var failRead: Exception? = null
 
     override suspend fun read(): DeviceKeyRecord? {
@@ -213,6 +215,13 @@ internal class FakeDeviceAuthnRepository : DeviceAuthnRepository {
     class Rotation(val clientKeyId: String, val signature: ByteArray, val transportPublicKey: ByteArray, val sessionToken: String)
 
     var listedKeys: Result<List<ListedDeviceKey>> = Result.success(emptyList())
+    var listedIdentityId = "identity-1"
+
+    /** Whether the listing's settings flow renders the device-authn form, so its key ids are complete. */
+    var listsKeyIds = true
+
+    /** Runs while the listing is in flight. */
+    var duringListing: (suspend () -> Unit)? = null
     var listings = 0
 
     /** Failures the next removals throw, in order; a removal without one succeeds. */
@@ -300,9 +309,15 @@ internal class FakeDeviceAuthnRepository : DeviceAuthnRepository {
         return submitLoginResult.getOrThrow()
     }
 
-    override suspend fun listDeviceKeys(sessionToken: String): List<ListedDeviceKey> {
+    override suspend fun listDeviceKeys(sessionToken: String): DeviceKeyListing {
         listings += 1
-        return listedKeys.getOrThrow()
+        duringListing?.invoke()
+        val keys = listedKeys.getOrThrow()
+        return DeviceKeyListing(
+            keys = keys,
+            identityId = listedIdentityId,
+            keyIds = if (listsKeyIds) keys.map(ListedDeviceKey::clientKeyId).toSet() else null,
+        )
     }
 
     override suspend fun removeDeviceKey(clientKeyId: String, sessionToken: String) {
@@ -314,10 +329,15 @@ internal class FakeDeviceAuthnRepository : DeviceAuthnRepository {
     companion object {
         private val PIN_SECRET_INFO = "ory/deviceauthn/pin-secret/v1".toByteArray()
 
-        fun challenge(nonce: String, identityId: String? = null): DeviceChallenge = DeviceChallenge(
+        fun challenge(
+            nonce: String,
+            identityId: String? = null,
+            firstFactorMethods: Set<OryDeviceAuthenticationMethod>? = null,
+        ): DeviceChallenge = DeviceChallenge(
             actionUrl = "https://example.projects.oryapis.com/self-service/settings?flow=flow-1".toHttpUrl(),
             nonce = nonce.toByteArray(),
             identityId = identityId,
+            firstFactorMethods = firstFactorMethods,
         )
     }
 }

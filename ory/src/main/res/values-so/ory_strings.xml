@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Xaqiijinta waa la joojiyay.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Aaladdan waxaa loo dejiyay koonto kale.</string>
     <string name="ory_device_failed" formatted="false">Xaqiijinta aaladda waa fashilantay.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Aaladdan looma isticmaali karo gelitaan lambar sireed la\'aan. Ku gal si kale.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN-kaasi waa khalad. Fadlan isku day mar kale.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Aaladdan looma dejin koontadan. Si kale u xaqiiji.</string>
     <string name="ory_device_not_enabled" formatted="false">Xaqiijinta aaladda laguma hawlgelin mashruucan Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">Ma jiro aalad loo diiwaangeliyay xaqiijinta aaladda ee aaladdan.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Hawl kale oo aaladda ah ayaa socota. Fadlan sug inay dhammaato, kadibna isku day mar kale.</string>
     <string name="ory_device_pin_required" formatted="false">Geli PIN-kaaga si aad u xaqiijiso aaladdan.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Furaha gelitaanka ee aaladdan mar dambe looma isticmaali karo. Aaladdan mar kale deji.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Aaladdan waa la dejiyay, laakiin xaqiijinta lagu sameeyay way fashilantay: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Xaqiijinta aaladda lagama heli karo aaladdan.</string>
     <string name="ory_error_address_verification_required" formatted="false">Fadlan xaqiiji cinwaanka iimeylkaaga ama lambarka taleefankaaga ka hor intaadan gelin.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Habkan galitaanka waa inuu ku sii socdaa biraawsar.</string>
     <string name="ory_error_captcha_required" formatted="false">Foomkan waxaa ilaaliya captcha, taas oo barnaamijkani uusan soo bandhigi karin.</string>
     <string name="ory_error_flow_expired" formatted="false">Tani waqti badan ayay qaadatay. Fadlan dib u bilow.</string>
     <string name="ory_error_network" formatted="false">Khalad shabakad ayaa dhacay.</string>

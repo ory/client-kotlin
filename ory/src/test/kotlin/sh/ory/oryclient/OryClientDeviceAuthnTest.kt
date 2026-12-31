@@ -26,6 +26,7 @@ import sh.ory.oryclient.internal.deviceauthn.DeviceKeyRecord
 import sh.ory.oryclient.internal.deviceauthn.DevicePinVault
 import sh.ory.oryclient.internal.deviceauthn.PinProof
 import sh.ory.oryclient.internal.repositories.DeviceLogin
+import sh.ory.oryclient.internal.repositories.ListedDeviceKey
 import sh.ory.oryclient.support.FakeBiometricPrompter
 import sh.ory.oryclient.support.FakeDeviceAuthnRepository
 import sh.ory.oryclient.support.FakeDeviceKeys
@@ -497,6 +498,119 @@ class OryClientDeviceAuthnTest {
         assertEquals(OryAuthenticatorAssuranceLevel.AAL2, result.session.authenticatorAssuranceLevel)
     }
 
+    private fun stepUpRejection(messageId: Long): OryClientException.Server = OryClientException.Server(
+        status = 400,
+        errorId = null,
+        messages = listOf(OryUiMessage(id = OryUiMessageId(messageId), text = "Rejected.", kind = OryUiMessage.Kind.Error)),
+    )
+
+    @Test
+    fun `a step-up rejected because the key can never sign again throws the typed error and removes the key`() = runTest {
+        listOf(
+            4_000_042L to OryClientException.DeviceAuthentication.KeyNotRegistered(),
+            4_000_045L to OryClientException.DeviceAuthentication.ReenrollmentRequired(),
+            4_000_046L to OryClientException.DeviceAuthentication.ReenrollmentRequired(),
+        ).forEach { (messageId, expected) ->
+            // Given an AAL1 session and a key Ory no longer accepts
+            storage.store("aal1-token")
+            enrolledRecord()
+            repository.submitLoginResult = Result.failure(stepUpRejection(messageId))
+
+            // When / Then
+            val error = assertFailsWith<OryClientException.DeviceAuthentication> { client().authenticateWithDevice() }
+            assertEquals(expected, error, "message $messageId")
+
+            // And the key is gone, so the app offers another factor or enrollment, and the session stays
+            assertNull(records.record)
+            assertNull(keys.publicKey("earlier-key"), "message $messageId")
+            assertEquals(OryDeviceEnrollmentState.NotEnrolled, client().deviceEnrollment())
+            assertEquals("aal1-token", storage.sessionToken())
+        }
+    }
+
+    @Test
+    fun `a PIN step-up rejected because the account no longer has the key is not a wrong PIN`() = runTest {
+        storage.store("aal1-token")
+        val record = enrolledPinRecord()
+        repository.submitLoginResult = Result.failure(stepUpRejection(4_000_042L))
+
+        assertFailsWith<OryClientException.DeviceAuthentication.KeyNotRegistered> { client().authenticateWithDevice(pin = PIN) }
+
+        assertNull(records.record)
+        assertTrue(record.pinSecret!!.sealingKeyAlias in sealingKeys.deleted)
+    }
+
+    @Test
+    fun `a step-up keeps the key when Ory hides which account is signed in`() = runTest {
+        // Given a key of one account and a session that needs a second factor before Ory names its
+        // account, so the rejection may only mean that another account is signed in
+        storage.store("aal1-token")
+        val record = enrolledRecord()
+        sessionRepository.sessionResult = Result.failure(OryClientException.SecondFactorRequired())
+        repository.submitLoginResult = Result.failure(stepUpRejection(4_000_042L))
+        repository.listedKeys = Result.failure(OryClientException.SecondFactorRequired())
+
+        // When / Then
+        assertFailsWith<OryClientException.DeviceAuthentication.KeyNotRegistered> { client().authenticateWithDevice() }
+        assertEquals(record, records.record)
+        assertTrue(keys.deleted.isEmpty())
+    }
+
+    @Test
+    fun `a step-up with another account's key keeps the key and names the reason`() = runTest {
+        storage.store("aal1-token")
+        val record = enrolledRecord(identityId = "identity-1")
+        sessionRepository.sessionResult = Result.failure(OryClientException.SecondFactorRequired())
+        repository.submitLoginResult = Result.failure(stepUpRejection(4_000_042L))
+        repository.listedIdentityId = "identity-2"
+
+        assertFailsWith<OryClientException.DeviceAuthentication.EnrolledForAnotherAccount> { client().authenticateWithDevice() }
+
+        assertEquals(record, records.record)
+        assertTrue(keys.deleted.isEmpty())
+    }
+
+    @Test
+    fun `a step-up rejection that the account's device list contradicts keeps the key`() = runTest {
+        // Given a rejection that says the key is gone while the account still lists it
+        storage.store("aal1-token")
+        val record = enrolledRecord()
+        val rejection = stepUpRejection(4_000_042L)
+        repository.submitLoginResult = Result.failure(rejection)
+        repository.listedKeys = Result.success(listOf(ListedDeviceKey(record.clientKeyId, "Pixel 10", null, "Android", "confirmed", "none")))
+
+        assertEquals(rejection, assertFailsWith<OryClientException.Server> { client().authenticateWithDevice() })
+
+        assertEquals(record, records.record)
+    }
+
+    @Test
+    fun `a step-up rejection keeps the key when the account's device list is incomplete`() = runTest {
+        // Given a list that does not say which keys exist
+        storage.store("aal1-token")
+        val record = enrolledRecord()
+        repository.submitLoginResult = Result.failure(stepUpRejection(4_000_042L))
+        repository.listsKeyIds = false
+
+        // When / Then
+        assertFailsWith<OryClientException.DeviceAuthentication.KeyNotRegistered> { client().authenticateWithDevice() }
+        assertEquals(record, records.record)
+        assertTrue(keys.deleted.isEmpty())
+    }
+
+    @Test
+    fun `another step-up rejection keeps the key and Ory's error`() = runTest {
+        storage.store("aal1-token")
+        val record = enrolledRecord()
+        val rejection = stepUpRejection(4_000_044L)
+        repository.submitLoginResult = Result.failure(rejection)
+
+        val error = assertFailsWith<OryClientException.Server> { client().authenticateWithDevice() }
+
+        assertEquals(rejection, error)
+        assertEquals(record, records.record)
+    }
+
     @Test
     fun `authenticateWithDevice steps up when whoami asks for the second factor`() = runTest {
         storage.store("aal1-token")
@@ -765,6 +879,94 @@ class OryClientDeviceAuthnTest {
         assertNull(storage.sessionToken())
     }
 
+    // First-factor list
+
+    @Test
+    fun `a biometric key the login flow does not list throws without a prompt or a submit`() = runTest {
+        listOf(setOf(OryDeviceAuthenticationMethod.Pin), emptySet()).forEach { listed ->
+            // Given a biometric key and a login flow whose first-factor list leaves biometric keys out
+            val record = enrolledRecord(userVerification = OryDeviceUserVerification.Platform)
+            repository.firstFactorChallengeResult =
+                Result.success(FakeDeviceAuthnRepository.challenge("first-factor-nonce", firstFactorMethods = listed))
+
+            // When / Then
+            assertFailsWith<OryClientException.DeviceAuthentication.FirstFactorNotAllowed> {
+                client().loginWithDevice(testActivity())
+            }
+
+            // And the user was never prompted, nothing was submitted, and the key stays
+            assertEquals(0, prompter.prompts)
+            assertEquals(0, repository.logins)
+            assertNull(storage.sessionToken())
+            assertEquals(record, records.record)
+            assertFalse("earlier-key" in keys.deleted)
+        }
+    }
+
+    @Test
+    fun `a biometric key the login flow lists prompts and signs in`() = runTest {
+        enrolledRecord(userVerification = OryDeviceUserVerification.Platform)
+        repository.firstFactorChallengeResult = Result.success(
+            FakeDeviceAuthnRepository.challenge(
+                "first-factor-nonce",
+                firstFactorMethods = setOf(OryDeviceAuthenticationMethod.Pin, OryDeviceAuthenticationMethod.Biometric),
+            ),
+        )
+
+        client().loginWithDevice(testActivity())
+
+        assertEquals(1, prompter.prompts)
+        assertEquals(1, repository.logins)
+        assertEquals("aal2-token", storage.sessionToken())
+    }
+
+    @Test
+    fun `a biometric key prompts as before when the login flow sends no list`() = runTest {
+        enrolledRecord(userVerification = OryDeviceUserVerification.Platform)
+        repository.firstFactorChallengeResult =
+            Result.success(FakeDeviceAuthnRepository.challenge("first-factor-nonce", firstFactorMethods = null))
+
+        client().loginWithDevice(testActivity())
+
+        assertEquals(1, prompter.prompts)
+        assertEquals("aal2-token", storage.sessionToken())
+    }
+
+    @Test
+    fun `a PIN key the login flow does not list throws before the PIN is unlocked`() = runTest {
+        // Given a PIN key whose sealing key is gone, so unlocking its PIN would remove the key
+        val record = enrolledPinRecord()
+        sealingKeys.delete(record.pinSecret!!.sealingKeyAlias)
+        repository.firstFactorChallengeResult = Result.success(
+            FakeDeviceAuthnRepository.challenge(
+                "first-factor-nonce",
+                firstFactorMethods = setOf(OryDeviceAuthenticationMethod.Biometric),
+            ),
+        )
+
+        // When / Then
+        assertFailsWith<OryClientException.DeviceAuthentication.FirstFactorNotAllowed> {
+            client().loginWithDevice(pin = PIN)
+        }
+
+        // And the PIN was never unlocked, so the key stays, and nothing was submitted
+        assertEquals(record, records.record)
+        assertEquals(0, repository.logins)
+    }
+
+    @Test
+    fun `a PIN key the login flow lists signs in with the PIN's proof`() = runTest {
+        val record = enrolledPinRecord()
+        repository.firstFactorChallengeResult = Result.success(
+            FakeDeviceAuthnRepository.challenge("first-factor-nonce", firstFactorMethods = setOf(OryDeviceAuthenticationMethod.Pin)),
+        )
+
+        client().loginWithDevice(pin = PIN)
+
+        assertContentEquals(pinProof(record.clientKeyId, "first-factor-nonce"), repository.lastPinProof)
+        assertEquals("aal2-token", storage.sessionToken())
+    }
+
     @Test
     fun `loginWithDevice without a key throws not enrolled`() = runTest {
         assertFailsWith<OryClientException.DeviceAuthentication.NotEnrolled> { client().loginWithDevice(testActivity()) }
@@ -970,6 +1172,38 @@ class OryClientDeviceAuthnTest {
         assertEquals(setOf(record.pinSecret!!.sealingKeyAlias), sealingKeys.aliases)
     }
 
+    @Test
+    fun `a PIN is the same PIN in the digits of every script`() = runTest {
+        // Given a device enrolled with 2580, typed on an Arabic keyboard
+        storage.store("aal1-token")
+        serverIssuesPinSecrets()
+        client().enrollDevice("Pixel 9", OryDeviceProtection.Pin("٢٥٨٠"))
+        val record = assertNotNull(records.record)
+
+        for (pin in listOf("2580", "٢٥٨٠", "２５８０")) {
+            // When the user signs in and steps up on any keyboard
+            client().loginWithDevice(pin = pin)
+            val loginProof = repository.lastPinProof
+            storage.store("aal1-token")
+            client().authenticateWithDevice(pin = pin)
+
+            // Then both proofs are Ory's secret over the nonce
+            assertContentEquals(pinProof(record.clientKeyId, "first-factor-nonce"), loginProof, "sign-in with $pin")
+            assertContentEquals(pinProof(record.clientKeyId, "step-up-nonce"), repository.lastPinProof, "step-up with $pin")
+        }
+    }
+
+    @Test
+    fun `a passcode with letters, symbols and other numbers is used as typed`() = runTest {
+        // Given a key whose secret is sealed under the plain bytes of the passcode
+        val passcode = "pässwörd四²1️⃣"
+        val record = enrolledPinRecord(pin = passcode)
+
+        client().loginWithDevice(pin = passcode)
+
+        assertContentEquals(pinProof(record.clientKeyId, "first-factor-nonce"), repository.lastPinProof)
+    }
+
     // PIN sign-in
 
     @Test
@@ -1039,8 +1273,10 @@ class OryClientDeviceAuthnTest {
 
         assertFailsWith<OryClientException.DeviceAuthentication.NotEnrolled> { client().loginWithDevice(pin = PIN) }
 
-        // Then no request went out, and the key and its record are gone so the user can enroll again
-        assertEquals(0, repository.firstFactorChallenges)
+        // Then only the login flow was created, nothing was submitted, and the key and its record
+        // are gone so the user can enroll again
+        assertEquals(1, repository.firstFactorChallenges)
+        assertEquals(0, repository.logins)
         assertNull(records.record)
         assertTrue("pin-key" in keys.deleted)
         assertEquals(OryDeviceEnrollmentState.NotEnrolled, client().deviceEnrollment())
@@ -1055,8 +1291,10 @@ class OryClientDeviceAuthnTest {
         // When the user signs in with the PIN
         assertFailsWith<OryClientException.DeviceAuthentication.Failed> { client().loginWithDevice(pin = PIN) }
 
-        // Then no request went out, and the key stays for the next attempt
-        assertEquals(0, repository.firstFactorChallenges)
+        // Then only the login flow was created, nothing was submitted, and the key stays for the
+        // next attempt
+        assertEquals(1, repository.firstFactorChallenges)
+        assertEquals(0, repository.logins)
         assertEquals(record, records.record)
         assertTrue(keys.deleted.isEmpty())
         assertTrue(sealingKeys.deleted.isEmpty())
@@ -1231,6 +1469,21 @@ class OryClientDeviceAuthnTest {
         // And the key that sealed the old secret is gone
         assertEquals(listOf(record.pinSecret!!.sealingKeyAlias), sealingKeys.deleted)
         assertEquals(setOf(protectedSecret.sealingKeyAlias), sealingKeys.aliases)
+    }
+
+    @Test
+    fun `a new PIN is the same PIN in the digits of every script`() = runTest {
+        // Given a device with a PIN key
+        storage.store("aal1-token")
+        enrolledPinRecord()
+
+        // When the user sets 7531, typed on an Arabic keyboard
+        client().resetDevicePIN("٧٥٣١")
+
+        // Then 7531 unlocks the new secret
+        val protectedSecret = assertNotNull(records.record?.pinSecret)
+        val vault = DevicePinVault(sealingKeys, "test.pin.")
+        assertContentEquals(repository.rotatedPinSecret, vault.unlock(protectedSecret, NEW_PIN.toByteArray()))
     }
 
     @Test

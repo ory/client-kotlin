@@ -2,6 +2,7 @@ package sh.ory.oryclient
 
 import java.util.Objects
 import kotlin.math.abs
+import sh.ory.oryclient.internal.deviceauthn.withAsciiDigits
 
 /**
  * The rule a PIN must follow before the client enrolls a device key with it or
@@ -18,6 +19,10 @@ import kotlin.math.abs
  * - has more than [DEFAULT_MAXIMUM_LENGTH] (32) characters,
  * - repeats one character, such as `0000` or `aaaa`,
  * - is a run of consecutive digits, such as `1234` or `9876`.
+ *
+ * A PIN is the same PIN on every keyboard: every policy gets the decimal digits
+ * of any script as `0` to `9`, so `٢٥٨٠` is checked as `2580`. All other
+ * characters stay as typed, also other numbers, such as `²` or `四`.
  *
  * Set your own policy in [OryClientConfiguration.Options.pinPolicy]. It replaces
  * the default entirely, so check [Default] inside it to keep the default rules:
@@ -39,17 +44,18 @@ import kotlin.math.abs
  * client's policy.
  *
  * @param check Returns the violation for a PIN that breaks the rule, or `null`
- *   for a valid PIN. Keep it fast: it can run on every change of a PIN field.
+ *   for a valid PIN. It gets the digits of every script as `0` to `9`. Keep it
+ *   fast: it can run on every change of a PIN field.
  */
 public class OryPinPolicy(private val check: (pin: String) -> Violation?) {
 
     /**
      * Checks a PIN against the policy.
      *
-     * @param pin The PIN the user entered.
+     * @param pin The PIN as the user typed it, with the digits of any script.
      * @return The violation, or `null` when the PIN follows the policy.
      */
-    public fun violation(pin: String): Violation? = check(pin)
+    public fun violation(pin: String): Violation? = check(pin.withAsciiDigits())
 
     /** Why a PIN does not follow the policy. */
     public sealed class Violation {

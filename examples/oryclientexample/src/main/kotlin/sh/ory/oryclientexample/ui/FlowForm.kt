@@ -18,6 +18,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -128,7 +129,19 @@ fun FlowForm(
             )
         }
 
-        for (action in flow.actions.filter { isShown(it.group) }) {
+        // Recovery asks where to send the code when the account has several
+        // addresses. The labels are masked, for example al****@example.com.
+        for (address in flow.recoveryAddressActions) {
+            OutlinedButton(
+                onClick = { onSubmit(address) },
+                enabled = !isSubmitting && !address.isDisabled,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(address.label?.localizedText(LocalContext.current).orEmpty())
+            }
+        }
+
+        for (action in flow.actions.filter { isShown(it.group) && it.name != OryFieldName.RecoverySelectAddress }) {
             Button(
                 onClick = { onSubmit(action) },
                 enabled = !isSubmitting && !action.isDisabled,
@@ -387,14 +400,20 @@ internal fun keyboardOptions(field: OryInputField): KeyboardOptions =
 private fun isOneTimeCode(field: OryInputField): Boolean =
     field.autocomplete == OryInputField.Autocomplete.OneTimeCode || field.name == OryFieldName.TotpCode
 
-// Ory sends the sign-in identifier as plain text without an autocomplete attribute.
+// Ory sends the sign-in identifier and the recovery address, an email address or
+// a phone number, as plain text without an autocomplete attribute.
 private fun isUnhintedIdentifier(field: OryInputField): Boolean =
-    field.name == OryFieldName.Identifier && field.autocomplete == null
+    (field.name == OryFieldName.Identifier || field.name == OryFieldName.RecoveryAddress) && field.autocomplete == null
 
 private fun keyboardType(field: OryInputField): KeyboardType = when {
-    isOneTimeCode(field) -> KeyboardType.Number
+    isOneTimeCode(field) -> keyboardTypeForCode(field)
     isUnhintedIdentifier(field) -> KeyboardType.Email
     else -> keyboardTypeForKind(field)
+}
+
+private fun keyboardTypeForCode(field: OryInputField): KeyboardType = when (field.inputMode) {
+    null, OryInputField.InputMode.Numeric -> KeyboardType.Number
+    else -> KeyboardType.Ascii
 }
 
 private fun keyboardTypeForKind(field: OryInputField): KeyboardType = when (field.kind) {

@@ -1,7 +1,6 @@
 package sh.ory.oryclient.internal.mappers
 
 import java.time.Instant
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -12,7 +11,6 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.longOrNull
 import sh.ory.oryclient.OryAuthenticatedSession
 import sh.ory.oryclient.OryAuthenticatorAssuranceLevel
-import sh.ory.oryclient.OryDeviceAuthenticationMethod
 import sh.ory.oryclient.OryDeviceUserVerification
 import sh.ory.oryclient.OryEnrolledDevice
 import sh.ory.oryclient.OryFieldName
@@ -29,7 +27,6 @@ import sh.ory.oryclient.OrySession
 import sh.ory.oryclient.OrySubmission
 import sh.ory.oryclient.OryUiMessage
 import sh.ory.oryclient.OryUiMessageId
-import sh.ory.oryclient.internal.dto.DeviceAuthnOptions
 import sh.ory.oryclient.internal.dto.Identity
 import sh.ory.oryclient.internal.dto.LoginFlow
 import sh.ory.oryclient.internal.dto.RecoveryFlow
@@ -41,7 +38,6 @@ import sh.ory.oryclient.internal.dto.VerificationFlow
 import sh.ory.oryclient.internal.dto.UiNodeAttributes
 import sh.ory.oryclient.internal.dto.UiNodeMeta
 import sh.ory.oryclient.internal.dto.UiText
-import sh.ory.oryclient.internal.network.OryJson
 import sh.ory.oryclient.internal.repositories.ListedDeviceKey
 
 internal object MessageMapper {
@@ -107,9 +103,6 @@ internal object IdentityMapper {
 }
 
 internal object FlowMapper {
-
-    private const val DEVICE_OPTIONS_NODE = "deviceauthn_options"
-    private const val ANDROID = "Android"
 
     fun login(dto: LoginFlow): OryFlow =
         make(
@@ -216,30 +209,11 @@ internal object FlowMapper {
             submittedIdentifier = submittedIdentifier,
             requestedAal = requestedAal,
             isRefresh = isRefresh,
-            firstFactorDeviceMethods = firstFactorDeviceMethods(values[DEVICE_OPTIONS_NODE]),
+            firstFactorDeviceMethods = DeviceAuthnOptionsMapper.firstFactorMethods(values[DeviceAuthnOptionsMapper.NODE_NAME])
+                .orEmpty(),
             requiresCaptcha = ui.nodes.any { OryNodeGroup(it.group) == OryNodeGroup.Captcha },
             submission = OrySubmission(action = ui.action, method = ui.method, values = values),
         )
-    }
-
-    // The hidden `deviceauthn_options` node holds plain JSON; its "Android" entry lists the user
-    // verifications of the keys that can sign in without a password.
-    private fun firstFactorDeviceMethods(options: String?): Set<OryDeviceAuthenticationMethod> {
-        if (options.isNullOrBlank()) return emptySet()
-        val decoded = try {
-            OryJson.decodeFromString(DeviceAuthnOptions.serializer(), options)
-        } catch (_: SerializationException) {
-            return emptySet()
-        } catch (_: IllegalArgumentException) {
-            return emptySet()
-        }
-        return decoded.firstFactorUserVerification?.get(ANDROID).orEmpty().mapNotNull { verification ->
-            when (verification) {
-                "pin" -> OryDeviceAuthenticationMethod.Pin
-                "platform" -> OryDeviceAuthenticationMethod.Biometric
-                else -> null
-            }
-        }.toSet()
     }
 
     private fun inputField(attributes: UiNodeAttributes.Input, meta: UiNodeMeta, group: OryNodeGroup): OryInputField =
@@ -253,6 +227,8 @@ internal object FlowMapper {
             autocomplete = attributes.autocomplete?.let(OryInputField::Autocomplete),
             options = attributes.options.map { OryInputField.Option(stringValue(it.value) ?: "") },
             group = group,
+            maxLength = attributes.maxlength,
+            inputMode = attributes.inputmode?.let(OryInputField::InputMode),
         )
 
     private fun stringValue(value: JsonElement?): String? {

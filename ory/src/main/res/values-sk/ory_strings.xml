@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Overenie bolo zrušené.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Toto zariadenie je nastavené pre iný účet.</string>
     <string name="ory_device_failed" formatted="false">Overenie pomocou zariadenia zlyhalo.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Toto zariadenie nemožno použiť na prihlásenie bez hesla. Prihláste sa iným spôsobom.</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN nie je správny. Skúste to znova.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Toto zariadenie nie je nastavené pre tento účet. Overte sa iným spôsobom.</string>
     <string name="ory_device_not_enabled" formatted="false">Overovanie pomocou zariadenia nie je pre tento projekt Ory povolené.</string>
     <string name="ory_device_not_enrolled" formatted="false">V tomto zariadení nie je nastavené overovanie pomocou zariadenia.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Prebieha iná operácia so zariadením. Počkajte, kým sa dokončí, a skúste to znova.</string>
     <string name="ory_device_pin_required" formatted="false">Na overenie tohto zariadenia zadajte svoj PIN.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Prihlasovací kľúč v tomto zariadení už nemožno použiť. Nastavte toto zariadenie znova.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Toto zariadenie je nastavené, ale overenie pomocou neho zlyhalo: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Overovanie pomocou zariadenia nie je v tomto zariadení k dispozícii.</string>
     <string name="ory_error_address_verification_required" formatted="false">Pred prihlásením si overte svoju e-mailovú adresu alebo telefónne číslo.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Tento spôsob prihlásenia je potrebné dokončiť v prehliadači.</string>
     <string name="ory_error_captcha_required" formatted="false">Tento formulár je chránený testom captcha, ktorý táto aplikácia nedokáže zobraziť.</string>
     <string name="ory_error_flow_expired" formatted="false">Trvalo to príliš dlho. Začnite, prosím, znova.</string>
     <string name="ory_error_network" formatted="false">Vyskytla sa chyba siete.</string>

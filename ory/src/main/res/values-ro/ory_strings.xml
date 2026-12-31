@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Verificarea a fost anulată.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Acest dispozitiv este configurat pentru alt cont.</string>
     <string name="ory_device_failed" formatted="false">Autentificarea prin dispozitiv a eșuat.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Acest dispozitiv nu poate fi folosit pentru autentificare fără parolă. Autentificați-vă în alt mod.</string>
     <string name="ory_device_invalid_pin" formatted="false">Codul PIN este incorect. Vă rugăm să încercați din nou.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Acest dispozitiv nu este configurat pentru acest cont. Verificați-vă identitatea în alt mod.</string>
     <string name="ory_device_not_enabled" formatted="false">Autentificarea prin dispozitiv nu este activată pentru acest proiect Ory.</string>
     <string name="ory_device_not_enrolled" formatted="false">Autentificarea prin dispozitiv nu a fost configurată pe acest dispozitiv.</string>
     <string name="ory_device_operation_in_progress" formatted="false">O altă operațiune pe dispozitiv este în desfășurare. Vă rugăm să așteptați finalizarea acesteia și să încercați din nou.</string>
     <string name="ory_device_pin_required" formatted="false">Introduceți codul PIN pentru a verifica acest dispozitiv.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Cheia de autentificare de pe acest dispozitiv nu mai poate fi folosită. Configurați din nou acest dispozitiv.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Acest dispozitiv este configurat, dar verificarea cu el a eșuat: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Autentificarea prin dispozitiv nu este disponibilă pe acest dispozitiv.</string>
     <string name="ory_error_address_verification_required" formatted="false">Vă rugăm să vă verificați adresa de email sau numărul de telefon înainte de autentificare.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Această metodă de autentificare trebuie continuată într-un browser.</string>
     <string name="ory_error_captcha_required" formatted="false">Acest formular este protejat de un captcha pe care această aplicație nu îl poate afișa.</string>
     <string name="ory_error_flow_expired" formatted="false">A durat prea mult. Vă rugăm să începeți din nou.</string>
     <string name="ory_error_network" formatted="false">A apărut o eroare de rețea.</string>

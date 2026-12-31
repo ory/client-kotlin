@@ -79,11 +79,11 @@ Then add the dependency to your app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("sh.ory:ory-android:0.1.0")
+    implementation("sh.ory:ory-android:0.2.0")
 }
 ```
 
-Name one version, not a range such as `0.1.+`. Gradle picks a higher version
+Name one version, not a range such as `0.2.+`. Gradle picks a higher version
 only when another dependency asks for it. If Renovate or Dependabot updates your
 dependencies, do not merge minor updates automatically, because they can break
 your build. Libraries compiled against `OryClient` must be rebuilt for each
@@ -113,10 +113,15 @@ val ory = OryClient(
 )
 ```
 
+The project URL must use `https`. `http` works only for a server on the same
+machine: `localhost`, `127.0.0.1`, `[::1]`, and `10.0.2.2`, the emulator's
+address of the computer it runs on.
+
 By default the session token is stored encrypted: an AES-GCM key in the Android
-Keystore, the ciphertext in app-private storage. Both are scoped to the project
-URL, so the user stays signed in across launches, and clients for different Ory
-projects keep separate sessions.
+Keystore, the ciphertext in an app-private file that backups and device
+transfers leave out. Both are scoped to the project URL, so the user stays
+signed in across launches, and clients for different Ory projects keep separate
+sessions.
 
 Optional settings go in a trailing block, for example a shared `OkHttpClient`:
 
@@ -125,6 +130,9 @@ val configuration = OryClientConfiguration(applicationContext, projectUrl) {
     okHttpClient = appOkHttpClient
 }
 ```
+
+See [Timeouts and certificate pinning](#timeouts-and-certificate-pinning) before
+you pass your own client.
 
 To store the token somewhere else, pass your own `OrySessionStorage` to
 `OryClientConfiguration(projectUrl, sessionStorage)`. That constructor takes no
@@ -164,7 +172,9 @@ A wrong identifier or password does not throw. The submit returns `Pending` with
 the message `OryUiMessageId.InvalidCredentials` (4000006) in
 `result.flow.messages`, so the user can correct the form. Compare message IDs
 with the constants on `OryUiMessageId`, or with a number for an ID that has no
-constant: `message.id == OryUiMessageId(4000003)`.
+constant: `message.id == OryUiMessageId(4000003)`. When the project asks for the
+identifier on a step of its own, an unknown identifier gets message 4000037 on
+that field instead.
 
 `OryFormValues` is immutable: `with` returns a copy. Keep the current values in
 your UI state and replace them as the user types. `makeValues(keeping = …)`
@@ -199,10 +209,35 @@ val buttons = flow.actions.filter { isShown(it.group) }
 
 `createRegistrationFlow()` and `submitRegistrationFlow(flow, values, action)`
 work the same way, as do the verification, recovery, and settings flow methods.
+After a registration, `result.value.verification` is set only when the project
+runs the `show_verification_ui` hook, which a new Ory Network project does not:
+let the user verify the address in a flow from `createVerificationFlow()`, which
+sends a new code when they submit the address.
+
 Recovery signs the user in and returns the settings flow for a new password in
 `result.value.settings`; open it with `getSettingsFlow(settings.flowId)`. The
 project must enable the `use_continue_with_transitions` feature flag for
 recovery.
+
+Ory decides the recovery steps, so render each flow the submit returns and read
+the step from `flow.state`:
+
+1. `RecoveryAwaitingAddress`: the user enters an email address or phone number
+   of the account.
+2. `RecoveryAwaitingAddressChoice`: the user picks where to send the code. Each
+   address is a button in `flow.recoveryAddressActions`, labelled with the
+   masked address, for example `al****@example.com`. Ory skips this step when
+   the account has no other address.
+3. `RecoveryConfirmingAddress`: the user enters the picked address in full. Ory
+   skips it when they picked the address they entered.
+4. `RecoveryAwaitingCode`: the user enters the code. `flow.resendCodeAction`
+   sends a new one.
+
+`flow.previousStepAction` goes back from steps 3 and 4. Ory does not say
+whether an address is right, so an unknown or mistyped address also reaches
+step 4, and no code arrives. Ory Network turns the choice of address on for new
+projects. A project without it asks for the email address (`ChooseMethod`),
+then for the code (`SentEmail`).
 
 Reading and ending the session:
 
@@ -291,6 +326,27 @@ one later, the next biometric call throws
 `OryClientException.DeviceAuthentication.BiometricsChanged` and removes the key
 from the device: sign the user in another way and offer enrollment again.
 
+When the account no longer has this device's key, for example because the user
+removed this device on another one, `enrolledDevices()` removes the key from
+this device, so read `deviceEnrollment()` after it.
+
+A step-up that Ory rejects because of the key throws one of these subtypes of
+`OryClientException.DeviceAuthentication`. Offer another second factor, then call
+`enrolledDevices()`.
+
+- `ReenrollmentRequired`: Ory no longer accepts the key. The key is removed.
+- `KeyNotRegistered`: the signed-in account does not have the key. The key is
+  removed only when the device list of its own account confirms that; it stays
+  while Ory does not show the complete list, for example before the second factor.
+- `EnrolledForAnotherAccount`: the key belongs to another account and stays.
+
+When the list still contains the key, the key stays and Ory's
+`OryClientException.Server` is thrown.
+
+Signed out, Ory answers every failed device sign-in the same way, so a removed
+PIN key fails like a wrong PIN; a password sign-in followed by
+`enrolledDevices()` clears it.
+
 The PIN never leaves the device and is never sent to Ory. Ory issues a secret
 for the key once, the client keeps it on the device protected by the PIN, and
 every signature also proves the PIN. **The server is the only thing that can
@@ -303,9 +359,11 @@ about a second, so show progress.
 `resetDevicePIN`, and throws `OryClientException.PinPolicyViolation` for a PIN
 that breaks it. The default policy, `OryPinPolicy.Default`, accepts 4 to 32
 characters and rejects a PIN that repeats one character (`1111`) or is a run of
-consecutive digits (`1234`, `9876`). Pass your own policy in the configuration's
-options block. It replaces the default, so call `OryPinPolicy.Default` inside it
-to keep the default rules:
+consecutive digits (`1234`, `9876`). The client reads the digits of every script
+as `0` to `9`, so `٢٥٨٠` and `2580` are the same PIN on every keyboard and for
+every policy. Pass your own policy in the configuration's options block. It
+replaces the default, so call `OryPinPolicy.Default` inside it to keep the
+default rules:
 
 ```kotlin
 val sixDigits = OryPinPolicy { pin ->
@@ -379,10 +437,91 @@ call throws `CancellationException` as usual, so rethrow it when you catch
 `Exception`.
 
 An invalid argument throws `IllegalArgumentException` instead, for example a
-project URL that is not an http(s) URL, or a biometric device call without an
-`activity`. These are programming errors to fix, not conditions to catch. Quick
-Documentation in Android Studio documents every case, including which methods
-throw it.
+project URL that is not a valid URL or uses `http` for a server on another
+machine, or a biometric device call without an `activity`. These are
+programming errors to fix, not conditions to catch. Quick Documentation in
+Android Studio documents every case, including which methods throw it.
+
+## Timeouts and certificate pinning
+
+A call fails with `OryClientException.Network` when connecting takes more than 10
+seconds, when sending makes no progress for 10 seconds, or when no new data
+arrives for 60 seconds. For other values, a proxy or certificate pins, pass your
+own `OkHttpClient`. The library derives its client from yours: it keeps your
+timeouts, proxy, pins, interceptors and connection pool, and turns off cookies
+and the HTTP cache. Your client does not change.
+
+```kotlin
+val appOkHttpClient = OkHttpClient.Builder()
+    .readTimeout(45, TimeUnit.SECONDS)
+    .build()
+
+val configuration = OryClientConfiguration(applicationContext, projectUrl) {
+    okHttpClient = appOkHttpClient
+}
+```
+
+Your client brings its own timeouts, and the default read timeout of OkHttp is
+only 10 seconds. Keep `readTimeout` above 30 seconds. On Ory Network a submit
+waits for your project's web hooks until 30 seconds after the request started; a
+self-hosted server sets this limit with `serve.public.request_timeout`. With a
+shorter timeout the app reports a network error, although Ory may still create
+the account or the session. The read timeout is not a limit for the whole call:
+to limit a whole call, set `callTimeout`, also well above 30 seconds, or cancel
+the coroutine.
+
+Without a proxy of your own, the client uses the proxy settings of the device.
+
+**Do not ship a logger for this traffic.** Interceptors and event listeners of
+your client can read passwords, codes and, in Ory's answers, the session token.
+Event listeners also see the header that sends the token; interceptors do not.
+
+**Pin certificates only when a security policy asks for it and you control the
+certificates**, usually on a self-hosted server. When no pin matches any more,
+nobody can sign in until they install an update of your app.
+[Apple](https://developer.apple.com/news/?id=g9ejcf8y) and
+[Android](https://developer.android.com/privacy-and-security/security-ssl) advise
+against pinning in most cases.
+
+**On Ory Network, also with a custom domain, we advise against it.** Ory renews
+the certificates and can change the certificate authority (CA). If your policy
+still asks for pins there, pin the root of the chain and the roots of other CAs
+that Ory may switch to, never the certificate of the server or an intermediate
+one. A root that Ory does not use is no backup, and Ory does not promise which
+CAs it uses, so a change can still stop every sign-in.
+
+Always add the pin of a backup key that you can switch to:
+
+```kotlin
+val appOkHttpClient = OkHttpClient.Builder()
+    .readTimeout(45, TimeUnit.SECONDS)
+    .certificatePinner(
+        CertificatePinner.Builder()
+            .add(
+                "auth.example.com",
+                "sha256/PIN_OF_THE_CURRENT_KEY",
+                "sha256/PIN_OF_THE_BACKUP_KEY",
+            )
+            .build(),
+    )
+    .build()
+```
+
+Use the whole host of your project URL. In OkHttp, `*.example.com` covers only one
+level: it does not pin `login.auth.example.com`, and nothing warns you.
+
+This command prints the pin of the public key in a certificate:
+
+```bash
+openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der |
+  openssl dgst -sha256 -binary | openssl enc -base64
+```
+
+A connection without a matching pin throws `OryClientException.Network`, with an
+`SSLPeerUnverifiedException` in its stack trace. Before you release, try the app with
+wrong pins and check that it does. The
+[Network Security Config](https://developer.android.com/privacy-and-security/security-config#CertificatePinning)
+of Android can pin as well.
 
 ## Localization
 
@@ -498,16 +637,16 @@ the project sets `android_allow_expired_factory_certificates`.
   read the [changelog](CHANGELOG.md) first. A **major** release needs a
   migration.
 - **Backend.** `OryClient` works with Ory Network and with self-hosted Ory
-  Kratos from the Ory Enterprise License (OEL). Each release passes its
-  end-to-end tests against the OEL Kratos build from the same source commit.
-  With OEL, run a recent Kratos version. Device authentication is not available
-  in open-source Ory Kratos.
-- **Support for older releases.** Fixes ship in new releases only, so update to
-  the latest version. Every request carries an `Ory-Client` header with the
-  library and Android versions, for example
-  `ory-client-kotlin/0.1.0 (Android 16)`, so Ory can see which versions are
-  still in use. A backend change that breaks an older release is announced in
-  the changelog first.
+  Kratos from the latest release of the Ory Enterprise License (OEL). Each
+  version of `OryClient` passes its end-to-end tests against the OEL release that
+  is the latest at that time. Device authentication is not available in
+  open-source Ory Kratos.
+- **Support for older releases.** Critical security fixes are also released for
+  the previous minor version. Other fixes ship only in the newest version. Every
+  request carries an `Ory-Client` header with the library and Android versions,
+  for example `ory-client-kotlin/0.2.0 (Android 16)`, so Ory can see which
+  versions are still in use. A backend change that breaks an older release is
+  announced in the changelog first.
 
 ## Privacy
 

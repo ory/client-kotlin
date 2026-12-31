@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Verificeringen blev annulleret.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Denne enhed er konfigureret til en anden konto.</string>
     <string name="ory_device_failed" formatted="false">Enhedsgodkendelsen mislykkedes.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Denne enhed kan ikke bruges til at logge ind uden adgangskode. Log ind på en anden måde.</string>
     <string name="ory_device_invalid_pin" formatted="false">Pinkoden er forkert. Prøv venligst igen.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Denne enhed er ikke konfigureret til denne konto. Verificer på en anden måde.</string>
     <string name="ory_device_not_enabled" formatted="false">Enhedsgodkendelse er ikke aktiveret for dette Ory-projekt.</string>
     <string name="ory_device_not_enrolled" formatted="false">Denne enhed er ikke tilmeldt enhedsgodkendelse.</string>
     <string name="ory_device_operation_in_progress" formatted="false">En anden enhedshandling er i gang. Vent, til den er færdig, og prøv igen.</string>
     <string name="ory_device_pin_required" formatted="false">Indtast din pinkode for at verificere denne enhed.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Loginnøglen på denne enhed kan ikke længere bruges. Konfigurer denne enhed igen.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Denne enhed er konfigureret, men verificeringen med den mislykkedes: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Enhedsgodkendelse er ikke tilgængelig på denne enhed.</string>
     <string name="ory_error_address_verification_required" formatted="false">Verificer venligst din e-mailadresse eller dit telefonnummer, før du logger ind.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Med denne loginmetode skal du fortsætte i en browser.</string>
     <string name="ory_error_captcha_required" formatted="false">Denne formular er beskyttet af en captcha, som denne app ikke kan vise.</string>
     <string name="ory_error_flow_expired" formatted="false">Det tog for lang tid. Start venligst forfra.</string>
     <string name="ory_error_network" formatted="false">Der opstod en netværksfejl.</string>

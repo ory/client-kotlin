@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">Az ellenőrzés megszakítva.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">Ez az eszköz egy másik fiókhoz van beállítva.</string>
     <string name="ory_device_failed" formatted="false">Az eszközalapú hitelesítés nem sikerült.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">Ezzel az eszközzel nem lehet jelszó nélkül bejelentkezni. Jelentkezzen be más módon.</string>
     <string name="ory_device_invalid_pin" formatted="false">A PIN-kód helytelen. Kérjük, próbálja újra.</string>
+    <string name="ory_device_key_not_registered" formatted="false">Ez az eszköz nincs beállítva ehhez a fiókhoz. Igazolja magát más módon.</string>
     <string name="ory_device_not_enabled" formatted="false">Az eszközalapú hitelesítés nincs engedélyezve ebben az Ory-projektben.</string>
     <string name="ory_device_not_enrolled" formatted="false">Ezen az eszközön nincs beállítva eszközalapú hitelesítés.</string>
     <string name="ory_device_operation_in_progress" formatted="false">Egy másik eszközművelet van folyamatban. Kérjük, várja meg, amíg befejeződik, majd próbálja újra.</string>
     <string name="ory_device_pin_required" formatted="false">Az eszköz ellenőrzéséhez adja meg a PIN-kódját.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">Az eszközön lévő bejelentkezési kulcs már nem használható. Állítsa be újra ezt az eszközt.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">Az eszköz be van állítva, de az eszközzel végzett ellenőrzés nem sikerült: {details}</string>
     <string name="ory_device_unavailable" formatted="false">Az eszközalapú hitelesítés nem érhető el ezen az eszközön.</string>
     <string name="ory_error_address_verification_required" formatted="false">Bejelentkezés előtt kérjük, erősítse meg e-mail-címét vagy telefonszámát.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">Ezt a bejelentkezési módot böngészőben kell folytatni.</string>
     <string name="ory_error_captcha_required" formatted="false">Ezt az űrlapot captcha védi, amelyet ez az alkalmazás nem tud megjeleníteni.</string>
     <string name="ory_error_flow_expired" formatted="false">Ez túl sokáig tartott. Kérjük, kezdje újra.</string>
     <string name="ory_error_network" formatted="false">Hálózati hiba történt.</string>

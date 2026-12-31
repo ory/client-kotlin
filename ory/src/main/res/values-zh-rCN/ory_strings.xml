@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">验证已取消。</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">此设备已为另一个账户设置。</string>
     <string name="ory_device_failed" formatted="false">设备身份验证失败。</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">此设备无法在没有密码的情况下用于登录。请使用其他方式登录。</string>
     <string name="ory_device_invalid_pin" formatted="false">PIN 码不正确。请重试。</string>
+    <string name="ory_device_key_not_registered" formatted="false">此设备未针对此账户进行设置。请使用其他方式验证。</string>
     <string name="ory_device_not_enabled" formatted="false">此 Ory 项目未启用设备身份验证。</string>
     <string name="ory_device_not_enrolled" formatted="false">此设备尚未注册设备身份验证。</string>
     <string name="ory_device_operation_in_progress" formatted="false">另一项设备操作正在进行中。请等待其完成后重试。</string>
     <string name="ory_device_pin_required" formatted="false">请输入您的 PIN 码以验证此设备。</string>
+    <string name="ory_device_reenrollment_required" formatted="false">此设备上的登录密钥已无法使用。请重新设置此设备。</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">此设备已设置完成，但使用它进行验证失败：{details}</string>
     <string name="ory_device_unavailable" formatted="false">此设备无法使用设备身份验证。</string>
     <string name="ory_error_address_verification_required" formatted="false">请先验证您的电子邮件地址或电话号码，然后再登录。</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">此登录方式需要在浏览器中继续。</string>
     <string name="ory_error_captcha_required" formatted="false">此表单受验证码保护，但此应用无法显示该验证码。</string>
     <string name="ory_error_flow_expired" formatted="false">操作时间过长。请重新开始。</string>
     <string name="ory_error_network" formatted="false">发生网络错误。</string>

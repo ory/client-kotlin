@@ -2,15 +2,23 @@ package sh.ory.oryclient.internal.network
 
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertNotEquals
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import java.io.File
+import java.net.SocketTimeoutException
 import java.nio.file.Files
+import java.security.cert.X509Certificate
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelAndJoin
@@ -23,7 +31,9 @@ import kotlinx.coroutines.withContext
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import mockwebserver3.SocketEffect
+import okhttp3.Cache
 import okhttp3.Call
+import okhttp3.CertificatePinner
 import okhttp3.Cookie
 import okhttp3.CookieJar
 import okhttp3.EventListener
@@ -31,8 +41,12 @@ import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
+import okhttp3.tls.HandshakeCertificates
+import okhttp3.tls.HeldCertificate
 import sh.ory.oryclient.OryClientException
 import sh.ory.oryclient.internal.dto.DeviceAuthnLoginBody
+import sh.ory.oryclient.internal.repositories.FrontendGateway
+import sh.ory.oryclient.internal.repositories.LiveSessionRepository
 import sh.ory.oryclient.support.Fixtures
 
 class OkHttpHttpClientTest {
@@ -62,6 +76,18 @@ class OkHttpHttpClientTest {
 
     private fun enqueueLoginFlow() {
         server.enqueue(MockResponse(code = 200, body = Fixtures.load("login-flow")))
+    }
+
+    @Test
+    fun `a logout redirected to a page is not a completed logout`() = runTest {
+        // Given a proxy that redirects the DELETE to a page that answers without a body
+        val session = LiveSessionRepository(FrontendGateway(client()))
+        server.enqueue(redirect(302, server.url("/sign-in")))
+        server.enqueue(MockResponse(code = 200))
+
+        assertFailsWith<OryClientException.UnexpectedResponse> { session.revokeSession("token-1") }
+
+        assertEquals(listOf("DELETE", "GET"), List(2) { server.takeRequest().method })
     }
 
     @Test
@@ -161,17 +187,20 @@ class OkHttpHttpClientTest {
 
     @Test
     fun `user interceptors never see the token and cannot clobber the header`() = runTest {
-        var tokenSeenByUserInterceptor: String? = "sentinel"
+        val tokensSeenByUserInterceptor = mutableListOf<String?>()
         var clientSeenByUserInterceptor: String? = null
         val meddling = Interceptor { chain ->
-            tokenSeenByUserInterceptor = chain.request().header("X-Session-Token")
+            tokensSeenByUserInterceptor += chain.request().header("X-Session-Token")
             clientSeenByUserInterceptor = chain.request().header("Ory-Client")
-            chain.proceed(
+            val response = chain.proceed(
                 chain.request().newBuilder()
                     .header("X-Session-Token", "attacker")
                     .header("X-App-Header", "kept")
                     .build(),
             )
+            tokensSeenByUserInterceptor += response.request.header("X-Session-Token")
+            tokensSeenByUserInterceptor += response.networkResponse?.request?.header("X-Session-Token")
+            response
         }
         val transport = client(baseClient = OkHttpClient.Builder().addInterceptor(meddling).build())
         server.enqueue(MockResponse(code = 200, body = Fixtures.load("session")))
@@ -179,7 +208,7 @@ class OkHttpHttpClientTest {
         transport.send(FrontendRequests.whoami("real-token"))
 
         val recorded = server.takeRequest()
-        assertNull(tokenSeenByUserInterceptor)
+        assertEquals(listOf(null, "attacker", "attacker"), tokensSeenByUserInterceptor)
         assertEquals(clientIdentification, clientSeenByUserInterceptor)
         assertEquals("real-token", recorded.headers["X-Session-Token"])
         assertEquals("kept", recorded.headers["X-App-Header"])
@@ -187,63 +216,115 @@ class OkHttpHttpClientTest {
 
     @Test
     fun `user network interceptors never see the token either`() = runTest {
-        var tokenSeenByNetworkInterceptor: String? = "sentinel"
+        val tokensSeenByNetworkInterceptor = mutableListOf<String?>()
         val observing = Interceptor { chain ->
-            tokenSeenByNetworkInterceptor = chain.request().header("X-Session-Token")
-            chain.proceed(chain.request())
+            tokensSeenByNetworkInterceptor += chain.request().header("X-Session-Token")
+            chain.proceed(chain.request()).also {
+                tokensSeenByNetworkInterceptor += it.request.header("X-Session-Token")
+            }
         }
         val transport = client(baseClient = OkHttpClient.Builder().addNetworkInterceptor(observing).build())
         server.enqueue(MockResponse(code = 200, body = Fixtures.load("session")))
 
         transport.send(FrontendRequests.whoami("real-token"))
 
-        assertNull(tokenSeenByNetworkInterceptor)
+        assertEquals(listOf<String?>(null, null), tokensSeenByNetworkInterceptor)
         assertEquals("real-token", server.takeRequest().headers["X-Session-Token"])
     }
 
-    @Test
-    fun `refuses to send a session token outside the project origin`() = runTest {
-        val transport = client()
-        otherOrigin.start()
+    private fun submitPassword(actionUrl: HttpUrl, sessionToken: String? = null) =
+        FrontendRequests.submitLogin(actionUrl, mapOf("method" to "password", "password" to "hunter2"), sessionToken)
 
-        assertFailsWith<OryClientException.UnexpectedResponse> {
-            transport.send(
-                FrontendRequests.submitSettings(
-                    actionUrl = otherOrigin.url("/self-service/settings?flow=x"),
-                    fields = mapOf("method" to "password"),
-                    sessionToken = "real-token",
-                ),
-            )
+    @Test
+    fun `refuses a submit to another host, scheme or port before it is built`() = runTest {
+        // Given an app interceptor that counts what it sees
+        val intercepted = AtomicInteger()
+        val counting = Interceptor { chain ->
+            intercepted.incrementAndGet()
+            chain.proceed(chain.request())
         }
+        val transport = client(baseClient = OkHttpClient.Builder().addInterceptor(counting).build())
+        otherOrigin.start()
+        val action = server.url("/self-service/login?flow=f-1")
+        val otherOrigins = listOf(
+            action.newBuilder().host("elsewhere.example").build(),
+            action.newBuilder().scheme("https").build(),
+            action.newBuilder().port(otherOrigin.port).build(),
+        )
+
+        for (url in otherOrigins) {
+            for (sessionToken in listOf(null, "real-token")) {
+                // When
+                val error = assertFailsWith<OryClientException.UnexpectedResponse> {
+                    transport.send(submitPassword(url, sessionToken))
+                }
+
+                // Then
+                val message = assertNotNull(error.cause?.message)
+                assertContains(message, "${url.scheme}://${url.host}:${url.port} ")
+                assertContains(message, "http://${server.hostName}:${server.port} ")
+                assertFalse("self-service" in message || "f-1" in message, message)
+            }
+        }
+        assertEquals(0, intercepted.get())
+        assertEquals(0, server.requestCount)
         assertEquals(0, otherOrigin.requestCount)
     }
 
     @Test
-    fun `refuses a session token for a different scheme on the project host`() = runTest {
-        val transport = client()
-        val httpsSameHost = server.url("/x").newBuilder().scheme("https").build()
+    fun `a redirect that repeats the body is not followed to another origin`() = runTest {
+        val gateway = FrontendGateway(client())
+        otherOrigin.start()
+        val requests = listOf(submitPassword(server.url("/self-service/login?flow=x")), FrontendRequests.nativeLogout("real-token"))
 
-        assertFailsWith<OryClientException.UnexpectedResponse> {
-            transport.send(FrontendRequests.submitSettings(httpsSameHost, emptyMap(), sessionToken = "real-token"))
+        for (status in listOf(307, 308)) {
+            for (request in requests) {
+                // Given
+                server.enqueue(redirect(status, otherOrigin.url("/landing")))
+                otherOrigin.enqueue(MockResponse(code = 204))
+
+                // When / Then the app gets the redirect itself, not a network error
+                val error = assertFailsWith<OryClientException.Server> { gateway.decoded(gateway.send(request)) }
+                assertEquals(status, error.status)
+            }
         }
-        assertEquals(0, server.requestCount)
+        assertEquals(4, server.requestCount)
+        assertEquals(0, otherOrigin.requestCount)
     }
 
     @Test
-    fun `an unauthenticated request may target another origin`() = runTest {
+    fun `a logout answered with 301 or 302 leaves its body behind`() = runTest {
         val transport = client()
         otherOrigin.start()
-        otherOrigin.enqueue(MockResponse(code = 200, body = Fixtures.load("successful-login")))
 
-        transport.send(
-            FrontendRequests.submitLogin(otherOrigin.url("/self-service/login?flow=x"), emptyMap(), sessionToken = null),
-        )
+        for (status in listOf(301, 302)) {
+            server.enqueue(redirect(status, otherOrigin.url("/landing")))
+            otherOrigin.enqueue(MockResponse(code = 200))
 
-        assertEquals(1, otherOrigin.requestCount)
-        val recorded = otherOrigin.takeRequest()
-        assertNull(recorded.headers["Ory-Client-Installation-Id"])
-        assertEquals(clientIdentification, recorded.headers["Ory-Client"])
+            transport.send(FrontendRequests.nativeLogout("real-token"))
+
+            val redirected = otherOrigin.takeRequest()
+            assertEquals("GET", redirected.method)
+            assertEquals(0, redirected.bodySize)
+        }
     }
+
+    @Test
+    fun `a redirect within the project origin still delivers the body`() = runTest {
+        val transport = client()
+        server.enqueue(redirect(307, server.url("/landing")))
+        server.enqueue(MockResponse(code = 200, body = Fixtures.load("successful-login")))
+
+        transport.send(submitPassword(server.url("/self-service/login?flow=x")))
+
+        server.takeRequest()
+        val redirected = server.takeRequest()
+        assertEquals("/landing", redirected.url.encodedPath)
+        assertEquals("""{"method":"password","password":"hunter2"}""", redirected.body!!.utf8())
+    }
+
+    private fun redirect(status: Int, location: HttpUrl): MockResponse =
+        MockResponse.Builder().code(status).addHeader("Location", location.toString()).build()
 
     @Test
     fun `the session token is not forwarded across a redirect to another origin`() = runTest {
@@ -311,6 +392,169 @@ class OkHttpHttpClientTest {
 
         server.takeRequest()
         assertNull(server.takeRequest().headers["Cookie"])
+    }
+
+    @Test
+    fun `an app client keeps its settings and is not changed`() = runTest {
+        // Given
+        val jar = CookieJarWithCookie()
+        val cache = Cache(File(installationIdDirectory, "http-cache"), 1024 * 1024)
+        val pinner = CertificatePinner.Builder().add("example.com", PIN_OF_NO_KEY).build()
+        otherOrigin.start()
+        val appClient = OkHttpClient.Builder()
+            .connectTimeout(11, TimeUnit.SECONDS)
+            .readTimeout(12, TimeUnit.SECONDS)
+            .writeTimeout(13, TimeUnit.SECONDS)
+            .callTimeout(14, TimeUnit.SECONDS)
+            .proxy(otherOrigin.proxyAddress)
+            .certificatePinner(pinner)
+            .cookieJar(jar)
+            .cache(cache)
+            .build()
+
+        // When
+        val client = client(appClient).client
+
+        // Then
+        assertEquals(
+            listOf(11_000, 12_000, 13_000, 14_000),
+            listOf(client.connectTimeoutMillis, client.readTimeoutMillis, client.writeTimeoutMillis, client.callTimeoutMillis),
+        )
+        assertEquals(otherOrigin.proxyAddress, client.proxy)
+        assertEquals(pinner.pins, client.certificatePinner.pins)
+        assertSame(jar, appClient.cookieJar)
+        assertSame(cache, appClient.cache)
+        assertTrue(appClient.networkInterceptors.isEmpty())
+    }
+
+    @Test
+    fun `requests go through the proxy of an app client`() = runTest {
+        otherOrigin.start()
+        val transport = client(OkHttpClient.Builder().proxy(otherOrigin.proxyAddress).build())
+        otherOrigin.enqueue(MockResponse(code = 200, body = Fixtures.load("session")))
+
+        transport.send(FrontendRequests.whoami("real-token"))
+
+        assertEquals("GET ${server.url("/sessions/whoami")} HTTP/1.1", otherOrigin.takeRequest().requestLine)
+        assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun `the client waits 60 seconds for an answer without an app client`() {
+        val client = client().client
+
+        assertEquals(
+            listOf(10_000, 60_000, 10_000, 0),
+            listOf(client.connectTimeoutMillis, client.readTimeoutMillis, client.writeTimeoutMillis, client.callTimeoutMillis),
+        )
+    }
+
+    @Test
+    fun `an expired timeout of an app client maps to Network`() = runTest {
+        val transport = client(OkHttpClient.Builder().readTimeout(100, TimeUnit.MILLISECONDS).build())
+        server.enqueue(MockResponse.Builder().headersDelay(10, TimeUnit.SECONDS).build())
+
+        val error = assertFailsWith<OryClientException.Network> {
+            transport.send(FrontendRequests.createLoginFlow())
+        }
+
+        assertIs<SocketTimeoutException>(error.cause)
+    }
+
+    @Test
+    fun `a server with a pinned key answers`() = runTest {
+        val transport = client(pinningClient { listOf(PIN_OF_NO_KEY, CertificatePinner.pin(it)) })
+        server.enqueue(MockResponse(code = 200, body = Fixtures.load("session")))
+
+        val response = transport.send(FrontendRequests.whoami("real-token"))
+
+        assertEquals(200, response.status)
+        assertEquals("real-token", server.takeRequest().headers["X-Session-Token"])
+    }
+
+    @Test
+    fun `a server without a pinned key maps to Network and gets no request`() = runTest {
+        val transport = client(pinningClient { listOf(PIN_OF_NO_KEY) })
+
+        val error = assertFailsWith<OryClientException.Network> {
+            transport.send(FrontendRequests.whoami("real-token"))
+        }
+
+        // OkHttp tries every address of the host and suppresses all failures but the first.
+        assertContains(error.stackTraceToString(), "SSLPeerUnverifiedException")
+        assertEquals(0, server.requestCount)
+    }
+
+    /** Serves HTTPS and returns an app client that trusts the server and accepts only [pins]. */
+    private fun pinningClient(pins: (X509Certificate) -> List<String>): OkHttpClient {
+        val certificate = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
+        server.useHttps(
+            HandshakeCertificates.Builder().heldCertificate(certificate).build().sslSocketFactory(),
+        )
+        val trust = HandshakeCertificates.Builder().addTrustedCertificate(certificate.certificate).build()
+        val pinner = CertificatePinner.Builder()
+            .add("localhost", *pins(certificate.certificate).toTypedArray())
+            .build()
+        return OkHttpClient.Builder()
+            .sslSocketFactory(trust.sslSocketFactory(), trust.trustManager)
+            .certificatePinner(pinner)
+            .build()
+    }
+
+    @Test
+    fun `a customized app client sends no cookies and keeps the session token on the project origin`() = runTest {
+        // Given
+        val transport = client(
+            OkHttpClient.Builder()
+                .readTimeout(45, TimeUnit.SECONDS)
+                .certificatePinner(CertificatePinner.Builder().add("example.com", PIN_OF_NO_KEY).build())
+                .cookieJar(CookieJarWithCookie())
+                .build(),
+        )
+        otherOrigin.start()
+        server.enqueue(redirect(302, otherOrigin.url("/landing")))
+        otherOrigin.enqueue(MockResponse(code = 200, body = Fixtures.load("session")))
+
+        // When
+        transport.send(FrontendRequests.whoami("real-token"))
+
+        // Then
+        val first = server.takeRequest()
+        val redirected = otherOrigin.takeRequest()
+        assertEquals("real-token", first.headers["X-Session-Token"])
+        assertNull(redirected.headers["X-Session-Token"])
+        assertNull(first.headers["Cookie"])
+        assertNull(redirected.headers["Cookie"])
+    }
+
+    private class CookieJarWithCookie : CookieJar {
+        override fun saveFromResponse(url: HttpUrl, cookies: List<Cookie>) = Unit
+
+        override fun loadForRequest(url: HttpUrl): List<Cookie> =
+            listOf(Cookie.Builder().name("app").value("1").domain(url.host).build())
+    }
+
+    @Test
+    fun `responses are not cached, even with a cache on the app client`() = runTest {
+        // Given
+        val cache = Cache(File(installationIdDirectory, "http-cache"), 1024 * 1024)
+        val transport = client(OkHttpClient.Builder().cache(cache).build())
+        repeat(2) {
+            server.enqueue(
+                MockResponse.Builder()
+                    .code(200)
+                    .body(Fixtures.load("login-flow"))
+                    .addHeader("Cache-Control", "max-age=3600")
+                    .build(),
+            )
+        }
+
+        // When
+        repeat(2) { transport.send(FrontendRequests.createLoginFlow()) }
+
+        // Then
+        assertEquals(2, server.requestCount)
+        assertEquals(0, cache.writeSuccessCount())
     }
 
     @Test
@@ -458,5 +702,9 @@ class OkHttpHttpClientTest {
         // Then the call is cancelled and the coroutine ends with a cancellation, not a network error.
         assertTrue(canceled.await(5, TimeUnit.SECONDS), "the OkHttp call is cancelled")
         assertTrue(failure is kotlinx.coroutines.CancellationException, "got $failure")
+    }
+
+    private companion object {
+        const val PIN_OF_NO_KEY = "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
     }
 }

@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">การยืนยันถูกยกเลิกแล้ว</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">อุปกรณ์นี้ตั้งค่าไว้สำหรับบัญชีอื่นแล้ว</string>
     <string name="ory_device_failed" formatted="false">การยืนยันตัวตนด้วยอุปกรณ์ล้มเหลว</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">ไม่สามารถใช้อุปกรณ์นี้ลงชื่อเข้าใช้โดยไม่ใช้รหัสผ่านได้ โปรดลงชื่อเข้าใช้ด้วยวิธีอื่น</string>
     <string name="ory_device_invalid_pin" formatted="false">รหัส PIN ไม่ถูกต้อง โปรดลองอีกครั้ง</string>
+    <string name="ory_device_key_not_registered" formatted="false">อุปกรณ์นี้ไม่ได้ตั้งค่าไว้สำหรับบัญชีนี้ โปรดยืนยันด้วยวิธีอื่น</string>
     <string name="ory_device_not_enabled" formatted="false">ไม่ได้เปิดใช้การยืนยันตัวตนด้วยอุปกรณ์สำหรับโปรเจกต์ Ory นี้</string>
     <string name="ory_device_not_enrolled" formatted="false">ยังไม่ได้ตั้งค่าการยืนยันตัวตนด้วยอุปกรณ์บนอุปกรณ์นี้</string>
     <string name="ory_device_operation_in_progress" formatted="false">มีการดำเนินการอื่นของอุปกรณ์กำลังทำงานอยู่ โปรดรอให้เสร็จสิ้นแล้วลองอีกครั้ง</string>
     <string name="ory_device_pin_required" formatted="false">ป้อนรหัส PIN ของคุณเพื่อยืนยันอุปกรณ์นี้</string>
+    <string name="ory_device_reenrollment_required" formatted="false">ไม่สามารถใช้คีย์ลงชื่อเข้าใช้บนอุปกรณ์นี้ได้อีกต่อไป โปรดตั้งค่าอุปกรณ์นี้อีกครั้ง</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ตั้งค่าอุปกรณ์นี้แล้ว แต่การยืนยันด้วยอุปกรณ์นี้ล้มเหลว: {details}</string>
     <string name="ory_device_unavailable" formatted="false">การยืนยันตัวตนด้วยอุปกรณ์ไม่พร้อมใช้งานบนอุปกรณ์นี้</string>
     <string name="ory_error_address_verification_required" formatted="false">โปรดยืนยันที่อยู่อีเมลหรือหมายเลขโทรศัพท์ของคุณก่อนลงชื่อเข้าใช้</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">วิธีลงชื่อเข้าใช้นี้ต้องดำเนินการต่อในเบราว์เซอร์</string>
     <string name="ory_error_captcha_required" formatted="false">แบบฟอร์มนี้ได้รับการป้องกันด้วย Captcha ซึ่งแอปนี้ไม่สามารถแสดงได้</string>
     <string name="ory_error_flow_expired" formatted="false">ใช้เวลานานเกินไป โปรดเริ่มใหม่อีกครั้ง</string>
     <string name="ory_error_network" formatted="false">เกิดข้อผิดพลาดเกี่ยวกับเครือข่าย</string>

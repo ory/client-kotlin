@@ -45,11 +45,11 @@ as [Installation](README.md#installation) shows:
 
 ```kotlin
 dependencies {
-    implementation("sh.ory:ory-android:0.1.0")
+    implementation("sh.ory:ory-android:0.2.0")
 }
 ```
 
-Name one version, not a range such as `0.1.+`, because a minor release can
+Name one version, not a range such as `0.2.+`, because a minor release can
 change the public API. The package is `sh.ory.oryclient`.
 
 ## Configure the client
@@ -68,16 +68,27 @@ only when the app needs it:
 
 | Setting                                                                         | Use it to                                                             |
 | ------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `okHttpClient`                                                                  | Share the app's `OkHttpClient`                                        |
+| `okHttpClient`                                                                  | Share the app's `OkHttpClient`, or set timeouts, a proxy or pins      |
 | `pinPolicy`                                                                     | Set the rules a new device PIN must follow                            |
 | `biometricPromptTitle`, `biometricPromptSubtitle`, `biometricPromptCancelLabel` | Replace the texts of the biometric prompt                             |
 | `sendsInstallationId`                                                           | Turn off the installation ID header, see [Privacy](README.md#privacy) |
 | `context`                                                                       | Keep device authentication with your own session storage              |
 
+Give an `OkHttpClient` that you pass a `readTimeout` above 30 seconds, because a
+submit can wait that long for web hooks and the default of OkHttp is 10. Do not
+add an interceptor or event listener that logs: it sees passwords, codes and the
+session token. Do not pin certificates unless the developer asks for it. Then use
+`CertificatePinner`, as [Timeouts and certificate
+pinning](README.md#timeouts-and-certificate-pinning) shows, and never invent a
+pin.
+
 To keep the token somewhere else, pass your own `OrySessionStorage`:
 `OryClientConfiguration(projectUrl, sessionStorage) { context = applicationContext }`.
 
-An invalid argument, such as a project URL that is not an http(s) URL, throws
+The project URL must use `https`. `http` works only for `localhost`,
+`127.0.0.1`, `[::1]` and `10.0.2.2`, the emulator's address of its computer.
+
+An invalid argument, such as any other project URL, throws
 `IllegalArgumentException`. Fix the code; do not catch it.
 
 ## Find the call
@@ -145,6 +156,10 @@ client sends them.
     `field.label?.localizedText(context)`, `field.isRequired`, and
     `field.autocomplete` for the content type. Read its value with
     `values[field]` and replace it with `values = values.with(field, text)`.
+    For a one-time code, `field.maxLength` is the length of the code. Show a
+    number keyboard when `field.inputMode` is `null` or
+    `OryInputField.InputMode.Numeric`, and `KeyboardType.Ascii` for any other
+    value, because the code can have letters.
   - `is OryNodeContent.Text`: text to show, `content.message`, such as the key
     of an authenticator app.
   - `is OryNodeContent.Image`: an image at `content.url`, such as the QR code of
@@ -217,7 +232,9 @@ account has a second factor, `getSettingsFlow(id)` can throw
 
 - `currentSession()` returns the `OrySession`, or throws `NotAuthenticated` when
   no token is stored and `SessionExpired` when Ory rejects it.
-- `logout()` ends the session on the server and removes the token.
+- `logout()` ends the session on the server and removes the token. When the
+  server cannot be reached or the token cannot be read, it still removes the
+  token, then throws.
 - `authenticationState` is a `Flow<OryAuthenticationState>`: the current state,
   then every change. The first value can be `SignedOut`, so collect it where a
   session is needed, such as the app's signed-in screens, not on sign-in,
@@ -283,15 +300,19 @@ user in without a password, or provides the second factor. See
   `OryDeviceProtection.Pin(pin)`, or `OryDeviceProtection.Biometrics`. The call
   also raises the session to AAL2 and returns it. Do not call
   `authenticateWithDevice` after it. When it throws
-  `DeviceAuthentication.StepUpAfterEnrollmentFailed`, the device is enrolled:
-  retry only `authenticateWithDevice`, and do not enroll again.
+  `DeviceAuthentication.StepUpAfterEnrollmentFailed`, read `deviceEnrollment()`.
+  When it returns `Enrolled`, retry only `authenticateWithDevice` and do not
+  enroll again. When it returns `NotEnrolled`, the step-up removed a key that
+  cannot be used: enroll again.
 - Biometric calls take the `FragmentActivity` that hosts the system prompt, and
   its theme must descend from `Theme.AppCompat`. A biometric call without an
   `activity` throws `IllegalArgumentException`.
 - Offer sign-in without a password only when a login flow's
   `firstFactorDeviceMethods` contains the method of this device's key:
   `OryDeviceAuthenticationMethod.Pin` for a PIN key,
-  `OryDeviceAuthenticationMethod.Biometric` for a biometric key.
+  `OryDeviceAuthenticationMethod.Biometric` for a biometric key. `loginWithDevice`
+  checks its own flow's list too and throws
+  `DeviceAuthentication.FirstFactorNotAllowed` before any prompt.
 - `Enrolled.userVerification` is a value class: `Pin`, `Platform` (biometrics),
   or `None`. A `when` over it needs an `else` branch.
 - Check a new PIN with `ory.pinPolicy.violation(pin)` while the user types.
@@ -304,6 +325,16 @@ user in without a password, or provides the second factor. See
   prompt. Let them try again.
 - `DeviceAuthentication.BiometricsChanged` removes the key from this device.
   Sign the user in another way and offer enrollment again.
+- A step-up throws `DeviceAuthentication.KeyNotRegistered` when the signed-in
+  account does not have this device's key and
+  `DeviceAuthentication.ReenrollmentRequired` when Ory no longer accepts it.
+  Offer another second factor, then call `enrolledDevices()` and read
+  `deviceEnrollment()` to decide whether to offer enrollment. Do not call
+  `forgetDevice()` for these errors: the key may belong to another account.
+- `enrolledDevices()` removes this device's key when the account no longer lists
+  it. Read `deviceEnrollment()` after `enrolledDevices()`, not before. Signed
+  out, a removed PIN key fails like a wrong PIN with
+  `DeviceAuthentication.InvalidPin`.
 - When `deviceEnrollment(session)` returns `EnrolledForAnotherAccount`, ask the
   user, then call `forgetDevice()` so that the new account can enroll.
 - The project must enable the `deviceauthn` method. Sign-in without a password

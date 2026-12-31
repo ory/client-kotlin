@@ -9,14 +9,18 @@
     <string name="ory_device_cancelled" formatted="false">پشتڕاستکردنەوە هەڵوەشێنرایەوە.</string>
     <string name="ory_device_enrolled_for_another_account" formatted="false">ئەم ئامێرە بۆ هەژمارێکی تر ڕێکخراوە.</string>
     <string name="ory_device_failed" formatted="false">سەلماندنی ئامێر سەرکەوتوو نەبوو.</string>
+    <string name="ory_device_first_factor_not_allowed" formatted="false">ئەم ئامێرە ناتوانرێت بۆ چوونەژوورەوە بەبێ وشەی نهێنی بەکاربهێنرێت. بە ڕێگایەکی تر بچۆ ژوورەوە.</string>
     <string name="ory_device_invalid_pin" formatted="false">کۆدی PIN هەڵەیە. تکایە دووبارە هەوڵ بدەرەوە.</string>
+    <string name="ory_device_key_not_registered" formatted="false">ئەم ئامێرە بۆ ئەم هەژمارە ڕێکنەخراوە. بە ڕێگایەکی تر ناسنامەت پشتڕاست بکەرەوە.</string>
     <string name="ory_device_not_enabled" formatted="false">بۆ ئەم پڕۆژەیەی Ory سەلماندنی ئامێر چالاک نەکراوە.</string>
     <string name="ory_device_not_enrolled" formatted="false">سەلماندنی ئامێر لەسەر ئەم ئامێرە ڕێکنەخراوە.</string>
     <string name="ory_device_operation_in_progress" formatted="false">کردارێکی تری ئامێر لە ئارادایە. تکایە چاوەڕێ بکە تا تەواو دەبێت و دووبارە هەوڵ بدەرەوە.</string>
     <string name="ory_device_pin_required" formatted="false">بۆ پشتڕاستکردنەوەی ئەم ئامێرە، کۆدی PIN بنووسە.</string>
+    <string name="ory_device_reenrollment_required" formatted="false">کلیلی چوونەژوورەوەی سەر ئەم ئامێرە چیتر ناتوانرێت بەکاربهێنرێت. ئەم ئامێرە دووبارە ڕێکبخەوە.</string>
     <string name="ory_device_step_up_after_enrollment_failed" formatted="false">ئەم ئامێرە ڕێکخرا، بەڵام پشتڕاستکردنەوە پێی سەرکەوتوو نەبوو: {details}</string>
     <string name="ory_device_unavailable" formatted="false">سەلماندنی ئامێر لەسەر ئەم ئامێرە بەردەست نییە.</string>
     <string name="ory_error_address_verification_required" formatted="false">تکایە پێش چوونەژوورەوە، ناونیشانی ئیمەیڵ یان ژمارەی مۆبایلەکەت پشتڕاست بکەرەوە.</string>
+    <string name="ory_error_browser_location_change_required" formatted="false">ئەم ڕێگای چوونەژوورەوەیە دەبێت لە وێبگەڕدا بەردەوام بێت.</string>
     <string name="ory_error_captcha_required" formatted="false">ئەم فۆرمە بە captcha پارێزراوە، کە ئەم ئەپە ناتوانێت پیشانی بدات.</string>
     <string name="ory_error_flow_expired" formatted="false">ئەمە زۆری خایاند. تکایە لە سەرەتاوە دەست پێ بکەرەوە.</string>
     <string name="ory_error_network" formatted="false">هەڵەیەکی تۆڕ ڕوویدا.</string>
